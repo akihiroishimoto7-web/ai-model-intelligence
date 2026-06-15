@@ -14,6 +14,16 @@ import type { NewsItem, NewsCategory } from "./types";
 export const news: NewsItem[] = [
   {
     date: "2026-06-16",
+    title: "Anthropicの性能を首位級に。Mythos／法人全振りを反映",
+    summary:
+      "出荷最上位 Fable 5 が SWE-bench Verified 首位（95.0%）、上位プレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）は記録上最強クラスだが安全性上の理由で一般提供見送り、という実態を反映し、Anthropicのモデル性能を94→96（首位）に。戦略は法人向け全振り（消費者配布は意図的に薄い）と明記した。",
+    category: "model",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "llm-stats.com／各種報道",
+  },
+  {
+    date: "2026-06-16",
     title: "Anthropicの研究・企業導入・計算資源を上方修正",
     summary:
       "実態に合わせ、Anthropicの企業導入を88→93（年換算売上 約$300億規模・売上の約8割が法人）、計算資源を85→91（AWSに10年$1000億超/最大5GW、2026年にGoogle TPU最大100万基）、研究を88→91（解釈可能性・安全性研究の field-shaping な影響力）に修正。総合は88→90に。",

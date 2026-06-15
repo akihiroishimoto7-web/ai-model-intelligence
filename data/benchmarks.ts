@@ -29,7 +29,7 @@ export const benchmarkRows: BenchmarkRow[] = [
     coding: { ...SWE, value: 95.0, confidence: "medium" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "SWE-bench Verified 首位。コーディング・エージェントで最上位。",
+    notes: "SWE-bench Verified 首位（出荷最上位）。上位プレビュー Mythos は記録上最強クラスだが一般提供は見送り。",
     lastUpdated: "2026-06-15",
   },
   {

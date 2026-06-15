@@ -75,7 +75,7 @@ export const companies: Company[] = [
     founded: 2021,
     tagline: "安全性を前面に置き、コーディングとエージェントの信頼性で群を抜くラボ。",
     overview:
-      "AnthropicはClaudeを、信頼性・長期的なエージェント作業・安全性研究を軸に位置づけている。指示追従と低ハルシネーションが重視される高難度のコーディングや企業ワークロードで、選ばれるモデルとなっている。",
+      "AnthropicはClaudeを、信頼性・長期的なエージェント作業・安全性研究を軸に位置づけている。戦略は法人向けに全振りで、消費者向けの配布は意図的に薄く、API・コーディング・エージェント用途で選ばれている。出荷モデルでは Fable 5 が SWE-bench Verified 首位、最上位プレビュー Mythos（報道で約10兆パラメータ、非公表）は記録上最強クラスだが安全性上の理由で一般提供を見送るなど、性能で常にトップ級にある。",
     leadership: [
       { name: "ダリオ・アモデイ", role: "CEO・共同創業者" },
       { name: "ダニエラ・アモデイ", role: "社長・共同創業者" },
@@ -91,7 +91,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(94, "medium", "コーディング系ベンチマークで首位級。推論もフロンティア寸前。"),
+      modelCapability: score(96, "medium", "出荷モデル Fable 5 が SWE-bench Verified 首位（95.0%）。最上位プレビュー Mythos は記録上最強クラス（GPQA Diamond 94.6% 等）。実運用で常にトップ級。", "2026-06-16", [{ label: "llm-stats.com／各種報道" }]),
       productDistribution: score(82, "medium", "APIと開発者面は広いが、消費者リーチはトップ勢に劣る。"),
       enterpriseAdoption: score(93, "medium", "年換算売上は約$300億規模に急伸（2025末比で大幅拡大）、売上の約8割が法人。大口アカウントは前年比7倍との報道で、法人導入は最上位級。", "2026-06-16", [{ label: "各種報道（売上ランレート）" }]),
       researchOutput: score(91, "medium", "解釈可能性・安全性研究やスケーリング則の系譜など field-shaping な公開研究。人員規模比の影響力は最大級。"),

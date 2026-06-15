@@ -53,12 +53,12 @@ export const models: Model[] = [
   {
     slug: "claude",
     series: "Claude",
-    flagship: "Claude Opus 4.x / Sonnet 4.x",
+    flagship: "Claude Fable 5（出荷最上位）／最上位プレビュー: Mythos",
     companySlug: "anthropic",
     modality: "テキスト・画像（マルチモーダル）",
-    releasedAround: "最新世代（2025–2026年の更新サイクル）",
+    releasedAround: "最新世代（2026年、Fable 5／Mythos Preview）",
     overview:
-      "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。高難度のエンジニアリングや長期エージェント作業で選ばれるモデル。",
+      "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。出荷最上位の Fable 5 は SWE-bench Verified 首位（95.0%）。さらに上位のプレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）は記録上最強クラスだが、自律的サイバー能力が強力すぎるとして一般提供は見送られている。高難度のエンジニアリングや長期エージェント作業で選ばれるモデル。",
     scores: {
       reasoning: score(93, "medium", "推論系ベンチでフロンティア級。非常に強い。"),
       coding: score(95, "medium", "長期のソフトウェアタスクでカテゴリーをリードとの評価。"),
@@ -85,8 +85,8 @@ export const models: Model[] = [
     ],
     competitors: ["gpt", "gemini"],
     benchmarks: [
-      { name: "コーディング（エージェント）", detail: "長期のソフトウェアタスクでカテゴリーをリード。" },
-      { name: "推論系ベンチマーク", detail: "フロンティア級。非常に強い。" },
+      { name: "SWE-bench Verified（Fable 5）", detail: "95.0% で首位（出典: llm-stats.com, 2026-06-15）。" },
+      { name: "Mythos Preview（参考）", detail: "GPQA Diamond 94.6% 等、記録上最強クラス。ただし一般提供は見送り。" },
       { name: "信頼性／拒否の適切さ", detail: "よく較正され、ハルシネーションが少ない。" },
     ],
     practitionerNote:
