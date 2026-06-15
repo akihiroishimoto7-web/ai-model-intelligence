@@ -93,9 +93,9 @@ export const companies: Company[] = [
     scores: {
       modelCapability: score(94, "medium", "コーディング系ベンチマークで首位級。推論もフロンティア寸前。"),
       productDistribution: score(82, "medium", "APIと開発者面は広いが、消費者リーチはトップ勢に劣る。"),
-      enterpriseAdoption: score(88, "medium", "規制業種・エンジニアリング領域で導入が急伸との観測。"),
-      researchOutput: score(88, "medium", "安全性・解釈可能性で影響力大。人員規模比で突出。"),
-      computeInfrastructure: score(85, "low", "クラウド提携で確保。規模の数値は非公開。"),
+      enterpriseAdoption: score(93, "medium", "年換算売上は約$300億規模に急伸（2025末比で大幅拡大）、売上の約8割が法人。大口アカウントは前年比7倍との報道で、法人導入は最上位級。", "2026-06-16", [{ label: "各種報道（売上ランレート）" }]),
+      researchOutput: score(91, "medium", "解釈可能性・安全性研究やスケーリング則の系譜など field-shaping な公開研究。人員規模比の影響力は最大級。"),
+      computeInfrastructure: score(91, "high", "AWSに10年で$1000億超・最大5GW（Project Rainier、Trainium2を100万チップ超）に加え、2026年にGoogle TPU最大100万基（1GW超）。計算資源アクセスは最上位級。", "2026-06-16", [{ label: "Anthropic／Amazon・Google 公表" }]),
       safetyGovernance: score(95, "medium", "RSP・Constitutional AI等、公開された安全性運用が裏付け。", "2026-06-15", [{ label: "公開ポリシー（RSP 等）" }]),
       ecosystemStrength: score(87, "medium", "コーディングツール・エージェント枠組での採用が拡大。"),
     },
@@ -123,7 +123,7 @@ export const companies: Company[] = [
       text: "コーディングとエージェントの信頼性で基準を作り続けている。論点は配布力——技術的な信頼を、より広いリーチに変換できるか。",
     },
     scoreRationale:
-      "安全性・ガバナンスで最高評価、性能もフロンティア寸前。OpenAIやGoogleに対する主な見劣りは配布力にある。",
+      "安全性・ガバナンスで最高評価、性能もフロンティア寸前。法人売上の急伸で企業導入は最上位級、AWS/Google との大型契約で計算資源も上位に。主な見劣りは依然として配布力（消費者リーチ）にある。",
   },
   {
     slug: "google-deepmind",

@@ -14,6 +14,16 @@ import type { NewsItem, NewsCategory } from "./types";
 export const news: NewsItem[] = [
   {
     date: "2026-06-16",
+    title: "Anthropicの研究・企業導入・計算資源を上方修正",
+    summary:
+      "実態に合わせ、Anthropicの企業導入を88→93（年換算売上 約$300億規模・売上の約8割が法人）、計算資源を85→91（AWSに10年$1000億超/最大5GW、2026年にGoogle TPU最大100万基）、研究を88→91（解釈可能性・安全性研究の field-shaping な影響力）に修正。総合は88→90に。",
+    category: "company",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "Anthropic／Amazon・Google 公表・各種報道",
+  },
+  {
+    date: "2026-06-16",
     title: "エコシステムを広義のプラットフォーム定義に変更し、Googleを首位に",
     summary:
       "一般認識に合わせ、エコシステム指標を『OS・ストア・クラウド・オフィス基盤＋開発者・第三者統合・APIを含む広義のプラットフォーム』へ再定義。Google DeepMindのエコシステムを90→96で首位に、OpenAIは95→92（API統合は最普及だが自社プラットフォーム基盤を持たない）、Metaは90→92。あわせて配布力もGoogle 97 / OpenAI 95 に整理済み。",
