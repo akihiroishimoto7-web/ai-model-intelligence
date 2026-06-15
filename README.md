@@ -58,7 +58,8 @@ npm run lint    # lint
 },
 ```
 
-- スコアの見直しが必要なときだけ [`data/companies.ts`](data/companies.ts) / [`data/models.ts`](data/models.ts) の数値を編集します（スコアは編集評価なので頻繁には動かさない想定）。
+- スコアの見直しが必要なときだけ [`data/companies.ts`](data/companies.ts) / [`data/models.ts`](data/models.ts) を編集します。各スコアは `score(value, confidence, evidenceSummary, lastUpdated?, sources?)`（[`data/score.ts`](data/score.ts)）の形で、根拠・信頼度・更新日・出典を保持します。実ベンチマークが入ったら `value`/`sources`/`lastUpdated` を差し替えるだけで反映されます。
+- ベンチマークの具体モデル行（Model View）は [`data/benchmarks.ts`](data/benchmarks.ts)。現状はプレースホルダで、`scores`/`source`/`confidence`/`lastUpdated` を行単位で実データに差し替え可能。
 - スナップショット日は [`lib/site.ts`](lib/site.ts) の `asOf` を更新。
 - **GitHub と Vercel を連携済みなら、`main` への push で約30秒後に自動公開**されます（下記）。
 
