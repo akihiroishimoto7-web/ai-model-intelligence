@@ -1,0 +1,140 @@
+import Link from "next/link";
+import { companies } from "@/data/companies";
+import { models } from "@/data/models";
+import { companyOverall, modelOverall } from "@/data/metrics";
+import { CompanyScoreCard } from "@/components/CompanyScoreCard";
+import { ModelScoreTable } from "@/components/ModelScoreTable";
+import { UpdatesTimeline } from "@/components/UpdatesTimeline";
+import { sortedNews } from "@/data/news";
+import { SITE, formatDate } from "@/lib/site";
+
+export default function HomePage() {
+  const rankedCompanies = [...companies].sort(
+    (a, b) => companyOverall(b.scores) - companyOverall(a.scores)
+  );
+  const rankedModels = [...models].sort(
+    (a, b) => modelOverall(b.scores) - modelOverall(a.scores)
+  );
+
+  const latestNews = sortedNews().slice(0, 5);
+
+  const stats = [
+    { label: "対象企業", value: companies.length },
+    { label: "モデル系列", value: models.length },
+    { label: "評価指標", value: "7 + 8" },
+  ];
+
+  return (
+    <div className="space-y-20">
+      {/* Hero */}
+      <section className="relative overflow-hidden rounded-3xl bg-canvas-mist px-7 py-16 sm:px-14 sm:py-24">
+        <p className="label-eyebrow">
+          インテリジェンス・ダッシュボード ・ 基準日 {formatDate(SITE.asOf)}
+        </p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight2 text-ink sm:text-6xl">
+          AI Model
+          <br className="hidden sm:block" /> Intelligence
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">
+          {SITE.tagline}
+        </p>
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-faint">
+          主要なAIラボと、その代表的なモデル系列の現在地を——性能・配布力・企業導入・研究開発・計算資源・安全性・エコシステムの観点から定点観測します。
+        </p>
+
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link
+            href="/benchmarks"
+            className="rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-dim"
+          >
+            ベンチマークを比較
+          </Link>
+          <Link
+            href="/methodology"
+            className="rounded-full border border-line-strong bg-white px-6 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-white/60"
+          >
+            スコアの算出方法
+          </Link>
+        </div>
+
+        <dl className="mt-14 grid grid-cols-3 gap-6 border-t border-line-strong/70 pt-8 sm:max-w-lg">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt className="text-xs text-ink-faint">{s.label}</dt>
+              <dd className="mono-num mt-1.5 text-2xl font-semibold text-ink">
+                {s.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Latest updates */}
+      <section>
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <p className="label-eyebrow">更新履歴</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+              最近の動向
+            </h2>
+          </div>
+          <Link
+            href="/updates"
+            className="text-sm font-medium text-accent hover:underline"
+          >
+            すべての更新を見る →
+          </Link>
+        </div>
+        <div className="panel p-7 sm:p-9">
+          <UpdatesTimeline items={latestNews} />
+        </div>
+      </section>
+
+      {/* Company ranking */}
+      <section>
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <p className="label-eyebrow">企業スコア</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+              企業 総合ランキング
+            </h2>
+          </div>
+          <p className="hidden max-w-xs text-right text-xs leading-relaxed text-ink-faint sm:block">
+            7つの企業指標を等加重平均した総合スコア。各社をクリックすると内訳を表示します。
+          </p>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          {rankedCompanies.map((c, i) => (
+            <CompanyScoreCard key={c.slug} company={c} rank={i + 1} />
+          ))}
+        </div>
+      </section>
+
+      {/* Model comparison */}
+      <section>
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <p className="label-eyebrow">モデルスコア</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+              フラッグシップ モデル比較
+            </h2>
+          </div>
+          <Link
+            href="/benchmarks"
+            className="text-sm font-medium text-accent hover:underline"
+          >
+            ベンチマーク全体を見る →
+          </Link>
+        </div>
+        <ModelScoreTable models={rankedModels} />
+        <p className="mt-4 text-xs leading-relaxed text-ink-faint">
+          スコアは、公開ベンチマーク・実務評価・プロダクト展開状況を総合した編集部評価であり、各社の公式数値ではありません。詳しくは
+          <Link href="/methodology" className="text-accent hover:underline">
+            評価手法
+          </Link>
+          をご覧ください。
+        </p>
+      </section>
+    </div>
+  );
+}
