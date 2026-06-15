@@ -137,13 +137,26 @@ export type BenchAxisKey =
   | "costEfficiency";
 
 export interface BenchmarkRow {
-  /** 具体的なモデル名。例: "GPT-5.5"。 */
+  /** 具体的なモデル名。例: "GPT-5.2"。 */
   model: string;
   /** 紐づくモデル系列の slug（/models/[slug] へのリンク）。 */
   seriesSlug: string;
   companySlug: string;
+  /** 編集部推定の6軸（コーディングは下記の実測で上書き表示）。 */
   scores: Record<BenchAxisKey, number>;
-  /** ベンチマークの出典。未連携時は「編集部推定」。 */
+  /**
+   * コーディング軸の実ベンチマーク（SWE-bench Verified 等）。
+   * value が null の場合はリーダーボード未掲載 → 編集部推定にフォールバック。
+   */
+  coding: {
+    metric: string;
+    value: number | null;
+    source: string;
+    url: string;
+    date: string;
+    confidence: Confidence;
+  };
+  /** 非コーディング軸の出典ラベル（現状は編集部推定）。 */
   source: string;
   confidence: Confidence;
   notes: string;

@@ -55,21 +55,32 @@ export default function BenchmarksPage() {
     };
   });
 
-  // Model View: 具体モデル行（プレースホルダ）。
+  // Model View: 具体モデル行。コーディング軸は実測値（あれば）で上書き。
   const modelRows: ModelRow[] = benchmarkRows.map((r) => {
+    const scores = {
+      ...r.scores,
+      coding: r.coding.value ?? r.scores.coding,
+    };
     const overall = Math.round(
-      AXIS_KEYS.reduce((a, k) => a + r.scores[k], 0) / AXIS_KEYS.length
+      AXIS_KEYS.reduce((a, k) => a + scores[k], 0) / AXIS_KEYS.length
     );
     return {
       model: r.model,
       seriesSlug: r.seriesSlug,
       companyName: companyName(r.companySlug),
-      scores: r.scores,
+      scores,
       overall,
       source: r.source,
       confidence: r.confidence,
       notes: r.notes,
       lastUpdated: r.lastUpdated,
+      coding: {
+        metric: r.coding.metric,
+        value: r.coding.value,
+        source: r.coding.source,
+        url: r.coding.url,
+        date: r.coding.date,
+      },
     };
   });
 
@@ -125,13 +136,24 @@ export default function BenchmarksPage() {
       <div className="panel p-6">
         <p className="label-eyebrow mb-2">スコアと出典について</p>
         <p className="text-xs leading-relaxed text-ink-muted">
-          これらの列は、モデルを評価する8指標フレームワークのうち6軸を抜粋したものです。総合は表示軸の平均です。各行には信頼度（High / Medium / Low）と更新日を併記しています。Model View の数値は現状すべて
-          <span className="text-ink">編集部推定のプレースホルダ</span>
-          で、定量的な公開ベンチマークフィード・API価格・レイテンシのテレメトリが入り次第、行単位で差し替えられる構造です。各指標の定義は
+          これらの列は、モデルを評価する8指標フレームワークのうち6軸を抜粋したものです。総合は表示軸の平均です。各行には信頼度（High / Medium / Low）と更新日を併記しています。
+          <span className="text-ink">
+            Model View のコーディング列は SWE-bench Verified の実測値
+          </span>
+          で、各セルの「SWE」リンクから出典に飛べます（出典:{" "}
+          <a
+            href="https://llm-stats.com/benchmarks/swe-bench-verified"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent hover:underline"
+          >
+            llm-stats.com
+          </a>
+          、2026-06-15 時点。フロンティアモデルは汚染の指摘があるため confidence は medium）。SWE-bench 未掲載のモデル（Llama・Grok）は「推定」と表示し、編集部推定にフォールバックしています。その他の5軸は引き続き編集部推定で、実フィードが入り次第ひも付けます。各指標の定義と信頼度の意味は
           <Link href="/methodology" className="text-accent hover:underline">
             評価手法
           </Link>
-          、信頼度の意味も同ページに記載しています。
+          に記載しています。
         </p>
       </div>
 

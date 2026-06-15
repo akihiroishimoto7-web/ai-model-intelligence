@@ -40,6 +40,14 @@ export interface ModelRow {
   confidence: Confidence;
   notes: string;
   lastUpdated: string;
+  /** コーディング軸の実ベンチマーク。value が null なら未掲載（編集部推定）。 */
+  coding: {
+    metric: string;
+    value: number | null;
+    source: string;
+    url: string;
+    date: string;
+  };
 }
 
 function tone(v: number): string {
@@ -230,16 +238,51 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
                     <td className="mono-num px-3 py-3.5 text-right font-semibold text-ink">
                       {row.overall}
                     </td>
-                    {AXES.map((a) => (
-                      <td
-                        key={a.key}
-                        className={`mono-num px-3 py-3.5 text-right ${tone(
-                          row.scores[a.key]
-                        )}`}
-                      >
-                        {row.scores[a.key]}
-                      </td>
-                    ))}
+                    {AXES.map((a) => {
+                      if (a.key === "coding") {
+                        const real = row.coding.value !== null;
+                        return (
+                          <td
+                            key={a.key}
+                            className={`mono-num px-3 py-3.5 text-right ${tone(
+                              row.scores.coding
+                            )}`}
+                            title={
+                              real
+                                ? `${row.coding.metric}: ${row.coding.value}%（出典 ${row.coding.source}, ${row.coding.date}）`
+                                : `${row.coding.metric} 未掲載 — 編集部推定`
+                            }
+                          >
+                            {row.scores.coding}
+                            {real ? (
+                              <a
+                                href={row.coding.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="ml-1 align-super text-[9px] font-medium text-accent hover:underline"
+                              >
+                                SWE
+                              </a>
+                            ) : (
+                              <span className="ml-1 align-super text-[9px] text-ink-faint">
+                                推定
+                              </span>
+                            )}
+                          </td>
+                        );
+                      }
+                      return (
+                        <td
+                          key={a.key}
+                          className={`mono-num px-3 py-3.5 text-right ${tone(
+                            row.scores[a.key]
+                          )}`}
+                        >
+                          {row.scores[a.key]}
+                        </td>
+                      );
+                    })}
                     <td className="px-3 py-3.5 text-xs text-ink-muted">
                       {row.source}
                     </td>

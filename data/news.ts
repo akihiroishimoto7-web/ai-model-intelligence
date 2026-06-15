@@ -13,6 +13,16 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-06-16",
+    title: "ベンチマークに SWE-bench Verified の実測値を反映（コーディング軸）",
+    summary:
+      "Model View のコーディング列を、SWE-bench Verified の公開実測値（出典: llm-stats.com, 2026-06-15）に置き換え。Claude Fable 5 が95.0%で首位、Gemini 3.1 Pro・DeepSeek V4 Pro Max が80.6%、GPT-5.2が80.0%。指標ヒートマップも追加した。",
+    category: "research",
+    companySlugs: ["anthropic", "google-deepmind", "openai", "deepseek", "mistral"],
+    modelSlugs: ["claude", "gemini", "gpt", "deepseek", "mistral"],
+    source: "llm-stats.com（SWE-bench Verified）",
+  },
+  {
     date: "2026-06-12",
     title: "効率路線の価格圧力が市場全体に波及",
     summary:

@@ -3,42 +3,77 @@ import type { BenchmarkRow } from "./types";
 // ---------------------------------------------------------------------------
 // ベンチマーク「Model View」用の具体モデル行。
 //
-// ★ 現状はすべて編集部推定のプレースホルダです。実ベンチマークが入ったら
-//   scores / source / confidence / lastUpdated を行単位で差し替えてください。
-//   構造は実データをそのまま受け止められるよう設計しています。
+// コーディング軸は SWE-bench Verified の実測値（出典付き）。
+//   出典: llm-stats.com（SWE-bench Verified、2026-06-15 時点）
+//   https://llm-stats.com/benchmarks/swe-bench-verified
+//   ※リーダーボードはフロンティアモデルで汚染(contamination)の指摘があるため、
+//     confidence は medium とし、未掲載モデルは編集部推定にフォールバックする。
 //
-// 6軸: reasoning / coding / multimodal / longContext / toolUse / costEfficiency
+// 他の5軸（推論/マルチモーダル/長文脈/エージェント/コスト効率）は現状すべて
+// 編集部推定のプレースホルダ。実データが入り次第、行単位で差し替え可能。
 // ---------------------------------------------------------------------------
 
+const SWE = {
+  metric: "SWE-bench Verified",
+  source: "llm-stats.com",
+  url: "https://llm-stats.com/benchmarks/swe-bench-verified",
+  date: "2026-06-15",
+} as const;
+
 export const benchmarkRows: BenchmarkRow[] = [
-  {
-    model: "GPT-5.5",
-    seriesSlug: "gpt",
-    companySlug: "openai",
-    scores: { reasoning: 95, coding: 93, multimodal: 94, longContext: 89, toolUse: 93, costEfficiency: 75 },
-    source: "編集部推定（プレースホルダ）",
-    confidence: "medium",
-    notes: "総合バランス型。最新世代の想定値。",
-    lastUpdated: "2026-06-15",
-  },
   {
     model: "Claude Fable 5",
     seriesSlug: "claude",
     companySlug: "anthropic",
-    scores: { reasoning: 94, coding: 96, multimodal: 86, longContext: 93, toolUse: 95, costEfficiency: 78 },
-    source: "編集部推定（プレースホルダ）",
+    scores: { reasoning: 94, coding: 95, multimodal: 86, longContext: 93, toolUse: 95, costEfficiency: 78 },
+    coding: { ...SWE, value: 95.0, confidence: "medium" },
+    source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "コーディング・エージェントで最上位想定。",
+    notes: "SWE-bench Verified 首位。コーディング・エージェントで最上位。",
     lastUpdated: "2026-06-15",
   },
   {
-    model: "Gemini 3.0 Pro",
+    model: "Gemini 3.1 Pro",
     seriesSlug: "gemini",
     companySlug: "google-deepmind",
-    scores: { reasoning: 93, coding: 91, multimodal: 96, longContext: 96, toolUse: 90, costEfficiency: 83 },
-    source: "編集部推定（プレースホルダ）",
+    scores: { reasoning: 92, coding: 81, multimodal: 96, longContext: 96, toolUse: 90, costEfficiency: 83 },
+    coding: { ...SWE, value: 80.6, confidence: "medium" },
+    source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "マルチモーダル・長文脈に強み。",
+    notes: "マルチモーダル・長文脈に強み。SWE-bench も上位。",
+    lastUpdated: "2026-06-15",
+  },
+  {
+    model: "GPT-5.2",
+    seriesSlug: "gpt",
+    companySlug: "openai",
+    scores: { reasoning: 95, coding: 80, multimodal: 94, longContext: 89, toolUse: 93, costEfficiency: 75 },
+    coding: { ...SWE, value: 80.0, confidence: "medium" },
+    source: "編集部推定（コーディング除く）",
+    confidence: "medium",
+    notes: "総合バランス型。最新世代の代表モデル。",
+    lastUpdated: "2026-06-15",
+  },
+  {
+    model: "DeepSeek V4 Pro Max",
+    seriesSlug: "deepseek",
+    companySlug: "deepseek",
+    scores: { reasoning: 89, coding: 81, multimodal: 71, longContext: 85, toolUse: 79, costEfficiency: 96 },
+    coding: { ...SWE, value: 80.6, confidence: "medium" },
+    source: "編集部推定（コーディング除く）",
+    confidence: "medium",
+    notes: "コスト対性能が突出。コーディングも上位水準。",
+    lastUpdated: "2026-06-15",
+  },
+  {
+    model: "Mistral Medium 3.5",
+    seriesSlug: "mistral",
+    companySlug: "mistral",
+    scores: { reasoning: 83, coding: 78, multimodal: 76, longContext: 81, toolUse: 79, costEfficiency: 90 },
+    coding: { ...SWE, value: 77.6, confidence: "medium" },
+    source: "編集部推定（コーディング除く）",
+    confidence: "medium",
+    notes: "効率と欧州主権。中位フロンティア。",
     lastUpdated: "2026-06-15",
   },
   {
@@ -46,9 +81,10 @@ export const benchmarkRows: BenchmarkRow[] = [
     seriesSlug: "llama",
     companySlug: "meta-ai",
     scores: { reasoning: 85, coding: 84, multimodal: 81, longContext: 83, toolUse: 81, costEfficiency: 93 },
-    source: "編集部推定（プレースホルダ）",
+    coding: { ...SWE, value: null, confidence: "low" },
+    source: "編集部推定",
     confidence: "low",
-    notes: "オープンウェイト。自前ホスティング前提。",
+    notes: "SWE-bench Verified 未掲載。オープンウェイト、自前ホスティング前提。",
     lastUpdated: "2026-06-15",
   },
   {
@@ -56,29 +92,10 @@ export const benchmarkRows: BenchmarkRow[] = [
     seriesSlug: "grok",
     companySlug: "xai",
     scores: { reasoning: 88, coding: 85, multimodal: 83, longContext: 85, toolUse: 81, costEfficiency: 80 },
-    source: "編集部推定（プレースホルダ）",
+    coding: { ...SWE, value: null, confidence: "low" },
+    source: "編集部推定",
     confidence: "low",
-    notes: "リアルタイム情報に強み。検証は限定的。",
-    lastUpdated: "2026-06-15",
-  },
-  {
-    model: "DeepSeek V3",
-    seriesSlug: "deepseek",
-    companySlug: "deepseek",
-    scores: { reasoning: 89, coding: 87, multimodal: 71, longContext: 85, toolUse: 79, costEfficiency: 96 },
-    source: "編集部推定（プレースホルダ）",
-    confidence: "medium",
-    notes: "コスト対性能が突出。マルチモーダルは弱い。",
-    lastUpdated: "2026-06-15",
-  },
-  {
-    model: "Mistral Large 3",
-    seriesSlug: "mistral",
-    companySlug: "mistral",
-    scores: { reasoning: 83, coding: 82, multimodal: 76, longContext: 81, toolUse: 79, costEfficiency: 90 },
-    source: "編集部推定（プレースホルダ）",
-    confidence: "low",
-    notes: "効率と欧州主権。中位フロンティア。",
+    notes: "SWE-bench Verified 未掲載。リアルタイム情報に強み。",
     lastUpdated: "2026-06-15",
   },
 ];
