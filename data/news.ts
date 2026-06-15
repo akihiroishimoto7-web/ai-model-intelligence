@@ -14,11 +14,11 @@ import type { NewsItem, NewsCategory } from "./types";
 export const news: NewsItem[] = [
   {
     date: "2026-06-16",
-    title: "配布力・エコシステムの定義を整理し、Googleの配布力を上方修正",
+    title: "エコシステムを広義のプラットフォーム定義に変更し、Googleを首位に",
     summary:
-      "『配布力＝Search/OS/オフィス等への既定組み込みを含む構造的リーチ』『エコシステム＝AI開発者の勢い』と切り分けを明確化。これに伴いGoogle DeepMindの配布力を95→97（OpenAIは97→95）、エコシステムを88→90に修正。Searchとモバイルの既定配布で実質最大級という実態を反映した。",
+      "一般認識に合わせ、エコシステム指標を『OS・ストア・クラウド・オフィス基盤＋開発者・第三者統合・APIを含む広義のプラットフォーム』へ再定義。Google DeepMindのエコシステムを90→96で首位に、OpenAIは95→92（API統合は最普及だが自社プラットフォーム基盤を持たない）、Metaは90→92。あわせて配布力もGoogle 97 / OpenAI 95 に整理済み。",
     category: "company",
-    companySlugs: ["google-deepmind", "openai"],
+    companySlugs: ["google-deepmind", "openai", "meta-ai"],
   },
   {
     date: "2026-06-16",

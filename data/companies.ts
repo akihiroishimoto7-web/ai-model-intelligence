@@ -39,7 +39,7 @@ export const companies: Company[] = [
       researchOutput: score(90, "medium", "影響力ある公開研究は多いが、近年は技術詳細の開示が縮小。"),
       computeInfrastructure: score(92, "medium", "Azureを通じた計算資源は大きいが、規模の数値は非公開。"),
       safetyGovernance: score(80, "low", "安全性方針は表明されるが、ガバナンスの実態評価は定性的。"),
-      ecosystemStrength: score(95, "high", "AI開発者エコシステムの中心。大半のAIツールの既定統合先で、SDK・連携の広がりは観測可能。", "2026-06-16", [{ label: "公開エコシステム・統合事例" }]),
+      ecosystemStrength: score(92, "high", "AI開発者エコシステムの中心でAPI第三者統合は最普及。ただし自社OS/クラウド基盤を持たず、広義のプラットフォーム到達ではGoogleに劣る。", "2026-06-16", [{ label: "公開エコシステム・統合事例" }]),
     },
     strengths: [
       "ChatGPTによる最大の消費者認知と、最も広く統合されたAPI。",
@@ -65,7 +65,7 @@ export const companies: Company[] = [
       text: "依然として配布力のリーダー。一方で性能の優位は、推論とコーディングでAnthropicとGoogleが肉薄し、わずかな差まで縮まっている。",
     },
     scoreRationale:
-      "配布力・エコシステム・性能で最上位。安全性は、表明する方針と公のガバナンスの混乱との差を踏まえ、同業他社をやや下回る評価とした。",
+      "性能・研究・AI開発者向けエコシステムで最上位級。配布力と広義のプラットフォーム・エコシステムでは、Search/OS/クラウド基盤を持つGoogleに次ぐ。安全性は、表明する方針と公のガバナンスの混乱との差を踏まえ、同業他社をやや下回る評価とした。",
   },
   {
     slug: "anthropic",
@@ -160,7 +160,7 @@ export const companies: Company[] = [
       researchOutput: score(96, "high", "査読論文・主要会議での発表数と影響力が観測可能。", "2026-06-15", [{ label: "公開論文・主要学会" }]),
       computeInfrastructure: score(97, "medium", "自社TPUを大規模保有。具体規模は一部非公開。"),
       safetyGovernance: score(85, "low", "安全性体制は整備されるが、評価は主に定性的。"),
-      ecosystemStrength: score(90, "medium", "Android/Play/Cloud/Workspaceの巨大な開発者基盤。AI開発者の既定統合先ではOpenAIに次ぐが、差は縮小中。"),
+      ecosystemStrength: score(96, "high", "Android・Play・Chrome・Cloud・Workspaceに加えAI開発者基盤も広く、プラットフォーム・エコシステムは最大級。", "2026-06-16", [{ label: "公開プラットフォーム・開発者統計" }]),
     },
     strengths: [
       "自社TPUによる垂直統合された計算資源を超大規模で保有。",
@@ -186,7 +186,7 @@ export const companies: Company[] = [
       text: "近年のGeminiは正真正銘フロンティア級。TPUの経済性とSearchの配布力を併せ持つGoogleは、長期で構造的な脅威だ。",
     },
     scoreRationale:
-      "計算資源と研究で首位、性能もフロンティア寸前。安全性と企業導入は強いが、その各分野の専門リーダーには一歩譲る。",
+      "計算資源・研究・配布力・プラットフォーム・エコシステムで首位級、性能もフロンティア寸前。安全性と企業導入は強いが、その各分野の専門リーダーには一歩譲る。",
   },
   {
     slug: "meta-ai",
@@ -224,7 +224,7 @@ export const companies: Company[] = [
       researchOutput: score(89, "high", "FAIRの公開研究は多産で、オープンリリースが下流を形作る。", "2026-06-15", [{ label: "公開論文・オープンリリース" }]),
       computeInfrastructure: score(90, "medium", "潤沢な資金に支えた大規模増強。具体規模は一部非公開。"),
       safetyGovernance: score(74, "low", "オープン配布は安全性制御を難しくする。評価は定性的。"),
-      ecosystemStrength: score(90, "high", "ローカル/オンプレ/FTの起点として比類なき重力。", "2026-06-15", [{ label: "オープンモデル採用状況" }]),
+      ecosystemStrength: score(92, "high", "オープンウェイトの重力に加え、巨大な消費者プラットフォームと開発者基盤。広義エコシステムで上位。", "2026-06-16", [{ label: "オープンモデル採用状況" }]),
     },
     strengths: [
       "オープンウェイトのエコシステムを規定。Llamaはファインチューニングの既定の土台。",

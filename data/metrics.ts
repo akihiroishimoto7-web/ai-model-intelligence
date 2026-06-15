@@ -55,7 +55,7 @@ export const COMPANY_METRICS: MetricDefinition<CompanyMetricKey>[] = [
     label: "エコシステム",
     short: "エコシステム",
     description:
-      "AI・開発者エコシステムの強さ。開発者の支持、ツール、第三者統合、APIを軸とした周辺の勢い。OS/ストア等の広範なプラットフォーム到達は『配布力』で評価する。",
+      "プラットフォーム・エコシステムの強さ。OS・ストア・クラウド・オフィス基盤、開発者の支持、第三者統合、APIまでを含む広義の周辺の勢い。",
   },
 ];
 
