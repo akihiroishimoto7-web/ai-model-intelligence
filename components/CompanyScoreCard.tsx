@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Company } from "@/data/types";
-import { companyOverall } from "@/data/metrics";
+import { companyOverall, aggregateConfidence, COMPANY_METRICS } from "@/data/metrics";
+import { ConfidenceBadge } from "./ConfidenceBadge";
+import { EvidenceBadges } from "./EvidenceBadges";
 
 interface Props {
   company: Company;
@@ -15,6 +17,9 @@ function overallTone(v: number): string {
 /** 概要ページのランキングで使う企業サマリーカード。 */
 export function CompanyScoreCard({ company, rank }: Props) {
   const overall = companyOverall(company.scores);
+  const confidence = aggregateConfidence(
+    COMPANY_METRICS.map((m) => company.scores[m.key])
+  );
   return (
     <Link
       href={`/companies/${company.slug}`}
@@ -34,45 +39,58 @@ export function CompanyScoreCard({ company, rank }: Props) {
             </p>
           </div>
         </div>
-        <div className="text-right">
-          <div className={`mono-num text-[28px] font-semibold leading-none ${overallTone(overall)}`}>
+        <div className="flex flex-col items-end gap-1.5">
+          <div
+            className={`mono-num text-[28px] font-semibold leading-none ${overallTone(
+              overall
+            )}`}
+          >
             {overall}
           </div>
-          <div className="label-eyebrow mt-1.5">総合</div>
+          <ConfidenceBadge confidence={confidence} prefix="Confidence" />
         </div>
       </div>
 
+      {/* score chips */}
       <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-ink-faint">
         <span>
           性能{" "}
           <span className="mono-num text-ink-muted">
-            {company.scores.modelCapability}
+            {company.scores.modelCapability.value}
           </span>
         </span>
         <span>
           配布力{" "}
           <span className="mono-num text-ink-muted">
-            {company.scores.productDistribution}
+            {company.scores.productDistribution.value}
           </span>
         </span>
         <span>
           計算資源{" "}
           <span className="mono-num text-ink-muted">
-            {company.scores.computeInfrastructure}
+            {company.scores.computeInfrastructure.value}
           </span>
         </span>
         <span>
           安全性{" "}
           <span className="mono-num text-ink-muted">
-            {company.scores.safetyGovernance}
+            {company.scores.safetyGovernance.value}
           </span>
         </span>
         <span>
           エコシステム{" "}
           <span className="mono-num text-ink-muted">
-            {company.scores.ecosystemStrength}
+            {company.scores.ecosystemStrength.value}
           </span>
         </span>
+      </div>
+
+      {/* evidence */}
+      <div className="mt-4 border-t border-line pt-3.5">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+          Evidence
+        </p>
+        <EvidenceBadges evidence={company.evidence} />
       </div>
     </Link>
   );

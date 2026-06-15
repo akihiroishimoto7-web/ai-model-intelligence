@@ -1,21 +1,70 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { models } from "@/data/models";
-import { companies } from "@/data/companies";
-import { MODEL_METRICS } from "@/data/metrics";
-import { BenchmarkTable } from "@/components/BenchmarkTable";
+import { companies, getCompany } from "@/data/companies";
+import { benchmarkRows } from "@/data/benchmarks";
+import { MODEL_METRICS, aggregateConfidence, latestDate } from "@/data/metrics";
+import {
+  BenchmarkExplorer,
+  type SeriesRow,
+  type ModelRow,
+} from "@/components/BenchmarkExplorer";
 import { SITE, formatDate } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "ベンチマーク比較",
   description:
-    "フロンティアモデル系列を、推論・コーディング・マルチモーダル・ロングコンテキスト・エージェント・コスト効率の観点で横並び比較。",
+    "フロンティアモデルを、推論・コーディング・マルチモーダル・長文脈・エージェント・コスト効率の観点で横並び比較。出典・信頼度・更新日つき。",
 };
 
+const AXIS_KEYS = [
+  "reasoning",
+  "coding",
+  "multimodal",
+  "longContext",
+  "toolUse",
+  "costEfficiency",
+] as const;
+
 export default function BenchmarksPage() {
-  const companyNames = Object.fromEntries(
-    companies.map((c) => [c.slug, c.name])
-  );
+  const companyName = (slug: string) => getCompany(slug)?.name ?? slug;
+
+  // Series View: 系列の編集部評価から、6軸の値と集計信頼度・最終更新日を作る。
+  const seriesRows: SeriesRow[] = models.map((m) => {
+    const scores = Object.fromEntries(
+      AXIS_KEYS.map((k) => [k, m.scores[k].value])
+    ) as SeriesRow["scores"];
+    const overall = Math.round(
+      AXIS_KEYS.reduce((a, k) => a + m.scores[k].value, 0) / AXIS_KEYS.length
+    );
+    return {
+      slug: m.slug,
+      series: m.series,
+      companyName: companyName(m.companySlug),
+      scores,
+      overall,
+      confidence: aggregateConfidence(AXIS_KEYS.map((k) => m.scores[k])),
+      lastUpdated: latestDate(AXIS_KEYS.map((k) => m.scores[k].lastUpdated)),
+    };
+  });
+
+  // Model View: 具体モデル行（プレースホルダ）。
+  const modelRows: ModelRow[] = benchmarkRows.map((r) => {
+    const overall = Math.round(
+      AXIS_KEYS.reduce((a, k) => a + r.scores[k], 0) / AXIS_KEYS.length
+    );
+    return {
+      model: r.model,
+      seriesSlug: r.seriesSlug,
+      companyName: companyName(r.companySlug),
+      scores: r.scores,
+      overall,
+      source: r.source,
+      confidence: r.confidence,
+      notes: r.notes,
+      lastUpdated: r.lastUpdated,
+    };
+  });
 
   return (
     <div className="space-y-10">
@@ -25,20 +74,22 @@ export default function BenchmarksPage() {
           モデル ベンチマーク比較
         </h1>
         <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-muted">
-          フラッグシップのモデル系列を横並びで比較します。各列の見出しをクリックすると並べ替えできます。スコアは、公開ベンチマーク・実務評価・プロダクト展開状況を総合した編集部評価であり、各社の公式数値ではありません。
+          フロンティアモデルを横並びで比較します。各列の見出しをクリックで並べ替え、右上のトグルで「系列単位（Series）」と「具体モデル単位（Model）」を切り替えられます。スコアは、公開ベンチマーク・実務評価・プロダクト展開状況を総合した編集部評価であり、各社の公式数値ではありません。
         </p>
       </header>
 
-      <BenchmarkTable models={models} companyNames={companyNames} />
+      <BenchmarkExplorer seriesRows={seriesRows} modelRows={modelRows} />
 
       <div className="panel p-6">
-        <p className="label-eyebrow mb-2">スコアに関する注記</p>
+        <p className="label-eyebrow mb-2">スコアと出典について</p>
         <p className="text-xs leading-relaxed text-ink-muted">
-          これらの列は、モデルを評価する8指標フレームワークの一部を抜粋したものです。総合スコアは全指標の等加重平均です。定量的な公開ベンチマークフィード（推論・コーディング・マルチモーダルのリーダーボード等）、API価格、レイテンシのテレメトリは統合予定で、現在の値は暫定推定です。各指標の定義は
+          これらの列は、モデルを評価する8指標フレームワークのうち6軸を抜粋したものです。総合は表示軸の平均です。各行には信頼度（High / Medium / Low）と更新日を併記しています。Model View の数値は現状すべて
+          <span className="text-ink">編集部推定のプレースホルダ</span>
+          で、定量的な公開ベンチマークフィード・API価格・レイテンシのテレメトリが入り次第、行単位で差し替えられる構造です。各指標の定義は
           <Link href="/methodology" className="text-accent hover:underline">
             評価手法
           </Link>
-          をご覧ください。
+          、信頼度の意味も同ページに記載しています。
         </p>
       </div>
 

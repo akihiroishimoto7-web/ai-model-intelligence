@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { COMPANY_METRICS, MODEL_METRICS } from "@/data/metrics";
+import {
+  COMPANY_METRICS,
+  MODEL_METRICS,
+  EVIDENCE_TYPES,
+  CONFIDENCE_LABEL,
+  CONFIDENCE_DEFINITION,
+} from "@/data/metrics";
+import type { Confidence } from "@/data/types";
 import { MethodologySection } from "@/components/MethodologySection";
+import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { SITE, formatDate } from "@/lib/site";
+
+const CONFIDENCE_ORDER: Confidence[] = ["high", "medium", "low"];
 
 export const metadata: Metadata = {
   title: "評価手法",
@@ -53,6 +63,62 @@ export default function MethodologyPage() {
           総合スコアは、構成する各指標の等加重平均です。定量的なフィードを統合するにつれ、重み付けは見直し、本ページに記載します。スナップショット日は各ページに表示しています。
         </p>
       </MethodologySection>
+
+      {/* score structure */}
+      <MethodologySection
+        eyebrow="データ構造"
+        title="1つのスコアが持つ情報"
+      >
+        <p>
+          各スコアは単なる数値ではなく、根拠・信頼度・出典・更新日を伴うオブジェクトとして保持しています。これにより、どのスコアが実データに裏付けられ、どれが編集部の判断かを利用者が区別できます。実データが入った際は、同じ構造のまま値を差し替えるだけで反映されます。
+        </p>
+        <pre className="mt-2 overflow-x-auto rounded-xl border border-line bg-canvas-mist p-4 font-mono text-[11px] leading-relaxed text-ink-muted">
+{`{
+  value: 92,                       // 0–100
+  confidence: "medium",            // high | medium | low
+  evidenceSummary: "公開ベンチで上位、配布も広い。",
+  sources: [],                     // 空 = 実データ未連携（編集部評価）
+  lastUpdated: "2026-06-15"
+}`}
+        </pre>
+      </MethodologySection>
+
+      {/* confidence definitions */}
+      <section className="panel p-7">
+        <p className="label-eyebrow mb-5">信頼度（Confidence）の定義</p>
+        <dl className="space-y-4">
+          {CONFIDENCE_ORDER.map((c) => (
+            <div key={c} className="flex flex-col gap-1.5 sm:flex-row sm:gap-4">
+              <dt className="sm:w-28 sm:shrink-0">
+                <ConfidenceBadge confidence={c} size="sm" />
+              </dt>
+              <dd className="text-sm leading-relaxed text-ink-muted">
+                <span className="font-medium text-ink">{CONFIDENCE_LABEL[c]}</span>
+                {" — "}
+                {CONFIDENCE_DEFINITION[c]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* evidence taxonomy */}
+      <section className="panel p-7">
+        <p className="label-eyebrow mb-3">根拠カテゴリー（Evidence）</p>
+        <p className="mb-4 text-sm leading-relaxed text-ink-muted">
+          企業評価は、次の根拠カテゴリーに依拠します。各企業ページのカードに、その企業の評価が現在どのカテゴリーに基づくかをバッジで示しています。
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {EVIDENCE_TYPES.map((e) => (
+            <span
+              key={e.key}
+              className="rounded-md border border-line bg-canvas-mist px-2.5 py-1 text-xs font-medium text-ink-muted"
+            >
+              {e.label}
+            </span>
+          ))}
+        </div>
+      </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="panel p-7">
@@ -106,6 +172,24 @@ export default function MethodologyPage() {
           </code>
           ）は、UIを作り直さずにこれらのフィードを接続できるよう、型付けと正規化を行っています。
         </p>
+      </MethodologySection>
+
+      <MethodologySection eyebrow="限界" title="このスコアの限界（Limitations）">
+        <ul className="space-y-2.5">
+          {[
+            "現時点のスコアは暫定であり、定量的な公開ベンチマークや価格・レイテンシの実測データに直接ひも付いていない項目が多く含まれます。",
+            "「企業導入」「安全性・ガバナンス」など観測が難しい指標は信頼度 Low が中心で、実態と乖離する可能性があります。",
+            "公開ベンチマークは特定タスクの一断面に過ぎず、実務性能や運用上の信頼性を完全には代表しません。",
+            "各社のモデルは更新が速く、本サイトはスナップショットです。最新リリース直後は反映が遅れることがあります。",
+            "等加重平均は単純化であり、用途によって各指標の重要度は大きく異なります（重み付けは将来見直します）。",
+            "編集部の判断が残るため、選定や表現にバイアスが含まれうる点は明示しておきます。",
+          ].map((t) => (
+            <li key={t} className="flex gap-3 text-sm text-ink-muted">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-signal-warn" />
+              {t}
+            </li>
+          ))}
+        </ul>
       </MethodologySection>
 
       <div className="panel bg-canvas-mist p-6 text-xs leading-relaxed text-ink-faint">

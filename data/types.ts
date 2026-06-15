@@ -26,8 +26,43 @@ export type ModelMetricKey =
   | "costEfficiency"
   | "reliability";
 
-export type CompanyScores = Record<CompanyMetricKey, number>;
-export type ModelScores = Record<ModelMetricKey, number>;
+// ---------------------------------------------------------------------------
+// スコアは単なる数値ではなく、信頼度・根拠・出典・更新日を持つオブジェクト。
+// 将来、公開ベンチマークやAPI価格などの実データへ各フィールドを差し替えられる。
+// ---------------------------------------------------------------------------
+
+/** スコアの確からしさ。 */
+export type Confidence = "high" | "medium" | "low";
+
+/** 根拠となる出典。url は任意（未連携時はラベルのみ）。 */
+export interface Source {
+  label: string;
+  url?: string;
+}
+
+/** 1つのスコア。value は 0–100。 */
+export interface ScoreEntry {
+  value: number;
+  confidence: Confidence;
+  /** このスコアの根拠の要約（1行）。 */
+  evidenceSummary: string;
+  /** 出典。空配列は「実データ未連携（編集部評価）」を意味する。 */
+  sources: Source[];
+  /** ISO 日付（YYYY-MM-DD）。 */
+  lastUpdated: string;
+}
+
+export type CompanyScores = Record<CompanyMetricKey, ScoreEntry>;
+export type ModelScores = Record<ModelMetricKey, ScoreEntry>;
+
+/** 企業評価の根拠カテゴリー（カードのバッジに使用）。 */
+export type EvidenceKey =
+  | "publicBenchmarks"
+  | "productDistribution"
+  | "enterpriseAdoption"
+  | "apiPricing"
+  | "latencyThroughput"
+  | "developerEcosystem";
 
 /** Human-readable metadata for each metric, used by charts and tables. */
 export interface MetricDefinition<K extends string> {
@@ -59,6 +94,8 @@ export interface Company {
   leadership: Leader[];
   /** 組織の思想・理念。 */
   philosophy: string;
+  /** 総合評価が依拠する根拠カテゴリー（カードのバッジに表示）。 */
+  evidence: EvidenceKey[];
   scores: CompanyScores;
   strengths: string[];
   risks: string[];
@@ -82,6 +119,35 @@ export interface Company {
 export interface BenchmarkRef {
   name: string;
   detail: string;
+}
+
+// ---------------------------------------------------------------------------
+// ベンチマーク「Model View」用の具体モデル行。Series View が編集部の系列評価
+// であるのに対し、こちらは個別モデル単位で、出典・更新日・注記を持つ。
+// 実ベンチマークデータが入ったら scores / source / lastUpdated を差し替える。
+// ---------------------------------------------------------------------------
+
+/** Model View で横並び比較する6軸。 */
+export type BenchAxisKey =
+  | "reasoning"
+  | "coding"
+  | "multimodal"
+  | "longContext"
+  | "toolUse"
+  | "costEfficiency";
+
+export interface BenchmarkRow {
+  /** 具体的なモデル名。例: "GPT-5.5"。 */
+  model: string;
+  /** 紐づくモデル系列の slug（/models/[slug] へのリンク）。 */
+  seriesSlug: string;
+  companySlug: string;
+  scores: Record<BenchAxisKey, number>;
+  /** ベンチマークの出典。未連携時は「編集部推定」。 */
+  source: string;
+  confidence: Confidence;
+  notes: string;
+  lastUpdated: string;
 }
 
 /** 更新履歴・ニュースの分類。 */

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { models, getModel } from "@/data/models";
 import { getCompany } from "@/data/companies";
-import { MODEL_METRICS, modelOverall } from "@/data/metrics";
+import { MODEL_METRICS, modelOverall, aggregateConfidence } from "@/data/metrics";
 import { ScoreBar } from "@/components/ScoreBar";
 import { ScoreChart } from "@/components/ScoreChart";
+import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
 import { newsForModel } from "@/data/news";
 
@@ -38,10 +39,13 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
 
   const axes = MODEL_METRICS.map((m) => ({
     label: m.short,
-    value: model.scores[m.key],
+    value: model.scores[m.key].value,
   }));
 
   const relatedNews = newsForModel(model.slug);
+  const overallConfidence = aggregateConfidence(
+    MODEL_METRICS.map((m) => model.scores[m.key])
+  );
 
   return (
     <div className="space-y-14">
@@ -97,11 +101,12 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
             </div>
           </dl>
         </div>
-        <div className="panel flex flex-col items-center justify-center bg-canvas-mist p-7 lg:w-44">
+        <div className="panel flex flex-col items-center justify-center gap-2 bg-canvas-mist p-7 lg:w-44">
           <div className="mono-num text-5xl font-semibold text-accent">
             {overall}
           </div>
-          <div className="label-eyebrow mt-2">スコア</div>
+          <div className="label-eyebrow">スコア</div>
+          <ConfidenceBadge confidence={overallConfidence} prefix="Confidence" />
         </div>
       </header>
 
@@ -114,7 +119,7 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
               <ScoreBar
                 key={m.key}
                 label={m.label}
-                value={model.scores[m.key]}
+                entry={model.scores[m.key]}
                 description={m.description}
               />
             ))}
@@ -240,13 +245,13 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
                         {modelOverall(m.scores)}
                       </td>
                       <td className="mono-num px-3 py-3.5 text-right text-ink-muted">
-                        {m.scores.reasoning}
+                        {m.scores.reasoning.value}
                       </td>
                       <td className="mono-num px-3 py-3.5 text-right text-ink-muted">
-                        {m.scores.coding}
+                        {m.scores.coding.value}
                       </td>
                       <td className="mono-num px-3 py-3.5 text-right text-ink-muted">
-                        {m.scores.costEfficiency}
+                        {m.scores.costEfficiency.value}
                       </td>
                     </tr>
                   ))}

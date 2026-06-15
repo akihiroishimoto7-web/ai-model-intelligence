@@ -2,6 +2,9 @@ import type {
   CompanyMetricKey,
   ModelMetricKey,
   MetricDefinition,
+  ScoreEntry,
+  Confidence,
+  EvidenceKey,
 } from "./types";
 
 export const COMPANY_METRICS: MetricDefinition<CompanyMetricKey>[] = [
@@ -114,12 +117,68 @@ export const MODEL_METRICS: MetricDefinition<ModelMetricKey>[] = [
   },
 ];
 
-export function companyOverall(scores: Record<CompanyMetricKey, number>): number {
-  const vals = COMPANY_METRICS.map((m) => scores[m.key]);
+export function companyOverall(
+  scores: Record<CompanyMetricKey, ScoreEntry>
+): number {
+  const vals = COMPANY_METRICS.map((m) => scores[m.key].value);
   return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
 }
 
-export function modelOverall(scores: Record<ModelMetricKey, number>): number {
-  const vals = MODEL_METRICS.map((m) => scores[m.key]);
+export function modelOverall(
+  scores: Record<ModelMetricKey, ScoreEntry>
+): number {
+  const vals = MODEL_METRICS.map((m) => scores[m.key].value);
   return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
 }
+
+// --- Confidence ------------------------------------------------------------
+
+const CONF_WEIGHT: Record<Confidence, number> = { high: 3, medium: 2, low: 1 };
+
+export const CONFIDENCE_LABEL: Record<Confidence, string> = {
+  high: "High",
+  medium: "Medium",
+  low: "Low",
+};
+
+export const CONFIDENCE_LABEL_JA: Record<Confidence, string> = {
+  high: "高",
+  medium: "中",
+  low: "低",
+};
+
+export const CONFIDENCE_DEFINITION: Record<Confidence, string> = {
+  high: "観測可能・検証可能な信号に強く裏付けられる（例：公開ベンチマーク、公表価格）。",
+  medium: "公開情報で部分的に裏付けられるが、編集部の判断が残る。",
+  low: "主に定性評価。実データ連携で大きく動きうる。",
+};
+
+/** 複数スコアの信頼度を重み平均し、代表的な1段階に丸める。 */
+export function aggregateConfidence(entries: ScoreEntry[]): Confidence {
+  if (entries.length === 0) return "low";
+  const avg =
+    entries.reduce((a, e) => a + CONF_WEIGHT[e.confidence], 0) / entries.length;
+  if (avg >= 2.5) return "high";
+  if (avg >= 1.75) return "medium";
+  return "low";
+}
+
+/** ISO 日付配列のうち最も新しいものを返す。 */
+export function latestDate(dates: string[]): string {
+  return dates.reduce((a, b) => (a > b ? a : b), dates[0] ?? "");
+}
+
+// --- Evidence taxonomy -----------------------------------------------------
+
+export const EVIDENCE_TYPES: { key: EvidenceKey; label: string }[] = [
+  { key: "publicBenchmarks", label: "Public benchmarks" },
+  { key: "productDistribution", label: "Product distribution" },
+  { key: "enterpriseAdoption", label: "Enterprise adoption" },
+  { key: "apiPricing", label: "API pricing" },
+  { key: "latencyThroughput", label: "Latency / throughput" },
+  { key: "developerEcosystem", label: "Developer ecosystem" },
+];
+
+export const EVIDENCE_LABEL: Record<EvidenceKey, string> = Object.fromEntries(
+  EVIDENCE_TYPES.map((e) => [e.key, e.label])
+) as Record<EvidenceKey, string>;

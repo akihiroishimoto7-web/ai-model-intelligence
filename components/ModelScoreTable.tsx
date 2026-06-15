@@ -66,10 +66,10 @@ export function ModelScoreTable({ models, columns }: Props) {
                     <td
                       key={m.key}
                       className={`mono-num px-3 py-3.5 text-right ${cellTone(
-                        model.scores[m.key]
+                        model.scores[m.key].value
                       )}`}
                     >
-                      {model.scores[m.key]}
+                      {model.scores[m.key].value}
                     </td>
                   ))}
                 </tr>

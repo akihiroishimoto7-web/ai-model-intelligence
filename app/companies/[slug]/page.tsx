@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { companies, getCompany } from "@/data/companies";
 import { getModel } from "@/data/models";
-import { COMPANY_METRICS, companyOverall } from "@/data/metrics";
+import { COMPANY_METRICS, companyOverall, aggregateConfidence } from "@/data/metrics";
 import { ScoreBar } from "@/components/ScoreBar";
 import { ScoreChart } from "@/components/ScoreChart";
+import { ConfidenceBadge } from "@/components/ConfidenceBadge";
+import { EvidenceBadges } from "@/components/EvidenceBadges";
 import { ModelScoreCard } from "@/components/ModelScoreCard";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
 import { newsForCompany } from "@/data/news";
@@ -39,10 +41,13 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
 
   const axes = COMPANY_METRICS.map((m) => ({
     label: m.short,
-    value: company.scores[m.key],
+    value: company.scores[m.key].value,
   }));
 
   const relatedNews = newsForCompany(company.slug);
+  const overallConfidence = aggregateConfidence(
+    COMPANY_METRICS.map((m) => company.scores[m.key])
+  );
 
   return (
     <div className="space-y-14">
@@ -76,13 +81,25 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
             </div>
           </dl>
         </div>
-        <div className="panel flex flex-col items-center justify-center bg-canvas-mist p-7 lg:w-44">
+        <div className="panel flex flex-col items-center justify-center gap-2 bg-canvas-mist p-7 lg:w-44">
           <div className="mono-num text-5xl font-semibold text-accent">
             {overall}
           </div>
-          <div className="label-eyebrow mt-2">総合スコア</div>
+          <div className="label-eyebrow">総合スコア</div>
+          <ConfidenceBadge confidence={overallConfidence} prefix="Confidence" />
         </div>
       </header>
+
+      {/* evidence basis */}
+      <section className="panel flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="label-eyebrow mb-2">評価の根拠カテゴリー（Evidence）</p>
+          <EvidenceBadges evidence={company.evidence} />
+        </div>
+        <p className="max-w-sm text-xs leading-relaxed text-ink-faint">
+          下表の各スコアには、根拠の要約・信頼度・更新日を併記しています。空欄の出典は実データ未連携（編集部評価）を意味します。
+        </p>
+      </section>
 
       {/* leadership + philosophy */}
       <section className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-start">
@@ -119,7 +136,7 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
               <ScoreBar
                 key={m.key}
                 label={m.label}
-                value={company.scores[m.key]}
+                entry={company.scores[m.key]}
                 description={m.description}
               />
             ))}

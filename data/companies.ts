@@ -1,4 +1,5 @@
 import type { Company } from "./types";
+import { score } from "./score";
 
 // ---------------------------------------------------------------------------
 // 企業レコード。スコア（0–100）は、公開ベンチマーク・プロダクト/配布シグナル・
@@ -23,14 +24,22 @@ export const companies: Company[] = [
     ],
     philosophy:
       "「AGI（汎用人工知能）が全人類に利益をもたらすこと」をミッションに掲げる。完成品を一度に出すのではなく、実モデルを段階的に社会へ展開しながら学ぶ『反復的デプロイ』を重視し、投資家リターンに上限を設けるcapped-profit構造を採る。",
+    evidence: [
+      "publicBenchmarks",
+      "productDistribution",
+      "enterpriseAdoption",
+      "apiPricing",
+      "latencyThroughput",
+      "developerEcosystem",
+    ],
     scores: {
-      modelCapability: 95,
-      productDistribution: 97,
-      enterpriseAdoption: 90,
-      researchOutput: 90,
-      computeInfrastructure: 92,
-      safetyGovernance: 80,
-      ecosystemStrength: 95,
+      modelCapability: score(95, "medium", "公開ベンチマークで一貫して上位。フロンティア性能は実務評価でも確認できる。"),
+      productDistribution: score(97, "high", "ChatGPTのMAUとAPI普及は観測可能で、カテゴリー最大。", "2026-06-15", [{ label: "公開利用統計・各種報道" }]),
+      enterpriseAdoption: score(90, "medium", "大規模な有償契約が報じられるが、内訳は非公開部分が多い。"),
+      researchOutput: score(90, "medium", "影響力ある公開研究は多いが、近年は技術詳細の開示が縮小。"),
+      computeInfrastructure: score(92, "medium", "Azureを通じた計算資源は大きいが、規模の数値は非公開。"),
+      safetyGovernance: score(80, "low", "安全性方針は表明されるが、ガバナンスの実態評価は定性的。"),
+      ecosystemStrength: score(95, "high", "大半のAIツールの既定統合先。SDK・連携の広がりは観測可能。", "2026-06-15", [{ label: "公開エコシステム・統合事例" }]),
     },
     strengths: [
       "ChatGPTによる最大の消費者認知と、最も広く統合されたAPI。",
@@ -74,14 +83,21 @@ export const companies: Company[] = [
     ],
     philosophy:
       "AIの安全性を最優先に置く。『Constitutional AI（憲法AI）』や『責任あるスケーリング方針（RSP）』を提唱し、能力だけを競うのではなく安全性で各社が高め合う『race to the top（上方への競争）』を志向する。元OpenAIの研究者らが安全性重視を掲げて2021年に設立した。",
+    evidence: [
+      "publicBenchmarks",
+      "productDistribution",
+      "enterpriseAdoption",
+      "apiPricing",
+      "developerEcosystem",
+    ],
     scores: {
-      modelCapability: 94,
-      productDistribution: 82,
-      enterpriseAdoption: 88,
-      researchOutput: 88,
-      computeInfrastructure: 85,
-      safetyGovernance: 95,
-      ecosystemStrength: 87,
+      modelCapability: score(94, "medium", "コーディング系ベンチマークで首位級。推論もフロンティア寸前。"),
+      productDistribution: score(82, "medium", "APIと開発者面は広いが、消費者リーチはトップ勢に劣る。"),
+      enterpriseAdoption: score(88, "medium", "規制業種・エンジニアリング領域で導入が急伸との観測。"),
+      researchOutput: score(88, "medium", "安全性・解釈可能性で影響力大。人員規模比で突出。"),
+      computeInfrastructure: score(85, "low", "クラウド提携で確保。規模の数値は非公開。"),
+      safetyGovernance: score(95, "medium", "RSP・Constitutional AI等、公開された安全性運用が裏付け。", "2026-06-15", [{ label: "公開ポリシー（RSP 等）" }]),
+      ecosystemStrength: score(87, "medium", "コーディングツール・エージェント枠組での採用が拡大。"),
     },
     strengths: [
       "コーディングとエージェント的なツール利用の信頼性が最高水準。開発者の支持が厚い。",
@@ -129,14 +145,22 @@ export const companies: Company[] = [
     ],
     philosophy:
       "『知能を解明し、それを使ってあらゆる課題を解決する（Solve intelligence, and use it to solve everything else）』を掲げる。AlphaFoldに代表される科学的ブレークスルーを重視する、研究主導の文化を持つ。",
+    evidence: [
+      "publicBenchmarks",
+      "productDistribution",
+      "enterpriseAdoption",
+      "apiPricing",
+      "latencyThroughput",
+      "developerEcosystem",
+    ],
     scores: {
-      modelCapability: 93,
-      productDistribution: 95,
-      enterpriseAdoption: 86,
-      researchOutput: 96,
-      computeInfrastructure: 97,
-      safetyGovernance: 85,
-      ecosystemStrength: 88,
+      modelCapability: score(93, "medium", "最新Geminiは推論・マルチモーダルで上位群。長文脈に強み。"),
+      productDistribution: score(95, "high", "Search/Android/Workspaceへの統合は観測可能で巨大。", "2026-06-15", [{ label: "公開プロダクト統合" }]),
+      enterpriseAdoption: score(86, "medium", "Google Cloud経由で拡大。一部セグメントで認知が遅れ。"),
+      researchOutput: score(96, "high", "査読論文・主要会議での発表数と影響力が観測可能。", "2026-06-15", [{ label: "公開論文・主要学会" }]),
+      computeInfrastructure: score(97, "medium", "自社TPUを大規模保有。具体規模は一部非公開。"),
+      safetyGovernance: score(85, "low", "安全性体制は整備されるが、評価は主に定性的。"),
+      ecosystemStrength: score(88, "medium", "クラウド・Androidの開発者リーチが広く改善中。"),
     },
     strengths: [
       "自社TPUによる垂直統合された計算資源を超大規模で保有。",
@@ -188,14 +212,19 @@ export const companies: Company[] = [
     ],
     philosophy:
       "オープンな研究とオープンウェイトの公開を軸に据える。基盤モデルを広く開放してエコシステムの標準を握る戦略で、研究面ではLLM一辺倒に懐疑的な立場から『世界モデル』など多様な方向も探る。2025年には超知能（Superintelligence）に向けた組織再編を進めた。",
+    evidence: [
+      "publicBenchmarks",
+      "productDistribution",
+      "developerEcosystem",
+    ],
     scores: {
-      modelCapability: 85,
-      productDistribution: 88,
-      enterpriseAdoption: 72,
-      researchOutput: 89,
-      computeInfrastructure: 90,
-      safetyGovernance: 74,
-      ecosystemStrength: 90,
+      modelCapability: score(85, "medium", "オープンとしては最強級だが、クローズドのフロンティアには劣る。"),
+      productDistribution: score(88, "high", "Instagram/WhatsApp/Facebookへの組み込みは巨大で観測可能。"),
+      enterpriseAdoption: score(72, "low", "オープンウェイト中心で、有償導入の把握が難しい。"),
+      researchOutput: score(89, "high", "FAIRの公開研究は多産で、オープンリリースが下流を形作る。", "2026-06-15", [{ label: "公開論文・オープンリリース" }]),
+      computeInfrastructure: score(90, "medium", "潤沢な資金に支えた大規模増強。具体規模は一部非公開。"),
+      safetyGovernance: score(74, "low", "オープン配布は安全性制御を難しくする。評価は定性的。"),
+      ecosystemStrength: score(90, "high", "ローカル/オンプレ/FTの起点として比類なき重力。", "2026-06-15", [{ label: "オープンモデル採用状況" }]),
     },
     strengths: [
       "オープンウェイトのエコシステムを規定。Llamaはファインチューニングの既定の土台。",
@@ -237,14 +266,19 @@ export const companies: Company[] = [
     ],
     philosophy:
       "『宇宙の真の姿を理解する』ことを掲げ、最大限に真実を追求する（maximally truth-seeking）AIを目指す。2025年にX（旧Twitter）と統合し、リアルタイムデータと配布チャネルを取り込んだ。",
+    evidence: [
+      "publicBenchmarks",
+      "productDistribution",
+      "developerEcosystem",
+    ],
     scores: {
-      modelCapability: 86,
-      productDistribution: 75,
-      enterpriseAdoption: 60,
-      researchOutput: 70,
-      computeInfrastructure: 88,
-      safetyGovernance: 62,
-      ecosystemStrength: 68,
+      modelCapability: score(86, "medium", "Grokの推論は競争力。短期の反復で差を縮小との観測。"),
+      productDistribution: score(75, "medium", "Xへの統合は観測可能。単体の開発者面は発展途上。"),
+      enterpriseAdoption: score(60, "low", "企業向け実績が薄く、観測できる導入が限定的。"),
+      researchOutput: score(70, "low", "公開研究は少なく、影響力の評価が難しい。"),
+      computeInfrastructure: score(88, "medium", "大規模学習クラスタの構築が報じられ、規模は大きい。"),
+      safetyGovernance: score(62, "low", "安全性・ガバナンス体制の整備が他社ほど進んでいない。"),
+      ecosystemStrength: score(68, "low", "開発者エコシステムは初期段階。勢いはあるが狭い。"),
     },
     strengths: [
       "計算資源の構築速度が突出。非常に大規模な学習クラスタを保有。",
@@ -290,14 +324,19 @@ export const companies: Company[] = [
     ],
     philosophy:
       "短期の商業化より、基礎研究と効率を重視する。好奇心駆動でAGIを追求し、研究成果とモデルをオープンに公開する文化を持つ。限られた計算資源の制約を、アーキテクチャと学習の工夫で乗り越える姿勢が特徴。",
+    evidence: [
+      "publicBenchmarks",
+      "apiPricing",
+      "developerEcosystem",
+    ],
     scores: {
-      modelCapability: 84,
-      productDistribution: 66,
-      enterpriseAdoption: 58,
-      researchOutput: 80,
-      computeInfrastructure: 70,
-      safetyGovernance: 60,
-      ecosystemStrength: 74,
+      modelCapability: score(84, "medium", "推論・コーディングがコスト比で強い。一部で上位に迫る。"),
+      productDistribution: score(66, "low", "自社プロダクト面は小さく、配布の把握が難しい。"),
+      enterpriseAdoption: score(58, "low", "地政学・データガバナンスの懸念が導入を制限。"),
+      researchOutput: score(80, "medium", "効率重視の論文が広く研究・再現され、影響力がある。", "2026-06-15", [{ label: "公開技術レポート" }]),
+      computeInfrastructure: score(70, "low", "輸出規制で計算資源が制約。実態は不透明。"),
+      safetyGovernance: score(60, "low", "安全性運用の開示が限定的で、評価が難しい。"),
+      ecosystemStrength: score(74, "medium", "コスト重視層・OSS界隈で急成長。価格競争の要因。"),
     },
     strengths: [
       "コスト効率が最高水準。学習コストの業界期待値を塗り替えた。",
@@ -341,14 +380,20 @@ export const companies: Company[] = [
     ],
     philosophy:
       "効率・オープン性・欧州のデータ主権を理念に掲げる。オープンウェイトと商用モデルを両立させ、米国系プロバイダーに代わる選択肢を欧州に提供する。Google DeepMindやMetaの出身者が2023年に設立した。",
+    evidence: [
+      "publicBenchmarks",
+      "apiPricing",
+      "enterpriseAdoption",
+      "developerEcosystem",
+    ],
     scores: {
-      modelCapability: 80,
-      productDistribution: 68,
-      enterpriseAdoption: 66,
-      researchOutput: 72,
-      computeInfrastructure: 64,
-      safetyGovernance: 72,
-      ecosystemStrength: 76,
+      modelCapability: score(80, "medium", "中位フロンティア。効率は高いが最大手には及ばず。"),
+      productDistribution: score(68, "low", "商用API中心。配布の把握は限定的。"),
+      enterpriseAdoption: score(66, "medium", "欧州の主権重視企業で採用。観測できる事例が増加。"),
+      researchOutput: score(72, "medium", "効率志向の公開研究を継続。規模比で健闘。"),
+      computeInfrastructure: score(64, "low", "計算資源基盤は最大手より小さい。実態は非公開。"),
+      safetyGovernance: score(72, "low", "欧州規制に整合的だが、評価は主に定性的。"),
+      ecosystemStrength: score(76, "medium", "OSS・欧州開発者の支持。非US既定肢として観測可能。"),
     },
     strengths: [
       "高い効率と、明確なオープンウェイト＋商用のデュアル戦略。",

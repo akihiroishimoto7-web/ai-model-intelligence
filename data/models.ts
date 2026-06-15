@@ -1,4 +1,5 @@
 import type { Model } from "./types";
+import { score } from "./score";
 
 // ---------------------------------------------------------------------------
 // モデル系列のレコード。各エントリは、その時点のフラッグシップを基準点とする
@@ -17,14 +18,14 @@ export const models: Model[] = [
     overview:
       "OpenAIのフラッグシップであり、カテゴリーの基準点。バランスのよい総合性能と、どのモデル系列より深いツール・統合・エコシステムの対応を備える。",
     scores: {
-      reasoning: 94,
-      coding: 92,
-      multimodal: 93,
-      longContext: 88,
-      toolUse: 92,
-      latency: 84,
-      costEfficiency: 76,
-      reliability: 89,
+      reasoning: score(94, "medium", "推論系の公開ベンチで一貫して上位群。"),
+      coding: score(92, "medium", "コーディングは優秀。長期タスクでClaudeにわずかに劣る。"),
+      multimodal: score(93, "medium", "画像・音声で最も強い部類との評価。"),
+      longContext: score(88, "low", "長文脈は堅実だが、最長クラスには一歩譲る。"),
+      toolUse: score(92, "medium", "関数呼び出し・ツール連携が成熟。"),
+      latency: score(84, "low", "実測の体感は良好だが、ティアで変動。実データ未連携。"),
+      costEfficiency: score(76, "medium", "性能は高いが価格はプレミアム。", "2026-06-15", [{ label: "公表API価格" }]),
+      reliability: score(89, "medium", "指示追従・一貫性は高水準。"),
     },
     strengths: [
       "目立った弱点のない、優れた総合性能。",
@@ -59,14 +60,14 @@ export const models: Model[] = [
     overview:
       "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。高難度のエンジニアリングや長期エージェント作業で選ばれるモデル。",
     scores: {
-      reasoning: 93,
-      coding: 95,
-      multimodal: 85,
-      longContext: 92,
-      toolUse: 94,
-      latency: 83,
-      costEfficiency: 78,
-      reliability: 94,
+      reasoning: score(93, "medium", "推論系ベンチでフロンティア級。非常に強い。"),
+      coding: score(95, "medium", "長期のソフトウェアタスクでカテゴリーをリードとの評価。"),
+      multimodal: score(85, "low", "画像対応は良好。音声・動画はGPT/Geminiより狭い。"),
+      longContext: score(92, "medium", "長文脈の想起・推論が優秀。"),
+      toolUse: score(94, "medium", "多段のエージェント的ツール利用が最高水準。"),
+      latency: score(83, "low", "体感は良好だがティアで変動。実データ未連携。"),
+      costEfficiency: score(78, "medium", "性能比で妥当。最安クラスではない。", "2026-06-15", [{ label: "公表API価格" }]),
+      reliability: score(94, "medium", "低ハルシネーション・拒否較正が良好との評価。"),
     },
     strengths: [
       "コーディングと多段のエージェント的ツール利用が最高水準。",
@@ -101,14 +102,14 @@ export const models: Model[] = [
     overview:
       "Google DeepMindのネイティブマルチモーダル系列。実用上最大級のコンテキスト窓と、Googleプロダクト全体への深い統合を持つ。近年のリリースは性能のフロンティアに到達している。",
     scores: {
-      reasoning: 92,
-      coding: 90,
-      multimodal: 95,
-      longContext: 95,
-      toolUse: 89,
-      latency: 86,
-      costEfficiency: 82,
-      reliability: 88,
+      reasoning: score(92, "medium", "推論系ベンチでフロンティア級。"),
+      coding: score(90, "medium", "コーディングは上位。リーダー勢に僅差。"),
+      multimodal: score(95, "medium", "ネイティブ動画を含み最高水準との評価。"),
+      longContext: score(95, "medium", "最大級の実用窓と強い検索性能。"),
+      toolUse: score(89, "low", "ツール信頼性は実務でClaudeにやや劣るとの観測。"),
+      latency: score(86, "low", "中位ティアは高速だが、実データ未連携。"),
+      costEfficiency: score(82, "medium", "中位ティアのコストが魅力的。", "2026-06-15", [{ label: "公表API価格" }]),
+      reliability: score(88, "low", "概ね良好だが、ティア間で挙動にばらつき。"),
     },
     strengths: [
       "ネイティブ動画を含む最高水準のマルチモーダル対応。",
@@ -143,14 +144,14 @@ export const models: Model[] = [
     overview:
       "Metaのオープンウェイト系列で、ファインチューニング・ローカル運用・研究の既定の土台。オープンモデルとしては強い性能を持ち、比類なきエコシステム対応を誇る。",
     scores: {
-      reasoning: 84,
-      coding: 83,
-      multimodal: 80,
-      longContext: 82,
-      toolUse: 80,
-      latency: 88,
-      costEfficiency: 92,
-      reliability: 82,
+      reasoning: score(84, "medium", "オープンとしては強いが、クローズドのフロンティアに劣る。"),
+      coding: score(83, "medium", "オープンモデルの中で上位。"),
+      multimodal: score(80, "low", "マルチモーダル階層あり。範囲は限定的。"),
+      longContext: score(82, "low", "長文脈は実装・FT次第で変動。"),
+      toolUse: score(80, "low", "ツール利用は運用の作り込みに依存。"),
+      latency: score(88, "low", "自前ホスティングで高速化可能。構成依存。"),
+      costEfficiency: score(92, "high", "自前ホスティング時のコスト効率が観測上明確に高い。", "2026-06-15", [{ label: "自前ホスティング実測（一般値）" }]),
+      reliability: score(82, "low", "品質は運用・FTに大きく依存。"),
     },
     strengths: [
       "オープンウェイトでローカル・オンプレ・カスタム運用が可能。",
@@ -185,14 +186,14 @@ export const models: Model[] = [
     overview:
       "xAIの急速に伸びる系列で、Xと統合されリアルタイム情報にアクセスできる。近年のバージョンは推論で競争力があり、速い反復でフロンティアとの差を縮めている。",
     scores: {
-      reasoning: 87,
-      coding: 84,
-      multimodal: 82,
-      longContext: 84,
-      toolUse: 80,
-      latency: 85,
-      costEfficiency: 79,
-      reliability: 80,
+      reasoning: score(87, "medium", "推論はフロンティアグループに肉薄との観測。"),
+      coding: score(84, "low", "堅実だが、コーディングのリーダー勢には劣る。"),
+      multimodal: score(82, "low", "画像対応あり。範囲は中程度。"),
+      longContext: score(84, "low", "長文脈は実用域。詳細は未検証。"),
+      toolUse: score(80, "low", "ツール利用は発展途上。"),
+      latency: score(85, "low", "体感は良好だが、実データ未連携。"),
+      costEfficiency: score(79, "low", "価格は中位。公表条件が流動的。"),
+      reliability: score(80, "low", "信頼性・較正はリーダー勢ほど実証されていない。"),
     },
     strengths: [
       "強く、急速に改善する推論。",
@@ -227,14 +228,14 @@ export const models: Model[] = [
     overview:
       "DeepSeekのオープンリリースは、卓越したコスト効率で強い推論とコーディングを実現する。アーキテクチャと学習の革新が、コスト対性能の期待値を塗り替えた。",
     scores: {
-      reasoning: 88,
-      coding: 86,
-      multimodal: 70,
-      longContext: 84,
-      toolUse: 78,
-      latency: 86,
-      costEfficiency: 95,
-      reliability: 81,
+      reasoning: score(88, "medium", "推論は強く、一部でクローズドのフロンティアに迫る。"),
+      coding: score(86, "medium", "価格を考えれば競争力あり。"),
+      multimodal: score(70, "low", "マルチモーダルは限定的。"),
+      longContext: score(84, "low", "長文脈は実用域。詳細は未検証。"),
+      toolUse: score(78, "low", "ツール利用は標準的。"),
+      latency: score(86, "low", "効率的な推論。構成・提供元で変動。"),
+      costEfficiency: score(95, "high", "コスト対性能はクラス最高水準と広く観測される。", "2026-06-15", [{ label: "公開価格・自前ホスティング実測" }]),
+      reliability: score(81, "low", "概ね良好だが、検証は限定的。"),
     },
     strengths: [
       "卓越したコスト効率。コスト対性能が非常に高い。",
@@ -269,14 +270,14 @@ export const models: Model[] = [
     overview:
       "Mistralの系列は、強い効率重視と欧州の主権という立ち位置で、オープンウェイトと商用モデルにまたがる。多くのワークロードで、米国系に代わる確かな選択肢となる。",
     scores: {
-      reasoning: 82,
-      coding: 81,
-      multimodal: 75,
-      longContext: 80,
-      toolUse: 78,
-      latency: 88,
-      costEfficiency: 90,
-      reliability: 81,
+      reasoning: score(82, "medium", "堅実な中位フロンティア。"),
+      coding: score(81, "low", "実用域。最上位には劣る。"),
+      multimodal: score(75, "low", "画像対応あり。範囲は中程度。"),
+      longContext: score(80, "low", "長文脈は実用域。詳細は未検証。"),
+      toolUse: score(78, "low", "ツール利用は標準的。"),
+      latency: score(88, "low", "効率的で高速。構成依存。"),
+      costEfficiency: score(90, "medium", "全階層でコスト対性能が強い。", "2026-06-15", [{ label: "公表API価格" }]),
+      reliability: score(81, "low", "概ね良好だが、検証は限定的。"),
     },
     strengths: [
       "強い効率と魅力的なコスト構造。",
