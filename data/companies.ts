@@ -34,12 +34,12 @@ export const companies: Company[] = [
     ],
     scores: {
       modelCapability: score(95, "medium", "公開ベンチマークで一貫して上位。フロンティア性能は実務評価でも確認できる。"),
-      productDistribution: score(97, "high", "ChatGPTのMAUとAPI普及は観測可能で、カテゴリー最大。", "2026-06-15", [{ label: "公開利用統計・各種報道" }]),
+      productDistribution: score(95, "high", "ChatGPTは単体AIプロダクトとして最大、APIも最普及。ただしSearch/OS等への既定組み込みによる構造的リーチではGoogleに劣る。", "2026-06-16", [{ label: "公開利用統計・各種報道" }]),
       enterpriseAdoption: score(90, "medium", "大規模な有償契約が報じられるが、内訳は非公開部分が多い。"),
       researchOutput: score(90, "medium", "影響力ある公開研究は多いが、近年は技術詳細の開示が縮小。"),
       computeInfrastructure: score(92, "medium", "Azureを通じた計算資源は大きいが、規模の数値は非公開。"),
       safetyGovernance: score(80, "low", "安全性方針は表明されるが、ガバナンスの実態評価は定性的。"),
-      ecosystemStrength: score(95, "high", "大半のAIツールの既定統合先。SDK・連携の広がりは観測可能。", "2026-06-15", [{ label: "公開エコシステム・統合事例" }]),
+      ecosystemStrength: score(95, "high", "AI開発者エコシステムの中心。大半のAIツールの既定統合先で、SDK・連携の広がりは観測可能。", "2026-06-16", [{ label: "公開エコシステム・統合事例" }]),
     },
     strengths: [
       "ChatGPTによる最大の消費者認知と、最も広く統合されたAPI。",
@@ -155,12 +155,12 @@ export const companies: Company[] = [
     ],
     scores: {
       modelCapability: score(93, "medium", "最新Geminiは推論・マルチモーダルで上位群。長文脈に強み。"),
-      productDistribution: score(95, "high", "Search/Android/Workspaceへの統合は観測可能で巨大。", "2026-06-15", [{ label: "公開プロダクト統合" }]),
+      productDistribution: score(97, "high", "Search・Android（数十億台）・Chrome・Workspaceへの既定組み込みで、到達可能ユーザーは実質最大級。配布の構造的優位を持つ。", "2026-06-16", [{ label: "公開プロダクト統合" }]),
       enterpriseAdoption: score(86, "medium", "Google Cloud経由で拡大。一部セグメントで認知が遅れ。"),
       researchOutput: score(96, "high", "査読論文・主要会議での発表数と影響力が観測可能。", "2026-06-15", [{ label: "公開論文・主要学会" }]),
       computeInfrastructure: score(97, "medium", "自社TPUを大規模保有。具体規模は一部非公開。"),
       safetyGovernance: score(85, "low", "安全性体制は整備されるが、評価は主に定性的。"),
-      ecosystemStrength: score(88, "medium", "クラウド・Androidの開発者リーチが広く改善中。"),
+      ecosystemStrength: score(90, "medium", "Android/Play/Cloud/Workspaceの巨大な開発者基盤。AI開発者の既定統合先ではOpenAIに次ぐが、差は縮小中。"),
     },
     strengths: [
       "自社TPUによる垂直統合された計算資源を超大規模で保有。",

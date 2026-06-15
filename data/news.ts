@@ -14,6 +14,14 @@ import type { NewsItem, NewsCategory } from "./types";
 export const news: NewsItem[] = [
   {
     date: "2026-06-16",
+    title: "配布力・エコシステムの定義を整理し、Googleの配布力を上方修正",
+    summary:
+      "『配布力＝Search/OS/オフィス等への既定組み込みを含む構造的リーチ』『エコシステム＝AI開発者の勢い』と切り分けを明確化。これに伴いGoogle DeepMindの配布力を95→97（OpenAIは97→95）、エコシステムを88→90に修正。Searchとモバイルの既定配布で実質最大級という実態を反映した。",
+    category: "company",
+    companySlugs: ["google-deepmind", "openai"],
+  },
+  {
+    date: "2026-06-16",
     title: "ベンチマークに SWE-bench Verified の実測値を反映（コーディング軸）",
     summary:
       "Model View のコーディング列を、SWE-bench Verified の公開実測値（出典: llm-stats.com, 2026-06-15）に置き換え。Claude Fable 5 が95.0%で首位、Gemini 3.1 Pro・DeepSeek V4 Pro Max が80.6%、前世代 GPT-5.2 が80.0%。現行の GPT-5.5 は Verified 未掲載のため推定表示（公表値は SWE-bench Pro 58.6% 等）。指標ヒートマップも追加した。",

@@ -20,7 +20,7 @@ export const COMPANY_METRICS: MetricDefinition<CompanyMetricKey>[] = [
     label: "プロダクト配布力",
     short: "配布力",
     description:
-      "自社プロダクトと提供面の到達範囲。消費者向けアプリ、API、組み込み配置を含む。",
+      "プロダクトと提供面の到達範囲。消費者向けアプリ、API、そしてSearch/OS/オフィス等の既存巨大サーフェスへの既定組み込みを含む構造的リーチ。",
   },
   {
     key: "enterpriseAdoption",
@@ -55,7 +55,7 @@ export const COMPANY_METRICS: MetricDefinition<CompanyMetricKey>[] = [
     label: "エコシステム",
     short: "エコシステム",
     description:
-      "開発者の支持、ツール、統合、プラットフォームを取り巻く第三者の勢い。",
+      "AI・開発者エコシステムの強さ。開発者の支持、ツール、第三者統合、APIを軸とした周辺の勢い。OS/ストア等の広範なプラットフォーム到達は『配布力』で評価する。",
   },
 ];
 
