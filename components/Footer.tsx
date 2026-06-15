@@ -11,7 +11,7 @@ export function Footer() {
             掲載スコアは編集部による推定値であり、各社の公式数値ではありません。
           </p>
         </div>
-        <nav className="flex gap-5 text-xs">
+        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
           <Link href="/" className="transition-colors hover:text-ink">
             概要
           </Link>
