@@ -149,7 +149,18 @@ export default function BenchmarksPage() {
           >
             llm-stats.com
           </a>
-          、2026-06-15 時点。フロンティアモデルは汚染の指摘があるため confidence は medium）。SWE-bench 未掲載のモデル（Llama・Grok）は「推定」と表示し、編集部推定にフォールバックしています。その他の5軸は引き続き編集部推定で、実フィードが入り次第ひも付けます。各指標の定義と信頼度の意味は
+          、2026-06-15 時点。フロンティアモデルは汚染の指摘があるため confidence は medium）。SWE-bench Verified 未掲載のモデル（GPT-5.5・Llama・Grok）は「推定」と表示し、編集部推定にフォールバックしています。なお
+          <span className="text-ink">GPT-5.5</span>
+          （2026-04-23公開）の公表コーディング値は別ベンチの SWE-bench Pro 58.6% / Terminal-Bench 2.0 82.7%（出典:{" "}
+          <a
+            href="https://openai.com/index/introducing-gpt-5-5/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent hover:underline"
+          >
+            OpenAI
+          </a>
+          ）、前世代 GPT-5.2 の Verified は 80.0% です。その他の5軸は引き続き編集部推定で、実フィードが入り次第ひも付けます。各指標の定義と信頼度の意味は
           <Link href="/methodology" className="text-accent hover:underline">
             評価手法
           </Link>

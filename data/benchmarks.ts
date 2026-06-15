@@ -44,14 +44,17 @@ export const benchmarkRows: BenchmarkRow[] = [
     lastUpdated: "2026-06-15",
   },
   {
-    model: "GPT-5.2",
+    model: "GPT-5.5",
     seriesSlug: "gpt",
     companySlug: "openai",
-    scores: { reasoning: 95, coding: 80, multimodal: 94, longContext: 89, toolUse: 93, costEfficiency: 75 },
-    coding: { ...SWE, value: 80.0, confidence: "medium" },
+    scores: { reasoning: 95, coding: 85, multimodal: 94, longContext: 89, toolUse: 94, costEfficiency: 75 },
+    // GPT-5.5（2026-04-23公開）は SWE-bench Verified 未掲載。公表値は別ベンチ
+    // （SWE-bench Pro 58.6% / Terminal-Bench 2.0 82.7%、出典 OpenAI）。
+    // 列の比較可能性を保つため Verified は null とし、編集部推定にフォールバック。
+    coding: { ...SWE, value: null, confidence: "low" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "総合バランス型。最新世代の代表モデル。",
+    notes: "現行最上位（2026-04-23公開）。SWE-bench Verified 未掲載のため推定表示。公表コーディング: SWE-bench Pro 58.6% / Terminal-Bench 2.0 82.7%。前世代 GPT-5.2 の Verified は 80.0%。",
     lastUpdated: "2026-06-15",
   },
   {
