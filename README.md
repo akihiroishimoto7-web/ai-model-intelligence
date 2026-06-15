@@ -122,5 +122,3 @@ configuration. The site is fully static and has no environment variables.
 ---
 
 Independent project. Scores are estimates and subject to revision.
-
-# AI Model Intelligence
