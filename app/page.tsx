@@ -1,9 +1,15 @@
 import Link from "next/link";
 import { companies } from "@/data/companies";
 import { models } from "@/data/models";
-import { companyOverall, modelOverall } from "@/data/metrics";
+import {
+  companyOverall,
+  modelOverall,
+  COMPANY_METRICS,
+} from "@/data/metrics";
 import { CompanyScoreCard } from "@/components/CompanyScoreCard";
 import { ModelScoreTable } from "@/components/ModelScoreTable";
+import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
+import { HeatmapLegend } from "@/components/HeatmapLegend";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
 import { sortedNews } from "@/data/news";
 import { SITE, formatDate } from "@/lib/site";
@@ -17,6 +23,16 @@ export default function HomePage() {
   );
 
   const latestNews = sortedNews().slice(0, 5);
+
+  // 全企業 × 7指標のヒートマップ行（総合スコア降順）。
+  const heatmapRows: HeatRow[] = rankedCompanies.map((c) => ({
+    label: c.name,
+    href: `/companies/${c.slug}`,
+    cells: COMPANY_METRICS.map((m) => ({
+      value: c.scores[m.key].value,
+      confidence: c.scores[m.key].confidence,
+    })),
+  }));
 
   const stats = [
     { label: "対象企業", value: companies.length },
@@ -108,6 +124,28 @@ export default function HomePage() {
             <CompanyScoreCard key={c.slug} company={c} rank={i + 1} />
           ))}
         </div>
+      </section>
+
+      {/* Heatmap */}
+      <section>
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <p className="label-eyebrow">指標ヒートマップ</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+              全企業 × 7指標
+            </h2>
+          </div>
+          <p className="hidden max-w-xs text-right text-xs leading-relaxed text-ink-faint sm:block">
+            濃いほど高スコア。セル下のドットは信頼度（緑=高/橙=中/灰=低）。
+          </p>
+        </div>
+        <ScoreHeatmap
+          rowHeader="企業"
+          columns={COMPANY_METRICS.map((m) => m.short)}
+          columnTitles={COMPANY_METRICS.map((m) => m.description)}
+          rows={heatmapRows}
+        />
+        <HeatmapLegend />
       </section>
 
       {/* Model comparison */}

@@ -3,12 +3,19 @@ import Link from "next/link";
 import { models } from "@/data/models";
 import { companies, getCompany } from "@/data/companies";
 import { benchmarkRows } from "@/data/benchmarks";
-import { MODEL_METRICS, aggregateConfidence, latestDate } from "@/data/metrics";
+import {
+  MODEL_METRICS,
+  modelOverall,
+  aggregateConfidence,
+  latestDate,
+} from "@/data/metrics";
 import {
   BenchmarkExplorer,
   type SeriesRow,
   type ModelRow,
 } from "@/components/BenchmarkExplorer";
+import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
+import { HeatmapLegend } from "@/components/HeatmapLegend";
 import { SITE, formatDate } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -66,6 +73,19 @@ export default function BenchmarksPage() {
     };
   });
 
+  // 全モデル系列 × 8指標のヒートマップ（総合降順）。
+  const heatmapRows: HeatRow[] = [...models]
+    .sort((a, b) => modelOverall(b.scores) - modelOverall(a.scores))
+    .map((m) => ({
+      label: m.series,
+      sublabel: companyName(m.companySlug),
+      href: `/models/${m.slug}`,
+      cells: MODEL_METRICS.map((mt) => ({
+        value: m.scores[mt.key].value,
+        confidence: m.scores[mt.key].confidence,
+      })),
+    }));
+
   return (
     <div className="space-y-10">
       <header>
@@ -79,6 +99,28 @@ export default function BenchmarksPage() {
       </header>
 
       <BenchmarkExplorer seriesRows={seriesRows} modelRows={modelRows} />
+
+      {/* heatmap: all series × 8 model metrics */}
+      <section>
+        <div className="mb-5 flex items-end justify-between">
+          <div>
+            <p className="label-eyebrow">指標ヒートマップ</p>
+            <h2 className="mt-2 text-xl font-semibold tracking-tightish text-ink sm:text-2xl">
+              全モデル系列 × 8指標
+            </h2>
+          </div>
+          <p className="hidden max-w-xs text-right text-xs leading-relaxed text-ink-faint sm:block">
+            濃いほど高スコア。セル下のドットは信頼度。
+          </p>
+        </div>
+        <ScoreHeatmap
+          rowHeader="モデル系列"
+          columns={MODEL_METRICS.map((m) => m.short)}
+          columnTitles={MODEL_METRICS.map((m) => m.description)}
+          rows={heatmapRows}
+        />
+        <HeatmapLegend />
+      </section>
 
       <div className="panel p-6">
         <p className="label-eyebrow mb-2">スコアと出典について</p>
