@@ -9,6 +9,13 @@ import { ScoreChart } from "@/components/ScoreChart";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
 import { newsForModel } from "@/data/news";
+import { researchModels } from "@/data/research";
+
+const WEIGHTS_LABEL: Record<string, string> = {
+  open: "オープン",
+  closed: "クローズド",
+  hybrid: "ハイブリッド",
+};
 
 export function generateStaticParams() {
   return models.map((m) => ({ slug: m.slug }));
@@ -46,6 +53,7 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
   const overallConfidence = aggregateConfidence(
     MODEL_METRICS.map((m) => model.scores[m.key])
   );
+  const research = researchModels.find((r) => r.seriesSlug === model.slug);
 
   return (
     <div className="space-y-14">
@@ -171,9 +179,98 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
+      {/* spec + real benchmarks (sourced) */}
+      {research && (
+        <section className="panel p-7">
+          <p className="label-eyebrow mb-5">スペック・実測（出典付き）</p>
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3">
+            <div>
+              <dt className="text-xs text-ink-faint">代表モデル</dt>
+              <dd className="mt-0.5 text-sm font-semibold text-ink">
+                {research.flagship}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ink-faint">重み</dt>
+              <dd className="mt-0.5 text-sm text-ink">
+                {WEIGHTS_LABEL[research.weights]}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ink-faint">コンテキスト</dt>
+              <dd className="mono-num mt-0.5 text-sm text-ink">
+                {research.contextWindow}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ink-faint">API価格 $/Mtok (in/out)</dt>
+              <dd className="mono-num mt-0.5 text-sm text-ink">
+                {research.priceIn !== null && research.priceOut !== null
+                  ? `${research.priceIn} / ${research.priceOut}`
+                  : "—"}
+                {research.priceNote && (
+                  <span className="ml-1 text-[11px] font-normal text-ink-faint">
+                    （{research.priceNote}）
+                  </span>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ink-faint">GPQA Diamond</dt>
+              <dd className="mono-num mt-0.5 text-sm text-ink">
+                {research.gpqaDiamond.value !== null ? (
+                  <a
+                    href={research.gpqaDiamond.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-ink hover:text-accent hover:underline"
+                  >
+                    {research.gpqaDiamond.value}%
+                  </a>
+                ) : (
+                  <span className="text-ink-faint">—</span>
+                )}
+                {research.gpqaDiamond.model && research.gpqaDiamond.value !== null && (
+                  <span className="ml-1 text-[11px] font-normal text-ink-faint">
+                    {research.gpqaDiamond.model}
+                  </span>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ink-faint">SWE-bench Verified</dt>
+              <dd className="mono-num mt-0.5 text-sm text-ink">
+                {research.sweBenchVerified.value !== null ? (
+                  <a
+                    href={research.sweBenchVerified.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-ink hover:text-accent hover:underline"
+                  >
+                    {research.sweBenchVerified.value}%
+                  </a>
+                ) : (
+                  <span className="text-ink-faint">—</span>
+                )}
+                {research.sweBenchVerified.model && research.sweBenchVerified.value !== null && (
+                  <span className="ml-1 text-[11px] font-normal text-ink-faint">
+                    {research.sweBenchVerified.model}
+                  </span>
+                )}
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-5 border-t border-line pt-3.5 text-xs leading-relaxed text-ink-faint">
+            実測値（出典: llm-stats.com, 2026-06）。数値をクリックで出典へ。「—」は主要リーダーボード未掲載。
+            {research.gpqaDiamond.note && <> GPQA: {research.gpqaDiamond.note}。</>}
+            {research.sweBenchVerified.note && <> SWE-bench: {research.sweBenchVerified.note}。</>}
+          </p>
+        </section>
+      )}
+
       {/* benchmarks */}
       <section className="panel p-7">
-        <p className="label-eyebrow mb-5">ベンチマーク</p>
+        <p className="label-eyebrow mb-5">編集部ベンチマーク注記</p>
         <div className="divide-y divide-line">
           {model.benchmarks.map((b, i) => (
             <div

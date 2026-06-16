@@ -1,0 +1,198 @@
+import type { Confidence } from "./types";
+
+// ---------------------------------------------------------------------------
+// 研究グレードの実測データ層。
+//
+// すべて公開ソースからの実値で、value/source/url/date を保持する。編集部スコア
+// （companies.ts / models.ts）とは独立。未掲載は null（UI上は「—」）とし、
+// 推測で埋めない。ベンチマークは飽和・汚染の指摘があるため確信度は控えめ。
+//
+// 主要出典:
+//   - llm-stats.com（GPQA Diamond / SWE-bench Verified / 価格・コンテキスト）
+//   - Artificial Analysis Intelligence Index（補助指標、各種報道経由）
+// ---------------------------------------------------------------------------
+
+export interface MetricRef {
+  value: number | null; // 未掲載は null
+  /** 実際に測定されたモデル名（系列内でベストや代表）。 */
+  model?: string;
+  source: string;
+  url: string;
+  date: string;
+  confidence: Confidence;
+  note?: string;
+}
+
+export interface ResearchModel {
+  seriesSlug: string;
+  /** 代表フラッグシップの表示名。 */
+  flagship: string;
+  companySlug: string;
+  weights: "open" | "closed" | "hybrid";
+  /** 実コンテキスト長（公称）。 */
+  contextWindow: string;
+  /** API価格（$/100万トークン）。自前ホスティング中心の場合は null。 */
+  priceIn: number | null;
+  priceOut: number | null;
+  priceNote?: string;
+  /** GPQA Diamond（PhD級科学QA, %）。 */
+  gpqaDiamond: MetricRef;
+  /** SWE-bench Verified（実コーディング, %）。 */
+  sweBenchVerified: MetricRef;
+  specSource: { source: string; url: string; date: string };
+}
+
+const GPQA = {
+  source: "llm-stats.com",
+  url: "https://llm-stats.com/benchmarks/gpqa",
+  date: "2026-06-16",
+};
+const SWE = {
+  source: "llm-stats.com",
+  url: "https://llm-stats.com/benchmarks/swe-bench-verified",
+  date: "2026-06-15",
+};
+const SPEC = {
+  source: "llm-stats.com",
+  url: "https://llm-stats.com/leaderboards/llm-leaderboard",
+  date: "2026-06-16",
+};
+
+export const researchModels: ResearchModel[] = [
+  {
+    seriesSlug: "claude",
+    flagship: "Claude Opus 4.8 ／ Fable 5",
+    companySlug: "anthropic",
+    weights: "closed",
+    contextWindow: "1M",
+    priceIn: 5.0,
+    priceOut: 25.0,
+    priceNote: "Opus 4.8 の標準価格",
+    gpqaDiamond: {
+      value: 93.6,
+      model: "Claude Opus 4.8",
+      ...GPQA,
+      confidence: "medium",
+      note: "最上位プレビュー Mythos は 94.6% で記録上最高（未提供）",
+    },
+    sweBenchVerified: {
+      value: 95.0,
+      model: "Claude Fable 5",
+      ...SWE,
+      confidence: "medium",
+      note: "出荷モデルで首位",
+    },
+    specSource: SPEC,
+  },
+  {
+    seriesSlug: "gpt",
+    flagship: "GPT-5.5",
+    companySlug: "openai",
+    weights: "closed",
+    contextWindow: "1.1M",
+    priceIn: 5.0,
+    priceOut: 30.0,
+    priceNote: "短/長コンテキストで変動",
+    gpqaDiamond: {
+      value: 93.6,
+      model: "GPT-5.5",
+      ...GPQA,
+      confidence: "medium",
+    },
+    sweBenchVerified: {
+      value: 80.0,
+      model: "GPT-5.2",
+      ...SWE,
+      confidence: "low",
+      note: "GPT-5.5 は Verified 未掲載（公表は SWE-bench Pro 58.6%）",
+    },
+    specSource: SPEC,
+  },
+  {
+    seriesSlug: "gemini",
+    flagship: "Gemini 3.1 Pro",
+    companySlug: "google-deepmind",
+    weights: "closed",
+    contextWindow: "1M",
+    priceIn: 2.5,
+    priceOut: 15.0,
+    gpqaDiamond: { value: 94.3, model: "Gemini 3.1 Pro", ...GPQA, confidence: "medium" },
+    sweBenchVerified: { value: 80.6, model: "Gemini 3.1 Pro", ...SWE, confidence: "medium" },
+    specSource: SPEC,
+  },
+  {
+    seriesSlug: "deepseek",
+    flagship: "DeepSeek V4 Pro Max",
+    companySlug: "deepseek",
+    weights: "open",
+    contextWindow: "1M",
+    priceIn: 1.74,
+    priceOut: 3.48,
+    gpqaDiamond: {
+      value: null,
+      ...GPQA,
+      confidence: "low",
+      note: "GPQA 上位表に未掲載",
+    },
+    sweBenchVerified: { value: 80.6, model: "DeepSeek V4 Pro Max", ...SWE, confidence: "medium" },
+    specSource: SPEC,
+  },
+  {
+    seriesSlug: "mistral",
+    flagship: "Mistral Medium 3.5",
+    companySlug: "mistral",
+    weights: "hybrid",
+    contextWindow: "—",
+    priceIn: null,
+    priceOut: null,
+    priceNote: "オープン＋商用",
+    gpqaDiamond: { value: null, ...GPQA, confidence: "low", note: "上位表に未掲載" },
+    sweBenchVerified: { value: 77.6, model: "Mistral Medium 3.5", ...SWE, confidence: "low" },
+    specSource: SPEC,
+  },
+  {
+    seriesSlug: "llama",
+    flagship: "Llama 4",
+    companySlug: "meta-ai",
+    weights: "open",
+    contextWindow: "—",
+    priceIn: null,
+    priceOut: null,
+    priceNote: "オープンウェイト（自前ホスティング）",
+    gpqaDiamond: { value: null, ...GPQA, confidence: "low", note: "主要LBに未掲載" },
+    sweBenchVerified: { value: null, ...SWE, confidence: "low", note: "Verified 未掲載" },
+    specSource: SPEC,
+  },
+  {
+    seriesSlug: "grok",
+    flagship: "Grok 4",
+    companySlug: "xai",
+    weights: "closed",
+    contextWindow: "—",
+    priceIn: null,
+    priceOut: null,
+    gpqaDiamond: { value: null, ...GPQA, confidence: "low", note: "上位表に未掲載" },
+    sweBenchVerified: {
+      value: null,
+      ...SWE,
+      confidence: "low",
+      note: "Verified 未掲載（LMArena では上位の報あり）",
+    },
+    specSource: SPEC,
+  },
+];
+
+export const RESEARCH_SOURCES = [
+  {
+    label: "GPQA Diamond / SWE-bench Verified / 価格・コンテキスト",
+    source: "llm-stats.com",
+    url: "https://llm-stats.com/",
+    date: "2026-06-16",
+  },
+  {
+    label: "Intelligence Index（補助・参考）",
+    source: "Artificial Analysis（報道経由）",
+    url: "https://artificialanalysis.ai/",
+    date: "2026-06",
+  },
+];

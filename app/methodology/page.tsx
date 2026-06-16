@@ -8,6 +8,7 @@ import {
   CONFIDENCE_DEFINITION,
 } from "@/data/metrics";
 import type { Confidence } from "@/data/types";
+import { RESEARCH_SOURCES } from "@/data/research";
 import { MethodologySection } from "@/components/MethodologySection";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { SITE, formatDate } from "@/lib/site";
@@ -147,6 +148,59 @@ export default function MethodologyPage() {
             ))}
           </dl>
         </div>
+      </section>
+
+      <MethodologySection
+        eyebrow="ベンチマーク"
+        title="指標の選定と三角測量"
+      >
+        <p>
+          単一のベンチマークは特定タスクの一断面に過ぎず、しばしば飽和（上位が頭打ち）や汚染（テスト混入）の問題を抱えます。そこで本サイトは、性質の異なる指標を
+          <span className="text-ink">三角測量</span>
+          する方針を採ります。
+        </p>
+        <ul className="mt-1 space-y-2">
+          {[
+            ["能力（capability）", "GPQA Diamond（PhD級科学QA）、SWE-bench Verified（実コーディング）など、検証可能な公開ベンチマーク。"],
+            ["人間選好（preference）", "LMArena（Chatbot Arena）の Elo。実利用に近いブラインド比較。"],
+            ["経済性（economics）", "API価格（$/Mトークン）とコンテキスト長。実運用コストの実測値。"],
+          ].map(([k, v]) => (
+            <li key={k} className="flex gap-3 text-sm">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              <span>
+                <span className="font-medium text-ink">{k}</span> — {v}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="pt-1">
+          実測値は
+          <Link href="/benchmarks" className="text-accent hover:underline">
+            ベンチマーク
+          </Link>
+          ページに出典・取得日つきで掲載し、編集部の合成スコアとは明確に分離しています。GPQA Diamond は上位が93–95%帯に達し飽和が進むため、僅差の順位は過大解釈しません。フロンティアモデルにはベンチマーク汚染の指摘があり、公称コンテキスト長と実効的な想起性能（例: RULER 系評価）が一致しない点にも留意します。
+        </p>
+      </MethodologySection>
+
+      <section className="panel p-7">
+        <p className="label-eyebrow mb-4">主要データソース</p>
+        <ul className="space-y-2.5">
+          {RESEARCH_SOURCES.map((s) => (
+            <li key={s.url} className="flex flex-col gap-0.5 text-sm sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent hover:underline"
+              >
+                {s.source}
+              </a>
+              <span className="text-xs text-ink-faint">
+                {s.label}（{s.date}）
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <MethodologySection eyebrow="ロードマップ" title="将来統合予定のデータソース">

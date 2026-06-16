@@ -17,6 +17,7 @@ import {
 import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
 import { HeatmapLegend } from "@/components/HeatmapLegend";
 import { PositioningMap, type MapPoint } from "@/components/PositioningMap";
+import { ResearchPanel } from "@/components/ResearchPanel";
 import { SITE, formatDate } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -133,7 +134,33 @@ export default function BenchmarksPage() {
         <PositioningMap points={mapPoints} />
       </section>
 
-      <BenchmarkExplorer seriesRows={seriesRows} modelRows={modelRows} />
+      {/* research-grade real benchmarks */}
+      <section>
+        <div className="mb-5">
+          <p className="label-eyebrow">実測ベンチマーク（出典付き）</p>
+          <h2 className="mt-2 text-xl font-semibold tracking-tightish text-ink sm:text-2xl">
+            研究グレード・データ
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+            編集部スコアとは独立した、公開ソースの実測値のみのパネルです。重み・コンテキスト長・API価格に加え、GPQA Diamond（PhD級科学QA）と SWE-bench Verified（実コーディング）を出典・取得日つきで掲載します。
+          </p>
+        </div>
+        <ResearchPanel />
+      </section>
+
+      {/* editorial composite views */}
+      <section>
+        <div className="mb-5">
+          <p className="label-eyebrow">編集部評価ビュー</p>
+          <h2 className="mt-2 text-xl font-semibold tracking-tightish text-ink sm:text-2xl">
+            総合スコア（Series / Model）
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+            以下は上記の実測に実務評価・展開状況を加味した編集部の合成スコアです（暫定）。
+          </p>
+        </div>
+        <BenchmarkExplorer seriesRows={seriesRows} modelRows={modelRows} />
+      </section>
 
       {/* heatmap: all series × 8 model metrics */}
       <section>
