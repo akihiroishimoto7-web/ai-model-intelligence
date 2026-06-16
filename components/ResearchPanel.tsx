@@ -45,7 +45,7 @@ export function ResearchPanel() {
     <div className="space-y-3">
       <div className="panel overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] text-sm">
+          <table className="w-full min-w-[980px] text-sm">
             <thead>
               <tr className="border-b border-line bg-canvas-mist/60 text-left">
                 <th className="px-5 py-3.5 font-medium text-ink-muted">モデル（代表）</th>
@@ -55,6 +55,12 @@ export function ResearchPanel() {
                 </th>
                 <th className="px-3 py-3.5 text-right font-medium text-ink-faint">
                   価格 $/Mtok<span className="font-normal"> (in/out)</span>
+                </th>
+                <th
+                  className="px-3 py-3.5 text-right font-medium text-ink-faint"
+                  title="LMArena（人間選好・ブラインド対戦）の Elo"
+                >
+                  Arena Elo
                 </th>
                 <th className="px-3 py-3.5 text-right font-medium text-ink-faint">
                   GPQA Diamond
@@ -98,6 +104,7 @@ export function ResearchPanel() {
                         </span>
                       )}
                     </td>
+                    <MetricCell metric={m.arenaElo} />
                     <MetricCell metric={m.gpqaDiamond} />
                     <MetricCell metric={m.sweBenchVerified} />
                   </tr>

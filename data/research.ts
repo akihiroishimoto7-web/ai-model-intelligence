@@ -39,6 +39,8 @@ export interface ResearchModel {
   gpqaDiamond: MetricRef;
   /** SWE-bench Verified（実コーディング, %）。 */
   sweBenchVerified: MetricRef;
+  /** LMArena Arena Elo（人間選好、ブラインド対戦）。 */
+  arenaElo: MetricRef;
   specSource: { source: string; url: string; date: string };
 }
 
@@ -56,6 +58,11 @@ const SPEC = {
   source: "llm-stats.com",
   url: "https://llm-stats.com/leaderboards/llm-leaderboard",
   date: "2026-06-16",
+};
+const ARENA = {
+  source: "LMArena (arena.ai)",
+  url: "https://arena.ai/leaderboard/text",
+  date: "2026-06-10",
 };
 
 export const researchModels: ResearchModel[] = [
@@ -82,6 +89,7 @@ export const researchModels: ResearchModel[] = [
       confidence: "medium",
       note: "出荷モデルで首位",
     },
+    arenaElo: { value: 1510, model: "Claude Fable 5", ...ARENA, confidence: "medium", note: "Arena 首位" },
     specSource: SPEC,
   },
   {
@@ -106,6 +114,7 @@ export const researchModels: ResearchModel[] = [
       confidence: "low",
       note: "GPT-5.5 は Verified 未掲載（公表は SWE-bench Pro 58.6%）",
     },
+    arenaElo: { value: 1481, model: "GPT-5.5 (high)", ...ARENA, confidence: "medium" },
     specSource: SPEC,
   },
   {
@@ -118,6 +127,7 @@ export const researchModels: ResearchModel[] = [
     priceOut: 15.0,
     gpqaDiamond: { value: 94.3, model: "Gemini 3.1 Pro", ...GPQA, confidence: "medium" },
     sweBenchVerified: { value: 80.6, model: "Gemini 3.1 Pro", ...SWE, confidence: "medium" },
+    arenaElo: { value: 1487, model: "Gemini 3.1 Pro", ...ARENA, confidence: "medium" },
     specSource: SPEC,
   },
   {
@@ -135,6 +145,7 @@ export const researchModels: ResearchModel[] = [
       note: "GPQA 上位表に未掲載",
     },
     sweBenchVerified: { value: 80.6, model: "DeepSeek V4 Pro Max", ...SWE, confidence: "medium" },
+    arenaElo: { value: 1457, model: "DeepSeek V4 Pro", ...ARENA, confidence: "medium" },
     specSource: SPEC,
   },
   {
@@ -148,6 +159,7 @@ export const researchModels: ResearchModel[] = [
     priceNote: "オープン＋商用",
     gpqaDiamond: { value: null, ...GPQA, confidence: "low", note: "上位表に未掲載" },
     sweBenchVerified: { value: 77.6, model: "Mistral Medium 3.5", ...SWE, confidence: "low" },
+    arenaElo: { value: null, ...ARENA, confidence: "low", note: "Arena 上位表に未掲載" },
     specSource: SPEC,
   },
   {
@@ -161,6 +173,7 @@ export const researchModels: ResearchModel[] = [
     priceNote: "オープンウェイト（自前ホスティング）",
     gpqaDiamond: { value: null, ...GPQA, confidence: "low", note: "主要LBに未掲載" },
     sweBenchVerified: { value: null, ...SWE, confidence: "low", note: "Verified 未掲載" },
+    arenaElo: { value: null, ...ARENA, confidence: "low", note: "Arena 上位表に未掲載" },
     specSource: SPEC,
   },
   {
@@ -176,8 +189,9 @@ export const researchModels: ResearchModel[] = [
       value: null,
       ...SWE,
       confidence: "low",
-      note: "Verified 未掲載（LMArena では上位の報あり）",
+      note: "Verified 未掲載",
     },
+    arenaElo: { value: 1460, model: "Grok 4.1", ...ARENA, confidence: "medium", note: "Grok 4.20 beta は 1474" },
     specSource: SPEC,
   },
 ];
@@ -190,9 +204,15 @@ export const RESEARCH_SOURCES = [
     date: "2026-06-16",
   },
   {
+    label: "Arena Elo（人間選好・ブラインド対戦）",
+    source: "LMArena (arena.ai)",
+    url: "https://arena.ai/leaderboard/text",
+    date: "2026-06-10",
+  },
+  {
     label: "Intelligence Index（補助・参考）",
-    source: "Artificial Analysis（報道経由）",
-    url: "https://artificialanalysis.ai/",
+    source: "Artificial Analysis",
+    url: "https://artificialanalysis.ai/models",
     date: "2026-06",
   },
 ];

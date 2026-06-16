@@ -14,9 +14,9 @@ import type { NewsItem, NewsCategory } from "./types";
 export const news: NewsItem[] = [
   {
     date: "2026-06-16",
-    title: "研究グレード化：実測ベンチマーク層と方法論の深掘りを追加",
+    title: "研究グレード化：実測ベンチマーク層（Arena Elo含む）と方法論の深掘り",
     summary:
-      "編集部スコアとは独立した『実測ベンチマーク（出典付き）』パネルを新設。GPQA Diamond・SWE-bench Verified・API価格・コンテキスト長・重み（オープン/クローズド）を llm-stats.com から取得・出典リンク付きで掲載（未掲載は『—』、推測で埋めない）。方法論ページに指標の三角測量（能力×人間選好×経済性）・飽和/汚染・実効コンテキストの注記と主要データソース一覧を追加。各モデルページにもスペック実測欄を追加。",
+      "編集部スコアとは独立した『実測ベンチマーク（出典付き）』パネルを新設。Arena Elo（LMArena 人間選好）・GPQA Diamond・SWE-bench Verified・API価格・コンテキスト長・重みを出典リンク付きで掲載し、能力×人間選好×経済性の三角測量を実データで実装（未掲載は『—』、推測で埋めない）。Arena Elo は Claude Fable 5 1510 が首位、Gemini 3.1 Pro 1487、GPT-5.5 1481。方法論に飽和/汚染・実効コンテキストの注記と主要データソース一覧を追加。",
     category: "research",
     companySlugs: ["openai", "anthropic", "google-deepmind", "deepseek"],
   },
