@@ -73,13 +73,13 @@ export function ScoreChart({ axes, size = 320, max = 100 }: ScoreChartProps) {
       {/* data polygon */}
       <path
         d={dataPath}
-        fill="rgba(0,113,227,0.12)"
-        stroke="#0071e3"
+        fill="rgba(188,90,56,0.14)"
+        stroke="#BC5A38"
         strokeWidth={1.75}
         strokeLinejoin="round"
       />
       {dataPoints.map((p, i) => (
-        <circle key={i} cx={p[0]} cy={p[1]} r={2.5} fill="#0071e3" />
+        <circle key={i} cx={p[0]} cy={p[1]} r={2.5} fill="#BC5A38" />
       ))}
 
       {/* axis labels */}

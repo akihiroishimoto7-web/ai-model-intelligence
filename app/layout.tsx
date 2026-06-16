@@ -49,8 +49,20 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja">
-      <body className="min-h-screen bg-white font-sans text-ink antialiased">
-        <div className="flex min-h-screen flex-col">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="grain relative min-h-screen bg-canvas font-sans text-ink antialiased">
+        <div className="relative z-[1] flex min-h-screen flex-col">
           <Header />
           <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 sm:py-16">
             {children}

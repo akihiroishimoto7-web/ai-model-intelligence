@@ -9,14 +9,14 @@ const nav = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-white/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-line/80 bg-canvas/70 backdrop-blur-xl">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-ink text-[10px] font-bold text-white">
-            AI
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-[11px] font-semibold text-paper transition-transform group-hover:scale-105">
+            ai
           </span>
           {/* 文字ロゴは狭い画面では隠し、ナビ用の幅を確保する */}
-          <span className="hidden text-[15px] font-semibold tracking-tightish text-ink min-[420px]:inline">
+          <span className="font-display hidden text-[16px] text-ink min-[420px]:inline">
             AI Model Intelligence
           </span>
         </Link>

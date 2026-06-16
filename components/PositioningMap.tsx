@@ -126,7 +126,7 @@ export function PositioningMap({
           <select
             value={yKey}
             onChange={(e) => setYKey(e.target.value as AxisKey)}
-            className="mt-1 rounded-lg border border-line-strong bg-white px-3 py-1.5 text-sm text-ink focus:border-accent focus:outline-none"
+            className="mt-1 rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-sm text-ink focus:border-accent focus:outline-none"
           >
             {AXIS_OPTIONS.map((o) => (
               <option key={o.key} value={o.key}>
@@ -143,7 +143,7 @@ export function PositioningMap({
           <select
             value={xKey}
             onChange={(e) => setXKey(e.target.value as AxisKey)}
-            className="mt-1 rounded-lg border border-line-strong bg-white px-3 py-1.5 text-sm text-ink focus:border-accent focus:outline-none"
+            className="mt-1 rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-sm text-ink focus:border-accent focus:outline-none"
           >
             {AXIS_OPTIONS.map((o) => (
               <option key={o.key} value={o.key}>
@@ -167,8 +167,8 @@ export function PositioningMap({
         >
           <defs>
             <linearGradient id="quad" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stopColor="rgba(0,113,227,0)" />
-              <stop offset="100%" stopColor="rgba(0,113,227,0.06)" />
+              <stop offset="0%" stopColor="rgba(188,90,56,0)" />
+              <stop offset="100%" stopColor="rgba(188,90,56,0.07)" />
             </linearGradient>
           </defs>
 
@@ -230,7 +230,7 @@ export function PositioningMap({
 
           {/* points */}
           {placed.map((d, i) => {
-            const color = COMPANY_COLOR[d.p.companySlug] ?? "#0071e3";
+            const color = COMPANY_COLOR[d.p.companySlug] ?? "#BC5A38";
             const isHover = hover === d.p.slug;
             const r = isHover ? 9 : 6.5;
             return (
@@ -266,7 +266,7 @@ export function PositioningMap({
         {/* hover tooltip */}
         {hovered && (
           <div
-            className="pointer-events-none absolute z-10 rounded-lg border border-line bg-white/95 px-3 py-2 text-xs shadow-card-hover backdrop-blur"
+            className="pointer-events-none absolute z-10 rounded-lg border border-line bg-paper/95 px-3 py-2 text-xs shadow-card-hover backdrop-blur"
             style={{
               left: `${(hovered.cx / W) * 100}%`,
               top: `${(hovered.cy / H) * 100}%`,
@@ -293,7 +293,7 @@ export function PositioningMap({
           <span key={p.slug} className="flex items-center gap-1.5 text-[11px] text-ink-muted">
             <span
               className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: COMPANY_COLOR[p.companySlug] ?? "#0071e3" }}
+              style={{ backgroundColor: COMPANY_COLOR[p.companySlug] ?? "#BC5A38" }}
             />
             {p.series}
           </span>

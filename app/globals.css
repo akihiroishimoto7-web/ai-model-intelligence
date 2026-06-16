@@ -8,39 +8,77 @@
 
 html,
 body {
-  background-color: #ffffff;
-  color: #1d1d1f;
+  background-color: #F3EFE6;
+  color: #181712;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(0, 113, 227, 0.15);
+  background: rgba(188, 90, 56, 0.18);
 }
 
-/* Thin, unobtrusive scrollbar. */
+/* Thin, warm scrollbar. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d2d2d7 transparent;
+  scrollbar-color: #d2c9b5 transparent;
 }
 *::-webkit-scrollbar {
   height: 8px;
   width: 8px;
 }
 *::-webkit-scrollbar-thumb {
-  background: #d2d2d7;
+  background: #d2c9b5;
   border-radius: 4px;
+}
+
+@layer base {
+  /* Headings default to the display serif (Fraunces + Shippori Mincho).
+     Body and UI text stay on the sans stack. */
+  h1,
+  h2,
+  h3 {
+    font-family: theme(fontFamily.serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
 }
 
 @layer components {
   .panel {
-    @apply rounded-2xl border border-line bg-white shadow-card;
+    @apply rounded-2xl border border-line bg-paper shadow-card;
   }
   .label-eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-faint;
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-accent/80;
   }
   .mono-num {
     @apply font-mono tabular-nums;
+  }
+  /* Explicit serif display for hero / large headlines. */
+  .font-display {
+    font-family: theme(fontFamily.serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer utilities {
+  /* Subtle paper grain overlay — gives warmth and an analog, crafted feel. */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+  /* Warm radial glow, layered behind hero content. */
+  .glow-clay {
+    background:
+      radial-gradient(60% 80% at 80% 10%, rgba(188, 90, 56, 0.14), transparent 60%),
+      radial-gradient(50% 60% at 5% 90%, rgba(60, 74, 82, 0.10), transparent 60%);
   }
 }

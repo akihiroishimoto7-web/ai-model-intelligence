@@ -8,38 +8,48 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Apple-like light palette: white base, soft grays, restrained blue.
+        // Anthropic-inspired warm palette: ivory base, clay accent, warm ink.
         canvas: {
-          DEFAULT: "#ffffff",
-          soft: "#fafafa",
-          mist: "#f5f5f7", // Apple signature light gray
+          DEFAULT: "#F3EFE6", // warm ivory page background
+          soft: "#F8F5EE",
+          mist: "#EAE4D6", // deeper fill (hero, wells)
+        },
+        // surface for cards / raised elements (warm near-white)
+        paper: {
+          DEFAULT: "#FCFBF6",
+          soft: "#F8F6EF",
         },
         ink: {
-          DEFAULT: "#1d1d1f", // Apple near-black
-          muted: "#6e6e73",
-          faint: "#86868b",
+          DEFAULT: "#181712", // warm near-black
+          muted: "#56524A",
+          faint: "#8A8478",
         },
         line: {
-          DEFAULT: "#e8e8ed",
-          strong: "#d2d2d7",
+          DEFAULT: "#E4DECF",
+          strong: "#D2C9B5",
         },
         accent: {
-          DEFAULT: "#0071e3", // Apple blue
-          dim: "#0066cc",
-          soft: "#e8f1fd",
+          DEFAULT: "#BC5A38", // clay / book cloth
+          dim: "#A24A2C",
+          soft: "#F0E1D6",
+        },
+        // cool counterpoint for a touch of futurism (used sparingly)
+        slate2: {
+          DEFAULT: "#3C4A52",
+          soft: "#E2E6E6",
         },
         signal: {
-          pos: "#1d8a52",
-          warn: "#9a6700",
-          neg: "#c4304b",
+          pos: "#3F7D54",
+          warn: "#9A6B1E",
+          neg: "#B23F49",
         },
       },
       fontFamily: {
         sans: [
+          "Inter",
           "-apple-system",
           "BlinkMacSystemFont",
           "SF Pro Text",
-          "SF Pro JP",
           "Hiragino Sans",
           "Hiragino Kaku Gothic ProN",
           "Yu Gothic",
@@ -50,6 +60,17 @@ const config: Config = {
           "Segoe UI",
           "Roboto",
           "sans-serif",
+        ],
+        // Display serif: Fraunces for Latin, Shippori Mincho for Japanese
+        // (per-glyph fallback handles the mix automatically).
+        serif: [
+          "Fraunces",
+          "Shippori Mincho",
+          "Hiragino Mincho ProN",
+          "Yu Mincho",
+          "YuMincho",
+          "Georgia",
+          "serif",
         ],
         mono: [
           "ui-monospace",
@@ -65,10 +86,24 @@ const config: Config = {
         tight2: "-0.02em",
       },
       boxShadow: {
-        card: "0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03)",
+        card: "0 1px 2px rgba(60,45,30,0.04), 0 1px 3px rgba(60,45,30,0.05)",
         "card-hover":
-          "0 8px 24px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04)",
-        soft: "0 2px 12px rgba(0,0,0,0.05)",
+          "0 12px 32px rgba(60,45,30,0.10), 0 3px 8px rgba(60,45,30,0.06)",
+        soft: "0 2px 14px rgba(60,45,30,0.06)",
+      },
+      keyframes: {
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(8px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "drift": {
+          "0%, 100%": { transform: "translate(0, 0)" },
+          "50%": { transform: "translate(0, -10px)" },
+        },
+      },
+      animation: {
+        "fade-up": "fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "drift": "drift 14s ease-in-out infinite",
       },
     },
   },

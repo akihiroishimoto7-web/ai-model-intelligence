@@ -12,6 +12,7 @@ import { ModelScoreTable } from "@/components/ModelScoreTable";
 import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
 import { HeatmapLegend } from "@/components/HeatmapLegend";
 import { PositioningMap, type MapPoint } from "@/components/PositioningMap";
+import { HeroMotif } from "@/components/HeroMotif";
 import { getCompany } from "@/data/companies";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
 import { sortedNews } from "@/data/news";
@@ -60,46 +61,50 @@ export default function HomePage() {
   return (
     <div className="space-y-20">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-canvas-mist px-7 py-16 sm:px-14 sm:py-24">
-        <p className="label-eyebrow">
-          インテリジェンス・ダッシュボード ・ 基準日 {formatDate(SITE.asOf)}
-        </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight2 text-ink sm:text-6xl">
-          AI Model
-          <br className="hidden sm:block" /> Intelligence
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">
-          {SITE.tagline}
-        </p>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-faint">
-          主要なAIラボと、その代表的なモデル系列の現在地を——性能・配布力・企業導入・研究開発・計算資源・安全性・エコシステムの観点から定点観測します。
-        </p>
+      <section className="glow-clay relative overflow-hidden rounded-[28px] border border-line/70 bg-canvas-mist px-7 py-16 sm:px-14 sm:py-24">
+        <HeroMotif />
+        <div className="relative">
+          <p className="label-eyebrow animate-fade-up">
+            インテリジェンス・ダッシュボード ・ 基準日 {formatDate(SITE.asOf)}
+          </p>
+          <h1 className="font-display mt-5 max-w-3xl text-[2.75rem] leading-[1.04] text-ink animate-fade-up sm:text-7xl">
+            AI Model
+            <br className="hidden sm:block" />{" "}
+            <span className="italic text-accent">Intelligence</span>
+          </h1>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink-muted animate-fade-up sm:text-xl">
+            {SITE.tagline}
+          </p>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-faint animate-fade-up">
+            主要なAIラボと、その代表的なモデル系列の現在地を——性能・配布力・企業導入・研究開発・計算資源・安全性・エコシステムの観点から定点観測します。
+          </p>
 
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Link
-            href="/benchmarks"
-            className="rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-dim"
-          >
-            ベンチマークを比較
-          </Link>
-          <Link
-            href="/methodology"
-            className="rounded-full border border-line-strong bg-white px-6 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-white/60"
-          >
-            スコアの算出方法
-          </Link>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link
+              href="/benchmarks"
+              className="rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-paper shadow-soft transition-all hover:bg-accent-dim hover:shadow-card-hover"
+            >
+              ベンチマークを比較
+            </Link>
+            <Link
+              href="/methodology"
+              className="rounded-full border border-line-strong bg-paper/70 px-6 py-2.5 text-sm font-medium text-ink backdrop-blur transition-colors hover:bg-paper"
+            >
+              スコアの算出方法
+            </Link>
+          </div>
+
+          <dl className="mt-14 grid grid-cols-3 gap-6 border-t border-line-strong/60 pt-8 sm:max-w-lg">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="text-xs text-ink-faint">{s.label}</dt>
+                <dd className="font-display mt-1.5 text-3xl text-ink">
+                  {s.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        <dl className="mt-14 grid grid-cols-3 gap-6 border-t border-line-strong/70 pt-8 sm:max-w-lg">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt className="text-xs text-ink-faint">{s.label}</dt>
-              <dd className="mono-num mt-1.5 text-2xl font-semibold text-ink">
-                {s.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       {/* Positioning map (featured) */}

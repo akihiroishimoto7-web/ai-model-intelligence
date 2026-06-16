@@ -15,7 +15,7 @@ function categoryTone(c: NewsCategory): string {
     case "market":
       return "bg-canvas-mist text-ink-muted";
     case "company":
-      return "bg-sky-50 text-sky-700";
+      return "bg-slate2-soft text-slate2";
     default:
       return "bg-canvas-mist text-ink-muted";
   }

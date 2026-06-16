@@ -27,13 +27,13 @@ interface Props {
 // 値(0–100)を青の逐次スケールに写す。研究ダッシュボード調で、煽らない。
 function cellStyle(value: number): React.CSSProperties {
   const t = Math.max(0, Math.min(1, (value - 50) / 50)); // 50→0, 100→1
-  const alpha = 0.06 + t * 0.82;
-  return { backgroundColor: `rgba(0,113,227,${alpha.toFixed(3)})` };
+  const alpha = 0.06 + t * 0.85;
+  return { backgroundColor: `rgba(188,90,56,${alpha.toFixed(3)})` }; // clay
 }
 
 function cellText(value: number): string {
-  // 濃いセルは白文字、薄いセルは通常テキスト。
-  return value >= 86 ? "text-white" : "text-ink";
+  // 濃いセルは反転テキスト、薄いセルは通常テキスト。
+  return value >= 84 ? "text-paper" : "text-ink";
 }
 
 const confDot: Record<Confidence, string> = {
@@ -70,7 +70,7 @@ export function ScoreHeatmap({ columns, columnTitles, rows, rowHeader = "" }: Pr
           <tbody>
             {rows.map((row) => (
               <tr key={row.label} className="border-b border-line/60 last:border-0">
-                <th className="sticky left-0 z-10 whitespace-nowrap border-r border-line bg-white px-4 py-2.5 text-left font-medium">
+                <th className="sticky left-0 z-10 whitespace-nowrap border-r border-line bg-paper px-4 py-2.5 text-left font-medium">
                   {row.href ? (
                     <Link
                       href={row.href}

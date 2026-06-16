@@ -3,7 +3,7 @@ const STOPS = [50, 65, 80, 90, 100];
 
 function alpha(value: number): number {
   const t = Math.max(0, Math.min(1, (value - 50) / 50));
-  return 0.06 + t * 0.82;
+  return 0.06 + t * 0.85;
 }
 
 export function HeatmapLegend() {
@@ -16,10 +16,10 @@ export function HeatmapLegend() {
             <span
               key={v}
               className="flex h-5 w-7 items-center justify-center"
-              style={{ backgroundColor: `rgba(0,113,227,${alpha(v).toFixed(3)})` }}
+              style={{ backgroundColor: `rgba(188,90,56,${alpha(v).toFixed(3)})` }}
             >
               <span
-                className={`mono-num ${v >= 86 ? "text-white" : "text-ink"}`}
+                className={`mono-num ${v >= 84 ? "text-paper" : "text-ink"}`}
               >
                 {v}
               </span>

@@ -127,7 +127,7 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
               onClick={() => setView(v)}
               className={`rounded-full px-4 py-1.5 font-medium transition-colors ${
                 view === v
-                  ? "bg-white text-ink shadow-card"
+                  ? "bg-paper text-ink shadow-card"
                   : "text-ink-faint hover:text-ink"
               }`}
             >
