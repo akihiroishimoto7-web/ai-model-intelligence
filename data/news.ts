@@ -14,6 +14,15 @@ import type { NewsItem, NewsCategory } from "./types";
 export const news: NewsItem[] = [
   {
     date: "2026-06-16",
+    title: "一次ソースとのクロスリファレンスで信頼度 High 格上げ、AA Intelligence Index 追加",
+    summary:
+      "SWE-bench Verified・GPQA Diamond の既存値を公式リーダーボード・複数一次ソースと突き合わせ、一致を確認したセルの confidence を High に格上げ。GPT-5.5 の SWE-bench Verified を 82.6%（公式LBで新規確認）に更新。Artificial Analysis Intelligence Index を全モデルに補助指標として追加（Fable 5: 65, GPT-5.5: 60, Gemini 3.1 Pro: 57 等）。MMMU・RULER は飽和/統一LB不在のため見送り（データ規律を維持）。",
+    category: "research",
+    companySlugs: ["anthropic", "openai", "google-deepmind", "deepseek", "mistral", "xai"],
+    modelSlugs: ["claude", "gpt", "gemini", "deepseek", "mistral", "grok"],
+  },
+  {
+    date: "2026-06-16",
     title: "研究グレード化：実測ベンチマーク層（Arena Elo含む）と方法論の深掘り",
     summary:
       "編集部スコアとは独立した『実測ベンチマーク（出典付き）』パネルを新設。Arena Elo（LMArena 人間選好）・GPQA Diamond・SWE-bench Verified・API価格・コンテキスト長・重みを出典リンク付きで掲載し、能力×人間選好×経済性の三角測量を実データで実装（未掲載は『—』、推測で埋めない）。Arena Elo は Claude Fable 5 1510 が首位、Gemini 3.1 Pro 1487、GPT-5.5 1481。方法論に飽和/汚染・実効コンテキストの注記と主要データソース一覧を追加。",

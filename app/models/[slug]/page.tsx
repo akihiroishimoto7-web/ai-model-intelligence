@@ -281,6 +281,28 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
                 )}
               </dd>
             </div>
+            <div>
+              <dt className="text-xs text-ink-faint">AA Intelligence Index</dt>
+              <dd className="mono-num mt-0.5 text-sm text-ink">
+                {research.aaIndex.value !== null ? (
+                  <a
+                    href={research.aaIndex.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-ink hover:text-accent hover:underline"
+                  >
+                    {research.aaIndex.value}
+                  </a>
+                ) : (
+                  <span className="text-ink-faint">—</span>
+                )}
+                {research.aaIndex.model && research.aaIndex.value !== null && (
+                  <span className="ml-1 text-[11px] font-normal text-ink-faint">
+                    {research.aaIndex.model}
+                  </span>
+                )}
+              </dd>
+            </div>
           </dl>
           <p className="mt-5 border-t border-line pt-3.5 text-xs leading-relaxed text-ink-faint">
             実測値（出典: GPQA・SWE-bench・価格は llm-stats.com / Arena Elo は LMArena arena.ai, 2026-06）。数値をクリックで出典へ。「—」は主要リーダーボード未掲載。

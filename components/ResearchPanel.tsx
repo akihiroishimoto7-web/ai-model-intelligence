@@ -45,7 +45,7 @@ export function ResearchPanel() {
     <div className="space-y-3">
       <div className="panel overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[980px] text-sm">
+          <table className="w-full min-w-[1080px] text-sm">
             <thead>
               <tr className="border-b border-line bg-canvas-mist/60 text-left">
                 <th className="px-5 py-3.5 font-medium text-ink-muted">モデル（代表）</th>
@@ -67,6 +67,12 @@ export function ResearchPanel() {
                 </th>
                 <th className="px-3 py-3.5 text-right font-medium text-ink-faint">
                   SWE-bench Verified
+                </th>
+                <th
+                  className="px-3 py-3.5 text-right font-medium text-ink-faint"
+                  title="Artificial Analysis Intelligence Index（総合知能指数）"
+                >
+                  AA Index
                 </th>
               </tr>
             </thead>
@@ -107,6 +113,7 @@ export function ResearchPanel() {
                     <MetricCell metric={m.arenaElo} />
                     <MetricCell metric={m.gpqaDiamond} />
                     <MetricCell metric={m.sweBenchVerified} />
+                    <MetricCell metric={m.aaIndex} />
                   </tr>
                 );
               })}

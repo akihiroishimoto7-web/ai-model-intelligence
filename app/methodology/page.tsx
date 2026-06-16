@@ -164,6 +164,7 @@ export default function MethodologyPage() {
             ["能力（capability）", "GPQA Diamond（PhD級科学QA）、SWE-bench Verified（実コーディング）など、検証可能な公開ベンチマーク。"],
             ["人間選好（preference）", "LMArena（Chatbot Arena）の Elo。実利用に近いブラインド比較。"],
             ["経済性（economics）", "API価格（$/Mトークン）とコンテキスト長。実運用コストの実測値。"],
+            ["総合知能指数（composite）", "Artificial Analysis Intelligence Index。複数ベンチを重み付き集計した第三者指標。補助参考値として掲載。"],
           ].map(([k, v]) => (
             <li key={k} className="flex gap-3 text-sm">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />

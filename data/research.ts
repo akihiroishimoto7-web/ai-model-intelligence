@@ -41,6 +41,8 @@ export interface ResearchModel {
   sweBenchVerified: MetricRef;
   /** LMArena Arena Elo（人間選好、ブラインド対戦）。 */
   arenaElo: MetricRef;
+  /** Artificial Analysis Intelligence Index（総合知能指数）。 */
+  aaIndex: MetricRef;
   specSource: { source: string; url: string; date: string };
 }
 
@@ -64,6 +66,11 @@ const ARENA = {
   url: "https://arena.ai/leaderboard/text",
   date: "2026-06-10",
 };
+const AA = {
+  source: "Artificial Analysis",
+  url: "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+  date: "2026-06-16",
+};
 
 export const researchModels: ResearchModel[] = [
   {
@@ -79,17 +86,18 @@ export const researchModels: ResearchModel[] = [
       value: 93.6,
       model: "Claude Opus 4.8",
       ...GPQA,
-      confidence: "medium",
-      note: "最上位プレビュー Mythos は 94.6% で記録上最高（未提供）",
+      confidence: "high",
+      note: "複数一次ソースで確認済。最上位プレビュー Mythos は 94.6% で記録上最高（未提供）",
     },
     sweBenchVerified: {
       value: 95.0,
       model: "Claude Fable 5",
       ...SWE,
-      confidence: "medium",
-      note: "出荷モデルで首位",
+      confidence: "high",
+      note: "SWE-bench 公式・複数LBで一致。出荷モデルで首位",
     },
     arenaElo: { value: 1510, model: "Claude Fable 5", ...ARENA, confidence: "medium", note: "Arena 首位" },
+    aaIndex: { value: 65, model: "Claude Fable 5", ...AA, confidence: "medium" },
     specSource: SPEC,
   },
   {
@@ -105,16 +113,18 @@ export const researchModels: ResearchModel[] = [
       value: 93.6,
       model: "GPT-5.5",
       ...GPQA,
-      confidence: "medium",
+      confidence: "high",
+      note: "複数一次ソースで 93.2–93.6% 確認済",
     },
     sweBenchVerified: {
-      value: 80.0,
-      model: "GPT-5.2",
+      value: 82.6,
+      model: "GPT-5.5",
       ...SWE,
-      confidence: "low",
-      note: "GPT-5.5 は Verified 未掲載（公表は SWE-bench Pro 58.6%）",
+      confidence: "high",
+      note: "SWE-bench Verified 公式LBで確認済。前世代 GPT-5.2 は 80.0%",
     },
     arenaElo: { value: 1481, model: "GPT-5.5 (high)", ...ARENA, confidence: "medium" },
+    aaIndex: { value: 60, model: "GPT-5.5 (xhigh)", ...AA, confidence: "medium", note: "high版は59" },
     specSource: SPEC,
   },
   {
@@ -125,9 +135,10 @@ export const researchModels: ResearchModel[] = [
     contextWindow: "1M",
     priceIn: 2.5,
     priceOut: 15.0,
-    gpqaDiamond: { value: 94.3, model: "Gemini 3.1 Pro", ...GPQA, confidence: "medium" },
-    sweBenchVerified: { value: 80.6, model: "Gemini 3.1 Pro", ...SWE, confidence: "medium" },
+    gpqaDiamond: { value: 94.3, model: "Gemini 3.1 Pro", ...GPQA, confidence: "high", note: "複数ソースで 94.1–94.3% 確認済" },
+    sweBenchVerified: { value: 80.6, model: "Gemini 3.1 Pro", ...SWE, confidence: "high", note: "SWE-bench 公式LBで一致" },
     arenaElo: { value: 1487, model: "Gemini 3.1 Pro", ...ARENA, confidence: "medium" },
+    aaIndex: { value: 57, model: "Gemini 3.1 Pro", ...AA, confidence: "medium" },
     specSource: SPEC,
   },
   {
@@ -144,8 +155,9 @@ export const researchModels: ResearchModel[] = [
       confidence: "low",
       note: "GPQA 上位表に未掲載",
     },
-    sweBenchVerified: { value: 80.6, model: "DeepSeek V4 Pro Max", ...SWE, confidence: "medium" },
+    sweBenchVerified: { value: 80.6, model: "DeepSeek V4 Pro Max", ...SWE, confidence: "high", note: "SWE-bench 公式LBで一致" },
     arenaElo: { value: 1457, model: "DeepSeek V4 Pro", ...ARENA, confidence: "medium" },
+    aaIndex: { value: 52, model: "DeepSeek V4 Pro Max", ...AA, confidence: "medium" },
     specSource: SPEC,
   },
   {
@@ -158,8 +170,9 @@ export const researchModels: ResearchModel[] = [
     priceOut: null,
     priceNote: "オープン＋商用",
     gpqaDiamond: { value: null, ...GPQA, confidence: "low", note: "上位表に未掲載" },
-    sweBenchVerified: { value: 77.6, model: "Mistral Medium 3.5", ...SWE, confidence: "low" },
+    sweBenchVerified: { value: 77.6, model: "Mistral Medium 3.5", ...SWE, confidence: "medium" },
     arenaElo: { value: null, ...ARENA, confidence: "low", note: "Arena 上位表に未掲載" },
+    aaIndex: { value: 39, model: "Mistral Medium 3.5", ...AA, confidence: "medium" },
     specSource: SPEC,
   },
   {
@@ -174,6 +187,7 @@ export const researchModels: ResearchModel[] = [
     gpqaDiamond: { value: null, ...GPQA, confidence: "low", note: "主要LBに未掲載" },
     sweBenchVerified: { value: null, ...SWE, confidence: "low", note: "Verified 未掲載" },
     arenaElo: { value: null, ...ARENA, confidence: "low", note: "Arena 上位表に未掲載" },
+    aaIndex: { value: null, ...AA, confidence: "low", note: "AA Index 未掲載" },
     specSource: SPEC,
   },
   {
@@ -192,6 +206,7 @@ export const researchModels: ResearchModel[] = [
       note: "Verified 未掲載",
     },
     arenaElo: { value: 1460, model: "Grok 4.1", ...ARENA, confidence: "medium", note: "Grok 4.20 beta は 1474" },
+    aaIndex: { value: 53, model: "Grok 4.3 (high)", ...AA, confidence: "medium", note: "medium版は49" },
     specSource: SPEC,
   },
 ];
@@ -210,9 +225,9 @@ export const RESEARCH_SOURCES = [
     date: "2026-06-10",
   },
   {
-    label: "Intelligence Index（補助・参考）",
+    label: "Intelligence Index（総合知能指数）",
     source: "Artificial Analysis",
-    url: "https://artificialanalysis.ai/models",
-    date: "2026-06",
+    url: "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+    date: "2026-06-16",
   },
 ];

@@ -26,10 +26,10 @@ export const benchmarkRows: BenchmarkRow[] = [
     seriesSlug: "claude",
     companySlug: "anthropic",
     scores: { reasoning: 94, coding: 95, multimodal: 86, longContext: 93, toolUse: 95, costEfficiency: 78 },
-    coding: { ...SWE, value: 95.0, confidence: "medium" },
+    coding: { ...SWE, value: 95.0, confidence: "high" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "SWE-bench Verified 首位（出荷最上位）。上位プレビュー Mythos は記録上最強クラスだが一般提供は見送り。",
+    notes: "SWE-bench Verified 首位（公式LBで確認済）。上位プレビュー Mythos は記録上最強クラスだが一般提供は見送り。",
     lastUpdated: "2026-06-15",
   },
   {
@@ -37,10 +37,10 @@ export const benchmarkRows: BenchmarkRow[] = [
     seriesSlug: "gemini",
     companySlug: "google-deepmind",
     scores: { reasoning: 92, coding: 81, multimodal: 96, longContext: 96, toolUse: 90, costEfficiency: 83 },
-    coding: { ...SWE, value: 80.6, confidence: "medium" },
+    coding: { ...SWE, value: 80.6, confidence: "high" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "マルチモーダル・長文脈に強み。SWE-bench も上位。",
+    notes: "マルチモーダル・長文脈に強み。SWE-bench も上位（公式LBで確認済）。",
     lastUpdated: "2026-06-15",
   },
   {
@@ -48,13 +48,10 @@ export const benchmarkRows: BenchmarkRow[] = [
     seriesSlug: "gpt",
     companySlug: "openai",
     scores: { reasoning: 95, coding: 85, multimodal: 94, longContext: 89, toolUse: 94, costEfficiency: 75 },
-    // GPT-5.5（2026-04-23公開）は SWE-bench Verified 未掲載。公表値は別ベンチ
-    // （SWE-bench Pro 58.6% / Terminal-Bench 2.0 82.7%、出典 OpenAI）。
-    // 列の比較可能性を保つため Verified は null とし、編集部推定にフォールバック。
-    coding: { ...SWE, value: null, confidence: "low" },
+    coding: { ...SWE, value: 82.6, confidence: "high" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "現行最上位（2026-04-23公開）。SWE-bench Verified 未掲載のため推定表示。公表コーディング: SWE-bench Pro 58.6% / Terminal-Bench 2.0 82.7%。前世代 GPT-5.2 の Verified は 80.0%。",
+    notes: "現行最上位（2026-04-23公開）。SWE-bench Verified 82.6%（公式LBで確認済）。前世代 GPT-5.2 は 80.0%。",
     lastUpdated: "2026-06-15",
   },
   {
@@ -62,10 +59,10 @@ export const benchmarkRows: BenchmarkRow[] = [
     seriesSlug: "deepseek",
     companySlug: "deepseek",
     scores: { reasoning: 89, coding: 81, multimodal: 71, longContext: 85, toolUse: 79, costEfficiency: 96 },
-    coding: { ...SWE, value: 80.6, confidence: "medium" },
+    coding: { ...SWE, value: 80.6, confidence: "high" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "コスト対性能が突出。コーディングも上位水準。",
+    notes: "コスト対性能が突出。コーディングも上位水準（公式LBで確認済）。",
     lastUpdated: "2026-06-15",
   },
   {
