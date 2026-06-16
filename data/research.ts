@@ -21,6 +21,8 @@ export interface MetricRef {
   date: string;
   confidence: Confidence;
   note?: string;
+  /** 前回の値（変動表示用）。null→数値 は「新規掲載」。 */
+  prev?: number | null;
 }
 
 export interface ResearchModel {
@@ -122,6 +124,7 @@ export const researchModels: ResearchModel[] = [
       ...SWE,
       confidence: "high",
       note: "SWE-bench Verified 公式LBで確認済。前世代 GPT-5.2 は 80.0%",
+      prev: null,
     },
     arenaElo: { value: 1481, model: "GPT-5.5 (high)", ...ARENA, confidence: "medium" },
     aaIndex: { value: 60, model: "GPT-5.5 (xhigh)", ...AA, confidence: "medium", note: "high版は59" },
