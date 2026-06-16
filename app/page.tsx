@@ -5,14 +5,30 @@ import {
   companyOverall,
   modelOverall,
   COMPANY_METRICS,
+  MODEL_METRICS,
 } from "@/data/metrics";
 import { CompanyScoreCard } from "@/components/CompanyScoreCard";
 import { ModelScoreTable } from "@/components/ModelScoreTable";
 import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
 import { HeatmapLegend } from "@/components/HeatmapLegend";
+import { PositioningMap, type MapPoint } from "@/components/PositioningMap";
+import { getCompany } from "@/data/companies";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
 import { sortedNews } from "@/data/news";
 import { SITE, formatDate } from "@/lib/site";
+
+function buildMapPoints(): MapPoint[] {
+  return models.map((m) => ({
+    slug: m.slug,
+    series: m.series,
+    companyName: getCompany(m.companySlug)?.name ?? m.companySlug,
+    companySlug: m.companySlug,
+    scores: Object.fromEntries(
+      MODEL_METRICS.map((mt) => [mt.key, m.scores[mt.key].value])
+    ) as MapPoint["scores"],
+    overall: modelOverall(m.scores),
+  }));
+}
 
 export default function HomePage() {
   const rankedCompanies = [...companies].sort(
@@ -23,6 +39,7 @@ export default function HomePage() {
   );
 
   const latestNews = sortedNews().slice(0, 5);
+  const mapPoints = buildMapPoints();
 
   // 全企業 × 7指標のヒートマップ行（総合スコア降順）。
   const heatmapRows: HeatRow[] = rankedCompanies.map((c) => ({
@@ -83,6 +100,22 @@ export default function HomePage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* Positioning map (featured) */}
+      <section>
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <p className="label-eyebrow">ポジショニングマップ</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+              性能 × コスト効率
+            </h2>
+          </div>
+          <p className="hidden max-w-xs text-right text-xs leading-relaxed text-ink-faint sm:block">
+            軸は自由に切替可能。各モデルの相対的な立ち位置を一望できます。
+          </p>
+        </div>
+        <PositioningMap points={mapPoints} />
       </section>
 
       {/* Latest updates */}

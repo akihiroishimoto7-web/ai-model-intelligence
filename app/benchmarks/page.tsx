@@ -16,6 +16,7 @@ import {
 } from "@/components/BenchmarkExplorer";
 import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
 import { HeatmapLegend } from "@/components/HeatmapLegend";
+import { PositioningMap, type MapPoint } from "@/components/PositioningMap";
 import { SITE, formatDate } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -97,6 +98,18 @@ export default function BenchmarksPage() {
       })),
     }));
 
+  // ポジショニングマップ用の点（全モデル系列）。
+  const mapPoints: MapPoint[] = models.map((m) => ({
+    slug: m.slug,
+    series: m.series,
+    companyName: companyName(m.companySlug),
+    companySlug: m.companySlug,
+    scores: Object.fromEntries(
+      MODEL_METRICS.map((mt) => [mt.key, m.scores[mt.key].value])
+    ) as MapPoint["scores"],
+    overall: modelOverall(m.scores),
+  }));
+
   return (
     <div className="space-y-10">
       <header>
@@ -108,6 +121,17 @@ export default function BenchmarksPage() {
           フロンティアモデルを横並びで比較します。各列の見出しをクリックで並べ替え、右上のトグルで「系列単位（Series）」と「具体モデル単位（Model）」を切り替えられます。スコアは、公開ベンチマーク・実務評価・プロダクト展開状況を総合した編集部評価であり、各社の公式数値ではありません。
         </p>
       </header>
+
+      {/* positioning map */}
+      <section>
+        <div className="mb-5">
+          <p className="label-eyebrow">ポジショニングマップ</p>
+          <h2 className="mt-2 text-xl font-semibold tracking-tightish text-ink sm:text-2xl">
+            2軸で相対位置を見る
+          </h2>
+        </div>
+        <PositioningMap points={mapPoints} />
+      </section>
 
       <BenchmarkExplorer seriesRows={seriesRows} modelRows={modelRows} />
 
