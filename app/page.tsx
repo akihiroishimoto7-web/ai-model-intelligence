@@ -13,6 +13,8 @@ import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
 import { HeatmapLegend } from "@/components/HeatmapLegend";
 import { PositioningMap, type MapPoint } from "@/components/PositioningMap";
 import { HeroMotif } from "@/components/HeroMotif";
+import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 import { getCompany } from "@/data/companies";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
 import { sortedNews } from "@/data/news";
@@ -61,7 +63,11 @@ export default function HomePage() {
   return (
     <div className="space-y-20">
       {/* Hero */}
-      <section className="glow-clay relative overflow-hidden rounded-[28px] border border-line/70 bg-canvas-mist px-7 py-16 sm:px-14 sm:py-24">
+      <section className="relative overflow-hidden rounded-[28px] border border-line/70 bg-canvas-mist px-7 py-16 sm:px-14 sm:py-24">
+        <div
+          aria-hidden
+          className="glow-clay animate-aurora absolute inset-0 will-change-transform"
+        />
         <HeroMotif />
         <div className="relative">
           <p className="label-eyebrow animate-fade-up">
@@ -99,7 +105,11 @@ export default function HomePage() {
               <div key={s.label}>
                 <dt className="text-xs text-ink-faint">{s.label}</dt>
                 <dd className="font-display mt-1.5 text-3xl text-ink">
-                  {s.value}
+                  {typeof s.value === "number" ? (
+                    <CountUp value={s.value} />
+                  ) : (
+                    s.value
+                  )}
                 </dd>
               </div>
             ))}
@@ -108,7 +118,7 @@ export default function HomePage() {
       </section>
 
       {/* Positioning map (featured) */}
-      <section>
+      <Reveal as="section">
         <div className="mb-7 flex items-end justify-between">
           <div>
             <p className="label-eyebrow">ポジショニングマップ</p>
@@ -121,10 +131,10 @@ export default function HomePage() {
           </p>
         </div>
         <PositioningMap points={mapPoints} />
-      </section>
+      </Reveal>
 
       {/* Latest updates */}
-      <section>
+      <Reveal as="section">
         <div className="mb-7 flex items-end justify-between">
           <div>
             <p className="label-eyebrow">更新履歴</p>
@@ -142,10 +152,10 @@ export default function HomePage() {
         <div className="panel p-7 sm:p-9">
           <UpdatesTimeline items={latestNews} />
         </div>
-      </section>
+      </Reveal>
 
       {/* Company ranking */}
-      <section>
+      <Reveal as="section">
         <div className="mb-7 flex items-end justify-between">
           <div>
             <p className="label-eyebrow">企業スコア</p>
@@ -162,10 +172,10 @@ export default function HomePage() {
             <CompanyScoreCard key={c.slug} company={c} rank={i + 1} />
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* Heatmap */}
-      <section>
+      <Reveal as="section">
         <div className="mb-7 flex items-end justify-between">
           <div>
             <p className="label-eyebrow">指標ヒートマップ</p>
@@ -184,10 +194,10 @@ export default function HomePage() {
           rows={heatmapRows}
         />
         <HeatmapLegend />
-      </section>
+      </Reveal>
 
       {/* Model comparison */}
-      <section>
+      <Reveal as="section">
         <div className="mb-7 flex items-end justify-between">
           <div>
             <p className="label-eyebrow">モデルスコア</p>
@@ -210,7 +220,7 @@ export default function HomePage() {
           </Link>
           をご覧ください。
         </p>
-      </section>
+      </Reveal>
     </div>
   );
 }

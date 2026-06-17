@@ -100,10 +100,32 @@ const config: Config = {
           "0%, 100%": { transform: "translate(0, 0)" },
           "50%": { transform: "translate(0, -10px)" },
         },
+        // SVG line self-drawing (with pathLength=1)
+        draw: {
+          "0%": { strokeDashoffset: "1" },
+          "100%": { strokeDashoffset: "0" },
+        },
+        twinkle: {
+          "0%, 100%": { opacity: "0.25" },
+          "50%": { opacity: "0.9" },
+        },
+        "pulse-ring": {
+          "0%": { opacity: "0.5", transform: "scale(0.55)" },
+          "70%": { opacity: "0", transform: "scale(1.5)" },
+          "100%": { opacity: "0" },
+        },
+        aurora: {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "50%": { transform: "translate(-3%, 2%) scale(1.1)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both",
         "drift": "drift 14s ease-in-out infinite",
+        draw: "draw 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+        twinkle: "twinkle 4s ease-in-out infinite",
+        "pulse-ring": "pulse-ring 3.6s ease-out infinite",
+        aurora: "aurora 20s ease-in-out infinite",
       },
     },
   },
