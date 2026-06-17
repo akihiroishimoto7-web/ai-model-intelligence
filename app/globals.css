@@ -61,16 +61,38 @@ body {
     font-weight: 500;
     letter-spacing: -0.015em;
   }
+  /* Animated clay gradient text — a slow sheen sweeps across the word. */
+  .text-shimmer {
+    background-image: linear-gradient(
+      110deg,
+      #a24a2c 30%,
+      #e08a5c 48%,
+      #f0b89a 52%,
+      #bc5a38 70%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6.5s linear infinite;
+  }
+  /* Static clay gradient text for headings. */
+  .text-clay-grad {
+    background-image: linear-gradient(120deg, #181712 0%, #7a3c26 55%, #bc5a38 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 @layer utilities {
   /* Scroll-triggered reveal: content rises and fades in as it enters view. */
   .reveal {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(26px);
     transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
   }
   .reveal-in {

@@ -63,25 +63,33 @@ export default function HomePage() {
   return (
     <div className="space-y-20">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-[28px] border border-line/70 bg-canvas-mist px-7 py-16 sm:px-14 sm:py-24">
+      <section className="relative overflow-hidden rounded-[28px] border border-line/70 bg-canvas-mist px-7 py-20 sm:px-14 sm:py-28">
         <div
           aria-hidden
           className="glow-clay animate-aurora absolute inset-0 will-change-transform"
+        />
+        <div
+          aria-hidden
+          className="animate-aurora-2 absolute inset-0 will-change-transform"
+          style={{
+            background:
+              "radial-gradient(45% 55% at 65% 75%, rgba(224,138,92,0.12), transparent 60%)",
+          }}
         />
         <HeroMotif />
         <div className="relative">
           <p className="label-eyebrow animate-fade-up">
             インテリジェンス・ダッシュボード ・ 基準日 {formatDate(SITE.asOf)}
           </p>
-          <h1 className="font-display mt-5 max-w-3xl text-[2.75rem] leading-[1.04] text-ink animate-fade-up sm:text-7xl">
+          <h1 className="font-display mt-6 max-w-4xl text-[2.9rem] font-medium leading-[0.98] tracking-[-0.025em] text-ink animate-fade-up sm:text-[5.5rem]">
             AI Model
             <br className="hidden sm:block" />{" "}
-            <span className="italic text-accent">Intelligence</span>
+            <span className="text-shimmer italic">Intelligence</span>
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink-muted animate-fade-up sm:text-xl">
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-muted animate-fade-up sm:text-[1.35rem] sm:leading-relaxed">
             {SITE.tagline}
           </p>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-faint animate-fade-up">
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink-faint animate-fade-up">
             主要なAIラボと、その代表的なモデル系列の現在地を——性能・配布力・企業導入・研究開発・計算資源・安全性・エコシステムの観点から定点観測します。
           </p>
 
@@ -155,8 +163,8 @@ export default function HomePage() {
       </Reveal>
 
       {/* Company ranking */}
-      <Reveal as="section">
-        <div className="mb-7 flex items-end justify-between">
+      <section>
+        <Reveal className="mb-7 flex items-end justify-between">
           <div>
             <p className="label-eyebrow">企業スコア</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
@@ -166,13 +174,15 @@ export default function HomePage() {
           <p className="hidden max-w-xs text-right text-xs leading-relaxed text-ink-faint sm:block">
             7つの企業指標を等加重平均した総合スコア。各社をクリックすると内訳を表示します。
           </p>
-        </div>
+        </Reveal>
         <div className="grid gap-4 lg:grid-cols-2">
           {rankedCompanies.map((c, i) => (
-            <CompanyScoreCard key={c.slug} company={c} rank={i + 1} />
+            <Reveal key={c.slug} delay={(i % 2) * 80 + Math.floor(i / 2) * 60}>
+              <CompanyScoreCard company={c} rank={i + 1} />
+            </Reveal>
           ))}
         </div>
-      </Reveal>
+      </section>
 
       {/* Heatmap */}
       <Reveal as="section">

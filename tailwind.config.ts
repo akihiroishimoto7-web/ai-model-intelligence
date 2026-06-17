@@ -118,6 +118,20 @@ const config: Config = {
           "0%, 100%": { transform: "translate(0, 0) scale(1)" },
           "50%": { transform: "translate(-3%, 2%) scale(1.1)" },
         },
+        "aurora-2": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1.05)" },
+          "50%": { transform: "translate(4%, -3%) scale(0.95)" },
+        },
+        spin: {
+          to: { transform: "rotate(360deg)" },
+        },
+        "spin-rev": {
+          to: { transform: "rotate(-360deg)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "200% center" },
+          "100%": { backgroundPosition: "-200% center" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both",
@@ -126,6 +140,10 @@ const config: Config = {
         twinkle: "twinkle 4s ease-in-out infinite",
         "pulse-ring": "pulse-ring 3.6s ease-out infinite",
         aurora: "aurora 20s ease-in-out infinite",
+        "aurora-2": "aurora-2 26s ease-in-out infinite",
+        "spin-slow": "spin 90s linear infinite",
+        "spin-slower": "spin-rev 120s linear infinite",
+        shimmer: "shimmer 6.5s linear infinite",
       },
     },
   },
