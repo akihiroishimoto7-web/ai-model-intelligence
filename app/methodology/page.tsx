@@ -10,6 +10,7 @@ import {
 import type { Confidence } from "@/data/types";
 import { RESEARCH_SOURCES } from "@/data/research";
 import { MethodologySection } from "@/components/MethodologySection";
+import { Reveal } from "@/components/Reveal";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { SITE, formatDate } from "@/lib/site";
 
@@ -85,7 +86,7 @@ export default function MethodologyPage() {
       </MethodologySection>
 
       {/* confidence definitions */}
-      <section className="panel p-7">
+      <Reveal as="section" className="panel p-7">
         <p className="label-eyebrow mb-5">信頼度（Confidence）の定義</p>
         <dl className="space-y-4">
           {CONFIDENCE_ORDER.map((c) => (
@@ -101,10 +102,10 @@ export default function MethodologyPage() {
             </div>
           ))}
         </dl>
-      </section>
+      </Reveal>
 
       {/* evidence taxonomy */}
-      <section className="panel p-7">
+      <Reveal as="section" className="panel p-7">
         <p className="label-eyebrow mb-3">根拠カテゴリー（Evidence）</p>
         <p className="mb-4 text-sm leading-relaxed text-ink-muted">
           企業評価は、次の根拠カテゴリーに依拠します。各企業ページのカードに、その企業の評価が現在どのカテゴリーに基づくかをバッジで示しています。
@@ -119,9 +120,9 @@ export default function MethodologyPage() {
             </span>
           ))}
         </div>
-      </section>
+      </Reveal>
 
-      <section className="grid gap-6 lg:grid-cols-2">
+      <Reveal as="section" className="grid gap-6 lg:grid-cols-2">
         <div className="panel p-7">
           <p className="label-eyebrow mb-5">企業の評価指標（7項目）</p>
           <dl className="space-y-4">
@@ -148,7 +149,7 @@ export default function MethodologyPage() {
             ))}
           </dl>
         </div>
-      </section>
+      </Reveal>
 
       <MethodologySection
         eyebrow="ベンチマーク"
@@ -183,7 +184,7 @@ export default function MethodologyPage() {
         </p>
       </MethodologySection>
 
-      <section className="panel p-7">
+      <Reveal as="section" className="panel p-7">
         <p className="label-eyebrow mb-4">主要データソース</p>
         <ul className="space-y-2.5">
           {RESEARCH_SOURCES.map((s) => (
@@ -202,7 +203,7 @@ export default function MethodologyPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </Reveal>
 
       <MethodologySection eyebrow="ロードマップ" title="将来統合予定のデータソース">
         <p>

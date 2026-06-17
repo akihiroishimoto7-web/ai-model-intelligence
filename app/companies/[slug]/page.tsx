@@ -10,6 +10,7 @@ import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { EvidenceBadges } from "@/components/EvidenceBadges";
 import { ModelScoreCard } from "@/components/ModelScoreCard";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
+import { Reveal } from "@/components/Reveal";
 import { newsForCompany } from "@/data/news";
 import { formatDate } from "@/lib/site";
 
@@ -91,7 +92,7 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
       </header>
 
       {/* evidence basis */}
-      <section className="panel flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <Reveal as="section" className="panel flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="label-eyebrow mb-2">評価の根拠カテゴリー（Evidence）</p>
           <EvidenceBadges evidence={company.evidence} />
@@ -99,10 +100,10 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
         <p className="max-w-sm text-xs leading-relaxed text-ink-faint">
           下表の各スコアには、根拠の要約・信頼度・更新日を併記しています。空欄の出典は実データ未連携（編集部評価）を意味します。
         </p>
-      </section>
+      </Reveal>
 
       {/* leadership + philosophy */}
-      <section className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-start">
+      <Reveal as="section" className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-start">
         <div className="panel p-7 lg:w-80">
           <p className="label-eyebrow mb-5">経営陣・主要幹部</p>
           <ul className="space-y-4">
@@ -125,10 +126,10 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
             {company.philosophy}
           </p>
         </div>
-      </section>
+      </Reveal>
 
       {/* score breakdown + radar */}
-      <section className="grid gap-6 lg:grid-cols-[1fr_360px]">
+      <Reveal as="section" className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="panel p-7">
           <p className="label-eyebrow mb-5">スコア内訳</p>
           <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -145,10 +146,10 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
         <div className="panel flex items-center justify-center p-7">
           <ScoreChart axes={axes} />
         </div>
-      </section>
+      </Reveal>
 
       {/* strengths / risks */}
-      <section className="grid gap-6 md:grid-cols-2">
+      <Reveal as="section" className="grid gap-6 md:grid-cols-2">
         <div className="panel p-7">
           <p className="label-eyebrow mb-4 text-signal-pos">強み</p>
           <ul className="space-y-3 text-sm text-ink-muted">
@@ -171,10 +172,10 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
             ))}
           </ul>
         </div>
-      </section>
+      </Reveal>
 
       {/* assessment */}
-      <section>
+      <Reveal as="section">
         <p className="label-eyebrow mb-5">評価</p>
         <div className="grid gap-4 md:grid-cols-3">
           {(
@@ -190,22 +191,22 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
             </div>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* models */}
       {models.length > 0 && (
-        <section>
+        <Reveal as="section">
           <p className="label-eyebrow mb-5">主要モデル</p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {models.map((m) => (
               <ModelScoreCard key={m.slug} model={m} />
             ))}
           </div>
-        </section>
+        </Reveal>
       )}
 
       {/* latest comment + rationale */}
-      <section className="grid gap-6 md:grid-cols-2">
+      <Reveal as="section" className="grid gap-6 md:grid-cols-2">
         <div className="panel p-7">
           <p className="label-eyebrow mb-2">直近の評価コメント</p>
           <p className="mono-num text-xs text-ink-faint">
@@ -221,16 +222,16 @@ export default function CompanyPage({ params }: { params: { slug: string } }) {
             {company.scoreRationale}
           </p>
         </div>
-      </section>
+      </Reveal>
 
       {/* related updates */}
       {relatedNews.length > 0 && (
-        <section>
+        <Reveal as="section">
           <p className="label-eyebrow mb-5">関連する更新</p>
           <div className="panel p-7">
             <UpdatesTimeline items={relatedNews} limit={6} />
           </div>
-        </section>
+        </Reveal>
       )}
     </div>
   );

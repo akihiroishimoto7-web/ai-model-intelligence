@@ -8,6 +8,7 @@ import { ScoreBar } from "@/components/ScoreBar";
 import { ScoreChart } from "@/components/ScoreChart";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
+import { Reveal } from "@/components/Reveal";
 import { newsForModel } from "@/data/news";
 import { researchModels } from "@/data/research";
 
@@ -119,7 +120,7 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
       </header>
 
       {/* scores + radar */}
-      <section className="grid gap-6 lg:grid-cols-[1fr_360px]">
+      <Reveal as="section" className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="panel p-7">
           <p className="label-eyebrow mb-5">モデルスコア内訳</p>
           <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -136,10 +137,10 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
         <div className="panel flex items-center justify-center p-7">
           <ScoreChart axes={axes} />
         </div>
-      </section>
+      </Reveal>
 
       {/* strengths / weaknesses */}
-      <section className="grid gap-6 md:grid-cols-2">
+      <Reveal as="section" className="grid gap-6 md:grid-cols-2">
         <div className="panel p-7">
           <p className="label-eyebrow mb-4 text-signal-pos">得意領域</p>
           <ul className="space-y-3 text-sm text-ink-muted">
@@ -162,10 +163,10 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
             ))}
           </ul>
         </div>
-      </section>
+      </Reveal>
 
       {/* use cases */}
-      <section className="panel p-7">
+      <Reveal as="section" className="panel p-7">
         <p className="label-eyebrow mb-4">想定ユースケース</p>
         <div className="flex flex-wrap gap-2.5">
           {model.useCases.map((u, i) => (
@@ -177,11 +178,11 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
             </span>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* spec + real benchmarks (sourced) */}
       {research && (
-        <section className="panel p-7">
+        <Reveal as="section" className="panel p-7">
           <p className="label-eyebrow mb-5">スペック・実測（出典付き）</p>
           <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3">
             <div>
@@ -309,11 +310,11 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
             {research.gpqaDiamond.note && <> GPQA: {research.gpqaDiamond.note}。</>}
             {research.sweBenchVerified.note && <> SWE-bench: {research.sweBenchVerified.note}。</>}
           </p>
-        </section>
+        </Reveal>
       )}
 
       {/* benchmarks */}
-      <section className="panel p-7">
+      <Reveal as="section" className="panel p-7">
         <p className="label-eyebrow mb-5">編集部ベンチマーク注記</p>
         <div className="divide-y divide-line">
           {model.benchmarks.map((b, i) => (
@@ -335,11 +336,11 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
           </Link>
           をご覧ください。
         </p>
-      </section>
+      </Reveal>
 
       {/* competitors */}
       {competitors.length > 0 && (
-        <section>
+        <Reveal as="section">
           <p className="label-eyebrow mb-5">競合系列との比較</p>
           <div className="panel overflow-hidden">
             <div className="overflow-x-auto">
@@ -400,25 +401,25 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
               </table>
             </div>
           </div>
-        </section>
+        </Reveal>
       )}
 
       {/* practitioner note */}
-      <section className="panel border-l-[3px] border-l-accent p-7">
+      <Reveal as="section" className="panel border-l-[3px] border-l-accent p-7">
         <p className="label-eyebrow mb-2">実務利用上のコメント</p>
         <p className="text-sm leading-relaxed text-ink-muted">
           {model.practitionerNote}
         </p>
-      </section>
+      </Reveal>
 
       {/* related updates */}
       {relatedNews.length > 0 && (
-        <section>
+        <Reveal as="section">
           <p className="label-eyebrow mb-5">関連する更新</p>
           <div className="panel p-7">
             <UpdatesTimeline items={relatedNews} limit={6} />
           </div>
-        </section>
+        </Reveal>
       )}
     </div>
   );

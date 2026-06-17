@@ -18,6 +18,7 @@ import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
 import { HeatmapLegend } from "@/components/HeatmapLegend";
 import { PositioningMap, type MapPoint } from "@/components/PositioningMap";
 import { ResearchPanel } from "@/components/ResearchPanel";
+import { Reveal } from "@/components/Reveal";
 import { SITE, formatDate } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -124,7 +125,7 @@ export default function BenchmarksPage() {
       </header>
 
       {/* positioning map */}
-      <section>
+      <Reveal as="section">
         <div className="mb-5">
           <p className="label-eyebrow">ポジショニングマップ</p>
           <h2 className="mt-2 text-xl font-semibold tracking-tightish text-ink sm:text-2xl">
@@ -132,10 +133,10 @@ export default function BenchmarksPage() {
           </h2>
         </div>
         <PositioningMap points={mapPoints} />
-      </section>
+      </Reveal>
 
       {/* research-grade real benchmarks */}
-      <section>
+      <Reveal as="section">
         <div className="mb-5">
           <p className="label-eyebrow">実測ベンチマーク（出典付き）</p>
           <h2 className="mt-2 text-xl font-semibold tracking-tightish text-ink sm:text-2xl">
@@ -146,10 +147,10 @@ export default function BenchmarksPage() {
           </p>
         </div>
         <ResearchPanel />
-      </section>
+      </Reveal>
 
       {/* editorial composite views */}
-      <section>
+      <Reveal as="section">
         <div className="mb-5">
           <p className="label-eyebrow">編集部評価ビュー</p>
           <h2 className="mt-2 text-xl font-semibold tracking-tightish text-ink sm:text-2xl">
@@ -160,10 +161,10 @@ export default function BenchmarksPage() {
           </p>
         </div>
         <BenchmarkExplorer seriesRows={seriesRows} modelRows={modelRows} />
-      </section>
+      </Reveal>
 
       {/* heatmap: all series × 8 model metrics */}
-      <section>
+      <Reveal as="section">
         <div className="mb-5 flex items-end justify-between">
           <div>
             <p className="label-eyebrow">指標ヒートマップ</p>
@@ -182,9 +183,9 @@ export default function BenchmarksPage() {
           rows={heatmapRows}
         />
         <HeatmapLegend />
-      </section>
+      </Reveal>
 
-      <div className="panel p-6">
+      <Reveal className="panel p-6">
         <p className="label-eyebrow mb-2">スコアと出典について</p>
         <p className="text-xs leading-relaxed text-ink-muted">
           これらの列は、モデルを評価する8指標フレームワークのうち6軸を抜粋したものです。総合は表示軸の平均です。各行には信頼度（High / Medium / Low）と更新日を併記しています。
@@ -217,10 +218,10 @@ export default function BenchmarksPage() {
           </Link>
           に記載しています。
         </p>
-      </div>
+      </Reveal>
 
       {/* metric legend */}
-      <div className="panel p-6">
+      <Reveal className="panel p-6">
         <p className="label-eyebrow mb-4">指標の定義</p>
         <dl className="grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
           {MODEL_METRICS.map((m) => (
@@ -234,7 +235,7 @@ export default function BenchmarksPage() {
             </div>
           ))}
         </dl>
-      </div>
+      </Reveal>
     </div>
   );
 }

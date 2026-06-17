@@ -186,8 +186,8 @@ export function PositioningMap({
             const x = M.left + ((t - xDom[0]) / (xDom[1] - xDom[0] || 1)) * plotW;
             return (
               <g key={`x${t}`}>
-                <line x1={x} y1={M.top} x2={x} y2={M.top + plotH} stroke="#f0f0f3" />
-                <text x={x} y={M.top + plotH + 18} textAnchor="middle" fontSize={10} fill="#86868b">
+                <line x1={x} y1={M.top} x2={x} y2={M.top + plotH} stroke="#EAE4D6" />
+                <text x={x} y={M.top + plotH + 18} textAnchor="middle" fontSize={10} fill="#8A8478">
                   {t}
                 </text>
               </g>
@@ -197,8 +197,8 @@ export function PositioningMap({
             const y = M.top + plotH - ((t - yDom[0]) / (yDom[1] - yDom[0] || 1)) * plotH;
             return (
               <g key={`y${t}`}>
-                <line x1={M.left} y1={y} x2={M.left + plotW} y2={y} stroke="#f0f0f3" />
-                <text x={M.left - 10} y={y + 3} textAnchor="end" fontSize={10} fill="#86868b">
+                <line x1={M.left} y1={y} x2={M.left + plotW} y2={y} stroke="#EAE4D6" />
+                <text x={M.left - 10} y={y + 3} textAnchor="end" fontSize={10} fill="#8A8478">
                   {t}
                 </text>
               </g>
@@ -206,14 +206,14 @@ export function PositioningMap({
           })}
 
           {/* mean lines */}
-          <line x1={xMean} y1={M.top} x2={xMean} y2={M.top + plotH} stroke="#d2d2d7" strokeDasharray="4 4" />
-          <line x1={M.left} y1={yMean} x2={M.left + plotW} y2={yMean} stroke="#d2d2d7" strokeDasharray="4 4" />
+          <line x1={xMean} y1={M.top} x2={xMean} y2={M.top + plotH} stroke="#D2C9B5" strokeDasharray="4 4" />
+          <line x1={M.left} y1={yMean} x2={M.left + plotW} y2={yMean} stroke="#D2C9B5" strokeDasharray="4 4" />
 
           {/* axis frame */}
-          <rect x={M.left} y={M.top} width={plotW} height={plotH} fill="none" stroke="#e8e8ed" />
+          <rect x={M.left} y={M.top} width={plotW} height={plotH} fill="none" stroke="#E4DECF" />
 
           {/* axis titles */}
-          <text x={M.left + plotW / 2} y={H - 8} textAnchor="middle" fontSize={12} fontWeight={600} fill="#1d1d1f">
+          <text x={M.left + plotW / 2} y={H - 8} textAnchor="middle" fontSize={12} fontWeight={600} fill="#181712">
             {axisLabel(xKey)} →
           </text>
           <text
@@ -222,7 +222,7 @@ export function PositioningMap({
             textAnchor="middle"
             fontSize={12}
             fontWeight={600}
-            fill="#1d1d1f"
+            fill="#181712"
             transform={`rotate(-90 16 ${M.top + plotH / 2})`}
           >
             {axisLabel(yKey)} →
@@ -238,23 +238,33 @@ export function PositioningMap({
                 key={d.p.slug}
                 style={{
                   opacity: mounted ? 1 : 0,
-                  transform: mounted ? "scale(1)" : "scale(0.6)",
+                  transform: mounted ? "scale(1)" : "scale(0.5)",
                   transformOrigin: `${d.cx}px ${d.cy}px`,
-                  transition: `opacity 360ms ease ${i * 45}ms, transform 360ms cubic-bezier(.2,.8,.2,1) ${i * 45}ms`,
+                  // 立ち上がりに軽い跳ね（back-out）を入れて、点が「着地」する印象に。
+                  transition: `opacity 420ms ease ${i * 55}ms, transform 520ms cubic-bezier(.34,1.56,.64,1) ${i * 55}ms`,
                   cursor: "pointer",
                 }}
                 onMouseEnter={() => setHover(d.p.slug)}
                 onMouseLeave={() => setHover(null)}
                 onClick={() => router.push(`/models/${d.p.slug}`)}
               >
-                <circle cx={d.cx} cy={d.cy} r={r} fill={color} fillOpacity={0.85} stroke="#fff" strokeWidth={2} />
+                <circle
+                  cx={d.cx}
+                  cy={d.cy}
+                  r={r}
+                  fill={color}
+                  fillOpacity={0.85}
+                  stroke="#FCFBF6"
+                  strokeWidth={2}
+                  style={{ transition: "r 180ms cubic-bezier(.34,1.56,.64,1)" }}
+                />
                 <text
                   x={d.labelLeft ? d.cx - r - 6 : d.cx + r + 6}
                   y={d.cy + 3.5}
                   textAnchor={d.labelLeft ? "end" : "start"}
                   fontSize={11}
                   fontWeight={isHover ? 700 : 600}
-                  fill="#1d1d1f"
+                  fill="#181712"
                 >
                   {d.p.series}
                 </text>
