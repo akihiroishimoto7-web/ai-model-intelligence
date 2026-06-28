@@ -7,7 +7,7 @@ export const SITE = {
   taglineEn:
     "Frontier AI models, companies, and ecosystem signals in one research-grade dashboard.",
   // データのスナップショット日。スコア更新時に変更する。
-  asOf: "2026-06-16",
+  asOf: "2026-06-18",
 };
 
 export function formatDate(iso: string): string {

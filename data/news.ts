@@ -13,6 +13,34 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-06-18",
+    title: "データ刷新：Fable 5／Mythos 提供停止を反映、利用可能最上位 Opus 4.8 を各指標で首位に",
+    summary:
+      "輸出規制による Fable 5／Mythos の提供停止（6/12）を受け、実測層を『利用可能なモデル』基準に更新。Claude 系の代表を Opus 4.8 に切替え、SWE-bench Verified 88.6%（記録上首位の Fable 5 95.0% は提供停止中）、AA Intelligence Index 61.4・LMArena 総合 約1510 でいずれも首位を反映。GPT-5.5 の AA Index は 60.2（直近30日で −0.29σ の軽微な低下観測）。Anthropic の性能評価は信頼度を High に。",
+    category: "research",
+    companySlugs: ["anthropic", "openai"],
+    modelSlugs: ["claude", "gpt"],
+    source: "Artificial Analysis／LMArena／llm-stats.com",
+  },
+  {
+    date: "2026-06-16",
+    title: "中国系オープンモデルが加速——GLM-5.2・Kimi K2.7 Code が相次ぎ投入",
+    summary:
+      "Zhipu AI の GLM-5.2（オープン）、Moonshot AI の Kimi K2.7 Code（コーディング特化・オープン）など、中国系のオープンウェイトが短期間に連続投入。クローズドのフロンティアとの差を詰めつつ、コスト対性能でオープン勢の重力が一段と増している。",
+    category: "market",
+    companySlugs: ["deepseek"],
+  },
+  {
+    date: "2026-06-13",
+    title: "史上初のAIモデル輸出規制——Anthropic が Fable 5／Mythos を全面提供停止",
+    summary:
+      "投入わずか3日後の2026-06-12、米政府の輸出規制命令により Anthropic が Fable 5 と最上位プレビュー Mythos の提供を全ユーザー（自国民以外を含む）に対し停止。自律的サイバー能力（コードベースの脆弱性『修正』を巡るジェイルブレイク）が国家安全保障上の懸念とされた。AWS 等は要求を Opus 4.8 へフォールバック。復帰時期は未定で、規制リスクがフロンティア提供の新たな論点に。",
+    category: "safety",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "各種報道（MarkTechPost／National Law Review 等）",
+  },
+  {
     date: "2026-06-16",
     title: "一次ソースとのクロスリファレンスで信頼度 High 格上げ、AA Intelligence Index 追加",
     summary:

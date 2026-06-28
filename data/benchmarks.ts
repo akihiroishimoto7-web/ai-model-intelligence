@@ -22,15 +22,15 @@ const SWE = {
 
 export const benchmarkRows: BenchmarkRow[] = [
   {
-    model: "Claude Fable 5",
+    model: "Claude Opus 4.8",
     seriesSlug: "claude",
     companySlug: "anthropic",
-    scores: { reasoning: 94, coding: 95, multimodal: 86, longContext: 93, toolUse: 95, costEfficiency: 78 },
-    coding: { ...SWE, value: 95.0, confidence: "high" },
+    scores: { reasoning: 94, coding: 94, multimodal: 86, longContext: 93, toolUse: 95, costEfficiency: 78 },
+    coding: { ...SWE, value: 88.6, confidence: "high" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "SWE-bench Verified 首位（公式LBで確認済）。上位プレビュー Mythos は記録上最強クラスだが一般提供は見送り。",
-    lastUpdated: "2026-06-15",
+    notes: "利用可能な最上位。AA Index・LMArena で首位。Fable 5（SWE 95.0% で記録上首位）と Mythos は、史上初のAIモデル輸出規制で2026-06-12より提供停止中。",
+    lastUpdated: "2026-06-18",
   },
   {
     model: "Gemini 3.1 Pro",

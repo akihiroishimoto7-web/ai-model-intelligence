@@ -71,13 +71,13 @@ const ARENA = {
 const AA = {
   source: "Artificial Analysis",
   url: "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-  date: "2026-06-16",
+  date: "2026-06-18",
 };
 
 export const researchModels: ResearchModel[] = [
   {
     seriesSlug: "claude",
-    flagship: "Claude Opus 4.8 ／ Fable 5",
+    flagship: "Claude Opus 4.8（利用可能最上位）",
     companySlug: "anthropic",
     weights: "closed",
     contextWindow: "1M",
@@ -89,17 +89,17 @@ export const researchModels: ResearchModel[] = [
       model: "Claude Opus 4.8",
       ...GPQA,
       confidence: "high",
-      note: "複数一次ソースで確認済。最上位プレビュー Mythos は 94.6% で記録上最高（未提供）",
+      note: "複数一次ソースで確認済。Fable 5/Mythos（提供停止中）は 94.6% で記録上最高",
     },
     sweBenchVerified: {
-      value: 95.0,
-      model: "Claude Fable 5",
+      value: 88.6,
+      model: "Claude Opus 4.8",
       ...SWE,
       confidence: "high",
-      note: "SWE-bench 公式・複数LBで一致。出荷モデルで首位",
+      note: "利用可能な最上位。Fable 5 の 95.0%（記録上首位）は輸出規制で提供停止中（2026-06-12〜）",
     },
-    arenaElo: { value: 1510, model: "Claude Fable 5", ...ARENA, confidence: "medium", note: "Arena 首位" },
-    aaIndex: { value: 65, model: "Claude Fable 5", ...AA, confidence: "medium" },
+    arenaElo: { value: 1510, model: "Claude Opus 4.8", ...ARENA, confidence: "high", note: "LMArena 総合首位（コーディングArenaは約1582）" },
+    aaIndex: { value: 61.4, model: "Claude Opus 4.8", ...AA, confidence: "high", note: "AA Index 首位。Fable 5(65) は提供停止中" },
     specSource: SPEC,
   },
   {
@@ -126,8 +126,8 @@ export const researchModels: ResearchModel[] = [
       note: "SWE-bench Verified 公式LBで確認済。前世代 GPT-5.2 は 80.0%",
       prev: null,
     },
-    arenaElo: { value: 1481, model: "GPT-5.5 (high)", ...ARENA, confidence: "medium" },
-    aaIndex: { value: 60, model: "GPT-5.5 (xhigh)", ...AA, confidence: "medium", note: "high版は59" },
+    arenaElo: { value: 1481, model: "GPT-5.5 Pro", ...ARENA, confidence: "medium", note: "LMArena 総合2位" },
+    aaIndex: { value: 60.2, model: "GPT-5.5 (xhigh)", ...AA, confidence: "medium", note: "AA Index 2位。直近30日で軽微な性能低下の観測（−0.29σ）" },
     specSource: SPEC,
   },
   {

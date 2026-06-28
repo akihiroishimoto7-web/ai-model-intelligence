@@ -53,12 +53,12 @@ export const models: Model[] = [
   {
     slug: "claude",
     series: "Claude",
-    flagship: "Claude Fable 5（出荷最上位）／最上位プレビュー: Mythos",
+    flagship: "Claude Opus 4.8（利用可能最上位）／Fable 5・Mythos は提供停止中",
     companySlug: "anthropic",
     modality: "テキスト・画像（マルチモーダル）",
-    releasedAround: "最新世代（2026年、Fable 5／Mythos Preview）",
+    releasedAround: "最新世代（2026年。Fable 5／Mythos は輸出規制で提供停止中）",
     overview:
-      "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。出荷最上位の Fable 5 は SWE-bench Verified 首位（95.0%）。さらに上位のプレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）は記録上最強クラスだが、自律的サイバー能力が強力すぎるとして一般提供は見送られている。高難度のエンジニアリングや長期エージェント作業で選ばれるモデル。",
+      "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。2026-06-09 に投入された Fable 5 と最上位プレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）は記録上最強クラス（Fable 5 は SWE-bench Verified 95.0% で首位）だったが、自律的サイバー能力を巡る米政府の輸出規制命令により 2026-06-12 から全ユーザーへ提供停止中（AWS等は Opus 4.8 へフォールバック）。現在の利用可能最上位 Opus 4.8 は AA Intelligence Index・LMArena で首位にあり、高難度のエンジニアリングや長期エージェント作業で選ばれる。",
     scores: {
       reasoning: score(93, "medium", "推論系ベンチでフロンティア級。非常に強い。"),
       coding: score(95, "medium", "長期のソフトウェアタスクでカテゴリーをリードとの評価。"),
@@ -85,12 +85,12 @@ export const models: Model[] = [
     ],
     competitors: ["gpt", "gemini"],
     benchmarks: [
-      { name: "SWE-bench Verified（Fable 5）", detail: "95.0% で首位（出典: llm-stats.com, 2026-06-15）。" },
-      { name: "Mythos Preview（参考）", detail: "GPQA Diamond 94.6% 等、記録上最強クラス。ただし一般提供は見送り。" },
-      { name: "信頼性／拒否の適切さ", detail: "よく較正され、ハルシネーションが少ない。" },
+      { name: "SWE-bench Verified（Opus 4.8）", detail: "88.6%（利用可能な最上位）。Fable 5 の 95.0% は提供停止中。" },
+      { name: "AA Index / LMArena（Opus 4.8）", detail: "AA Intelligence Index 61.4 で首位、LMArena 総合も約1510で首位。" },
+      { name: "Fable 5／Mythos（提供停止）", detail: "輸出規制命令により2026-06-12から全停止。Mythos は GPQA 94.6% 等で記録上最強クラス。" },
     ],
     practitionerNote:
-      "コーディングエージェントや信頼性が重要なワークロードの第一候補。音声・動画やより広いマルチモーダルが必要なら、GPTやGeminiと併用を。",
+      "コーディングエージェントや信頼性が重要なワークロードの第一候補（現状は Opus 4.8）。最上位の Fable 5／Mythos は輸出規制で提供停止中のため、復帰時期は要注視。音声・動画やより広いマルチモーダルが必要なら、GPTやGeminiと併用を。",
   },
   {
     slug: "gemini",

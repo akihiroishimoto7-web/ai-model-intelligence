@@ -201,18 +201,20 @@ export default function BenchmarksPage() {
           >
             llm-stats.com
           </a>
-          、2026-06-15 時点。フロンティアモデルは汚染の指摘があるため confidence は medium）。SWE-bench Verified 未掲載のモデル（GPT-5.5・Llama・Grok）は「推定」と表示し、編集部推定にフォールバックしています。なお
-          <span className="text-ink">GPT-5.5</span>
-          （2026-04-23公開）の公表コーディング値は別ベンチの SWE-bench Pro 58.6% / Terminal-Bench 2.0 82.7%（出典:{" "}
+          、一致セルは公式LBと突き合わせ済み）。SWE-bench Verified 未掲載のモデル（Llama・Grok）は「推定」と表示し、編集部推定にフォールバックしています。なお Claude 系の代表は、最上位の
+          <span className="text-ink">Fable 5（SWE 95.0%）／Mythos が輸出規制で提供停止中</span>
+          のため、利用可能な
+          <span className="text-ink">Opus 4.8（SWE 88.6%）</span>
+          に切り替えています（出典:{" "}
           <a
-            href="https://openai.com/index/introducing-gpt-5-5/"
+            href="https://llm-stats.com/benchmarks/swe-bench-verified"
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent hover:underline"
           >
-            OpenAI
+            llm-stats.com
           </a>
-          ）、前世代 GPT-5.2 の Verified は 80.0% です。その他の5軸は引き続き編集部推定で、実フィードが入り次第ひも付けます。各指標の定義と信頼度の意味は
+          ）。その他の5軸は引き続き編集部推定で、実フィードが入り次第ひも付けます。各指標の定義と信頼度の意味は
           <Link href="/methodology" className="text-accent hover:underline">
             評価手法
           </Link>

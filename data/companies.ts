@@ -75,7 +75,7 @@ export const companies: Company[] = [
     founded: 2021,
     tagline: "安全性を前面に置き、コーディングとエージェントの信頼性で群を抜くラボ。",
     overview:
-      "AnthropicはClaudeを、信頼性・長期的なエージェント作業・安全性研究を軸に位置づけている。戦略は法人向けに全振りで、消費者向けの配布は意図的に薄く、API・コーディング・エージェント用途で選ばれている。出荷モデルでは Fable 5 が SWE-bench Verified 首位、最上位プレビュー Mythos（報道で約10兆パラメータ、非公表）は記録上最強クラスだが安全性上の理由で一般提供を見送るなど、性能で常にトップ級にある。",
+      "AnthropicはClaudeを、信頼性・長期的なエージェント作業・安全性研究を軸に位置づけている。戦略は法人向けに全振りで、消費者向けの配布は意図的に薄く、API・コーディング・エージェント用途で選ばれている。最上位の Fable 5／Mythos は記録上最強クラスだったが、自律的サイバー能力を巡る米政府の輸出規制命令で2026-06-12から提供停止中。現行の Opus 4.8 が AA Intelligence Index・LMArena で首位を保ち、性能では引き続きトップ級にある。",
     leadership: [
       { name: "ダリオ・アモデイ", role: "CEO・共同創業者" },
       { name: "ダニエラ・アモデイ", role: "社長・共同創業者" },
@@ -91,7 +91,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(96, "medium", "出荷モデル Fable 5 が SWE-bench Verified 首位（95.0%）。最上位プレビュー Mythos は記録上最強クラス（GPQA Diamond 94.6% 等）。実運用で常にトップ級。", "2026-06-16", [{ label: "llm-stats.com／各種報道" }]),
+      modelCapability: score(96, "high", "現行 Opus 4.8 が AA Intelligence Index（61.4）・LMArena（総合/コーディング）で首位。最上位 Fable 5（SWE 95.0%）・Mythos（GPQA 94.6%）は記録上最強クラスだが輸出規制で提供停止中。実運用で常にトップ級。", "2026-06-18", [{ label: "Artificial Analysis／LMArena／各種報道" }]),
       productDistribution: score(82, "medium", "APIと開発者面は広いが、消費者リーチはトップ勢に劣る。"),
       enterpriseAdoption: score(93, "medium", "年換算売上は約$300億規模に急伸（2025末比で大幅拡大）、売上の約8割が法人。大口アカウントは前年比7倍との報道で、法人導入は最上位級。", "2026-06-16", [{ label: "各種報道（売上ランレート）" }]),
       researchOutput: score(91, "medium", "解釈可能性・安全性研究やスケーリング則の系譜など field-shaping な公開研究。人員規模比の影響力は最大級。"),
@@ -119,11 +119,11 @@ export const companies: Company[] = [
     },
     modelSlugs: ["claude"],
     latestComment: {
-      date: "2026-06-02",
-      text: "コーディングとエージェントの信頼性で基準を作り続けている。論点は配布力——技術的な信頼を、より広いリーチに変換できるか。",
+      date: "2026-06-18",
+      text: "最上位の Fable 5／Mythos が史上初のAIモデル輸出規制で全面提供停止に。それでも Opus 4.8 が AA Index・LMArena で首位を保ち、性能の厚みを示した。論点は復帰時期と、規制リスク下での法人提供の安定性。",
     },
     scoreRationale:
-      "安全性・ガバナンスで最高評価、性能もフロンティア寸前。法人売上の急伸で企業導入は最上位級、AWS/Google との大型契約で計算資源も上位に。主な見劣りは依然として配布力（消費者リーチ）にある。",
+      "安全性・ガバナンスで最高評価、性能もトップ級（現行 Opus 4.8 が AA Index・Arena 首位）。法人売上の急伸で企業導入は最上位級、AWS/Google との大型契約で計算資源も上位に。直近は最上位モデルの輸出規制による提供停止が新たな不確実性。主な見劣りは依然として配布力（消費者リーチ）。",
   },
   {
     slug: "google-deepmind",
