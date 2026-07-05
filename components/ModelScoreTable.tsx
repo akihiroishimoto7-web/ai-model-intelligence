@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Model } from "@/data/types";
 import { getCompany } from "@/data/companies";
 import { MODEL_METRICS, modelOverall } from "@/data/metrics";
+import { StatusBadge } from "./StatusBadge";
 
 interface Props {
   models: Model[];
@@ -51,12 +52,15 @@ export function ModelScoreTable({ models, columns }: Props) {
                   className="border-b border-line/70 transition-colors last:border-0 hover:bg-canvas-mist/50"
                 >
                   <td className="px-5 py-3.5">
-                    <Link
-                      href={`/models/${model.slug}`}
-                      className="font-semibold text-ink hover:text-accent"
-                    >
-                      {model.series}
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Link
+                        href={`/models/${model.slug}`}
+                        className="font-semibold text-ink hover:text-accent"
+                      >
+                        {model.series}
+                      </Link>
+                      {model.status && <StatusBadge status={model.status} />}
+                    </div>
                     <div className="text-xs text-ink-faint">{company?.name}</div>
                   </td>
                   <td className="mono-num px-3 py-3.5 text-right font-semibold text-ink">

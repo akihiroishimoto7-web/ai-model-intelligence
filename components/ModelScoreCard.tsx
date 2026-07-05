@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Model } from "@/data/types";
 import { getCompany } from "@/data/companies";
 import { modelOverall } from "@/data/metrics";
+import { StatusBadge } from "./StatusBadge";
 
 interface Props {
   model: Model;
@@ -28,6 +29,11 @@ export function ModelScoreCard({ model }: Props) {
           <div className="label-eyebrow mt-0.5">スコア</div>
         </div>
       </div>
+      {model.status && (
+        <div className="mt-3">
+          <StatusBadge status={model.status} />
+        </div>
+      )}
       <p className="mt-3 text-xs text-ink-faint">{company?.name}</p>
     </Link>
   );

@@ -7,6 +7,7 @@ import { MODEL_METRICS, modelOverall, aggregateConfidence } from "@/data/metrics
 import { ScoreBar } from "@/components/ScoreBar";
 import { ScoreChart } from "@/components/ScoreChart";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
+import { StatusBadge } from "@/components/StatusBadge";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
 import { Reveal } from "@/components/Reveal";
 import { newsForModel } from "@/data/news";
@@ -77,10 +78,24 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
       {/* header */}
       <header className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-start">
         <div>
-          <p className="label-eyebrow">{model.flagship}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="label-eyebrow">{model.flagship}</p>
+            {model.status && <StatusBadge status={model.status} size="sm" />}
+          </div>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight2 text-ink sm:text-5xl">
             {model.series} 系列
           </h1>
+          {model.status?.note && (
+            <p
+              className={`mt-4 rounded-xl border p-3.5 text-[13px] leading-relaxed ${
+                model.status.kind === "suspended"
+                  ? "border-signal-neg/25 bg-signal-neg/5 text-ink-muted"
+                  : "border-line bg-canvas-mist text-ink-muted"
+              }`}
+            >
+              {model.status.note}
+            </p>
+          )}
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
             {model.overview}
           </p>

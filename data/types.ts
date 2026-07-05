@@ -121,6 +121,17 @@ export interface BenchmarkRef {
   detail: string;
 }
 
+/** モデル系列の注目すべき提供状態（バッジ表示用）。通常時は付与しない。 */
+export type ModelStatusKind = "suspended" | "preview" | "new";
+
+export interface ModelStatus {
+  kind: ModelStatusKind;
+  /** バッジの短いラベル（例: "最上位 提供停止中"）。 */
+  label: string;
+  /** ツールチップ／補足に使う一文（任意）。 */
+  note?: string;
+}
+
 // ---------------------------------------------------------------------------
 // ベンチマーク「Model View」用の具体モデル行。Series View が編集部の系列評価
 // であるのに対し、こちらは個別モデル単位で、出典・更新日・注記を持つ。
@@ -197,6 +208,8 @@ export interface Model {
   companySlug: string;
   modality: string;
   releasedAround: string;
+  /** 注目すべき提供状態（提供停止・予告・新着など）。通常時は未設定。 */
+  status?: ModelStatus;
   overview: string;
   scores: ModelScores;
   strengths: string[];

@@ -57,6 +57,11 @@ export const models: Model[] = [
     companySlug: "anthropic",
     modality: "テキスト・画像（マルチモーダル）",
     releasedAround: "最新世代（2026年。Fable 5／Mythos は輸出規制で提供停止中）",
+    status: {
+      kind: "suspended",
+      label: "最上位モデル 提供停止中",
+      note: "Fable 5／Mythos は米政府の輸出規制命令で2026-06-12から全ユーザーに提供停止。利用可能最上位は Opus 4.8。",
+    },
     overview:
       "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。2026-06-09 に投入された Fable 5 と最上位プレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）は記録上最強クラス（Fable 5 は SWE-bench Verified 95.0% で首位）だったが、自律的サイバー能力を巡る米政府の輸出規制命令により 2026-06-12 から全ユーザーへ提供停止中（AWS等は Opus 4.8 へフォールバック）。現在の利用可能最上位 Opus 4.8 は AA Intelligence Index・LMArena で首位にあり、高難度のエンジニアリングや長期エージェント作業で選ばれる。",
     scores: {
@@ -99,6 +104,11 @@ export const models: Model[] = [
     companySlug: "google-deepmind",
     modality: "テキスト・画像・音声・動画（ネイティブマルチモーダル）",
     releasedAround: "最新世代（2025–2026年の更新サイクル）",
+    status: {
+      kind: "preview",
+      label: "3.5 Pro 予告",
+      note: "Gemini 3.5 Pro を I/O 2026（5月）で発表、6月中のGAを予告（確報・実測は未確定）。実測層は測定済みの 3.1 Pro を掲載。",
+    },
     overview:
       "Google DeepMindのネイティブマルチモーダル系列。実用上最大級のコンテキスト窓と、Googleプロダクト全体への深い統合を持つ。近年のリリースは性能のフロンティアに到達している。",
     scores: {
