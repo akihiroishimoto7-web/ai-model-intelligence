@@ -11,7 +11,7 @@ export const models: Model[] = [
   {
     slug: "gpt",
     series: "GPT",
-    flagship: "GPT-5 系列",
+    flagship: "GPT-5.5（現行フラッグシップ）",
     companySlug: "openai",
     modality: "テキスト・画像・音声（マルチモーダル）",
     releasedAround: "最新世代（2025–2026年の更新サイクル）",
@@ -95,7 +95,7 @@ export const models: Model[] = [
   {
     slug: "gemini",
     series: "Gemini",
-    flagship: "Gemini 2.x / 3 系列",
+    flagship: "Gemini 3.1 Pro（3.5 Pro を予告）",
     companySlug: "google-deepmind",
     modality: "テキスト・画像・音声・動画（ネイティブマルチモーダル）",
     releasedAround: "最新世代（2025–2026年の更新サイクル）",
@@ -179,7 +179,7 @@ export const models: Model[] = [
   {
     slug: "grok",
     series: "Grok",
-    flagship: "Grok 4 系列",
+    flagship: "Grok 4.3（Grok 4 系列）",
     companySlug: "xai",
     modality: "テキスト・画像（マルチモーダル）",
     releasedAround: "最新世代（2025–2026年の更新サイクル）",
@@ -221,7 +221,7 @@ export const models: Model[] = [
   {
     slug: "deepseek",
     series: "DeepSeek",
-    flagship: "DeepSeek V3 / R1 系列",
+    flagship: "DeepSeek V4 Pro Max",
     companySlug: "deepseek",
     modality: "テキスト（オープンウェイト、推論特化）",
     releasedAround: "最新世代（2025–2026年の更新サイクル）",
@@ -263,7 +263,7 @@ export const models: Model[] = [
   {
     slug: "mistral",
     series: "Mistral",
-    flagship: "Mistral Large / Mixtral 系列",
+    flagship: "Mistral Medium 3.5",
     companySlug: "mistral",
     modality: "テキスト・画像（オープン＋商用の階層）",
     releasedAround: "最新世代（2025–2026年の更新サイクル）",

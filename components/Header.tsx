@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const nav = [
   { href: "/", label: "概要" },
@@ -7,7 +10,13 @@ const nav = [
   { href: "/methodology", label: "評価手法" },
 ];
 
+function isActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(href + "/");
+}
+
 export function Header() {
+  const pathname = usePathname() ?? "/";
   return (
     <header className="sticky top-0 z-30 border-b border-line/80 bg-canvas/70 backdrop-blur-xl">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
@@ -21,15 +30,23 @@ export function Header() {
           </span>
         </Link>
         <nav className="flex items-center gap-0.5 text-[13px] sm:gap-1 sm:text-sm">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-ink-muted transition-colors hover:bg-canvas-mist hover:text-ink sm:px-3.5"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {nav.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`whitespace-nowrap rounded-full px-2.5 py-1.5 transition-colors sm:px-3.5 ${
+                  active
+                    ? "bg-accent-soft font-medium text-accent"
+                    : "text-ink-muted hover:bg-canvas-mist hover:text-ink"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>

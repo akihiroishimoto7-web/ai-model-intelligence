@@ -61,7 +61,7 @@ export const news: NewsItem[] = [
     date: "2026-06-16",
     title: "Anthropicの性能を首位級に。Mythos／法人全振りを反映",
     summary:
-      "出荷最上位 Fable 5 が SWE-bench Verified 首位（95.0%）、上位プレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）は記録上最強クラスだが安全性上の理由で一般提供見送り、という実態を反映し、Anthropicのモデル性能を94→96（首位）に。戦略は法人向け全振り（消費者配布は意図的に薄い）と明記した。",
+      "記録上最強クラスの Fable 5（SWE-bench Verified 95.0%）と上位プレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）を背景に、Anthropicのモデル性能を94→96（首位）に。戦略は法人向け全振り（消費者配布は意図的に薄い）と明記。※Fable 5／Mythos はこれに先立つ2026-06-12の輸出規制で提供停止済み（別掲）。現行の利用可能最上位は Opus 4.8。",
     category: "model",
     companySlugs: ["anthropic"],
     modelSlugs: ["claude"],
