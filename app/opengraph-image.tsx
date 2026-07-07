@@ -18,6 +18,7 @@ const LABS = [
   "xAI",
   "DeepSeek",
   "Mistral",
+  "Zhipu AI",
 ];
 
 const INK = "#181712";

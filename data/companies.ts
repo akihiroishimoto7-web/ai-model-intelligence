@@ -421,6 +421,65 @@ export const companies: Company[] = [
     scoreRationale:
       "効率とエコシステムを強みとするバランス型。性能と計算資源のスコアは、リーダーより小さい資源基盤を反映している。",
   },
+  {
+    slug: "zhipu-ai",
+    name: "Zhipu AI（Z.ai）",
+    shortName: "Zhipu",
+    headquarters: "中国・北京",
+    founded: 2019,
+    tagline: "清華発。オープンウェイトでフロンティアに挑む中国勢の先鋒。",
+    overview:
+      "Zhipu AI（国際ブランド Z.ai）は清華大学の知識工学研究室（KEG）を母体とするラボで、GLM系列をオープンウェイトで公開する。2026-06-16 公開の GLM-5.2（約753B MoE・MIT・1Mコンテキスト）は、オープンモデルとして初めて GPT-5.5 をコーディング系ベンチ（SWE-bench Pro／FrontierSWE）で上回り、約1/6の価格と合わせて「オープンのコスパ最強」を DeepSeek と争う。総合知能ではフロンティア勢に届かないが、コーディング・エージェント特化の完成度で存在感を急拡大している。",
+    leadership: [
+      { name: "張鵬（ジャン・ポン）", role: "CEO" },
+      {
+        name: "唐傑（タン・ジエ）",
+        role: "共同創業者・清華大学教授",
+        note: "GLM系列の研究を主導",
+      },
+    ],
+    philosophy:
+      "清華大学の研究成果を社会実装する「産学研」路線。GLM系列を一貫してオープンウェイトで公開し、コスト効率と実用特化（コーディング・エージェント）でフロンティアに挑む。基盤モデルの民主化を掲げ、MITライセンスなど制約の少ない公開を選ぶ傾向がある。",
+    evidence: [
+      "publicBenchmarks",
+      "apiPricing",
+      "developerEcosystem",
+    ],
+    scores: {
+      modelCapability: score(84, "medium", "GLM-5.2 がコーディング系（SWE-bench Pro 62.1% 等）で GPT-5.5 超え。総合知能（AA報道値51前後）はフロンティアに届かず。", "2026-07-07", [{ label: "Z.ai 公表／各種報道" }]),
+      productDistribution: score(60, "low", "中国国内プロダクトが中心。国際配布はAPI・オープンウェイト経由。"),
+      enterpriseAdoption: score(56, "low", "国内導入が中心。国際的には地政学の制約。"),
+      researchOutput: score(78, "medium", "GLM系列・清華KEGの系譜。オープン公開による研究影響力。"),
+      computeInfrastructure: score(66, "low", "輸出規制下。国産チップ活用の報道はあるが実態は不透明。"),
+      safetyGovernance: score(58, "low", "安全性運用の開示が限定的で、評価が難しい。"),
+      ecosystemStrength: score(72, "medium", "MITライセンスとコスパでOSS界隈の採用が急拡大。", "2026-07-07"),
+    },
+    strengths: [
+      "オープンウェイト初の、コーディング系ベンチでの GPT-5.5 超え。",
+      "MITライセンス＋約1/6の価格という、制約の少ないコスト構造。",
+      "清華KEG由来の研究基盤と、一貫したオープン公開の実績。",
+    ],
+    risks: [
+      "輸出規制と計算資源の制約が、フロンティア追撃の上限になりうる。",
+      "地政学・データガバナンスの懸念が国際的な企業導入を制限。",
+      "総合知能ではフロンティア勢との差が大きく、特化領域外では選ばれにくい。",
+    ],
+    assessment: {
+      research:
+        "清華KEGの系譜を持つ実装志向の研究。GLM系列のオープン公開が国際的な研究関心を集める。",
+      product:
+        "主としてモデル提供者。オープンウェイトとAPIが主力で、国際的な自社プロダクトの足場は小さい。",
+      ecosystem:
+        "MITライセンスの寛容さとコスパでOSS界隈の採用が急拡大。DeepSeekと並ぶ「オープン中国勢」の一角。",
+    },
+    modelSlugs: ["glm"],
+    latestComment: {
+      date: "2026-07-07",
+      text: "GLM-5.2 はオープンウェイトの新しい基準。コーディング特化でクローズド旗艦を上回ったことは、効率競争が次の段階に入ったことを示す。",
+    },
+    scoreRationale:
+      "コーディング特化の性能とコスト構造で高評価。配布力・企業導入・計算資源・安全性開示は、DeepSeek 同様に構造的・地政学的な制約を反映している。",
+  },
 ];
 
 export function getCompany(slug: string): Company | undefined {

@@ -314,6 +314,54 @@ export const models: Model[] = [
     practitionerNote:
       "欧州の主権とコストバランスに実用的な選択肢。自分のワークロードでLlamaやDeepSeekと比較検証を。",
   },
+  {
+    slug: "glm",
+    series: "GLM",
+    flagship: "GLM-5.2",
+    companySlug: "zhipu-ai",
+    modality: "テキスト（コーディング／エージェント特化、オープンウェイト）",
+    releasedAround: "最新世代（GLM-5.2、2026-06-16公開）",
+    status: {
+      kind: "new",
+      label: "新着（6/16公開）",
+      note: "約753B MoE・MITライセンス・1Mコンテキスト。オープンウェイトで初めて GPT-5.5 をコーディング系ベンチで上回った。",
+    },
+    overview:
+      "Zhipu AI（Z.ai）のオープンウェイト旗艦。約753BのMoEをMITライセンスで公開し、長期コーディングエージェントに全振りした設計を持つ。SWE-bench Pro 62.1%・FrontierSWE 74.4 で GPT-5.5 を上回り、オープンモデルとして初めてクローズドの現行旗艦をコーディング系で超えた。価格は GPT-5.5 の約1/6 で、DeepSeek と並ぶコスト対性能の新基準。総合知能ではフロンティア勢に届かないが、用途特化の完成度が高い。",
+    scores: {
+      reasoning: score(86, "medium", "AIME 2026 99.2%。GPQA は報道値 89.5〜91.2%（一次未確認）でフロンティアに数点届かず。", "2026-07-07"),
+      coding: score(88, "medium", "SWE-bench Pro 62.1% で GPT-5.5（58.6%）超え。FrontierSWE 74.4 も上回る。オープン最強。", "2026-07-07", [{ label: "Z.ai 公表／VentureBeat" }]),
+      multimodal: score(62, "low", "テキスト・コード中心。マルチモーダルは限定的。"),
+      longContext: score(90, "medium", "ネイティブ1Mコンテキスト。長期エージェント前提の設計。", "2026-07-07", [{ label: "llm-stats.com", url: "https://llm-stats.com/models/glm-5.2" }]),
+      toolUse: score(84, "medium", "MCP-Atlas 77.0 で GPT-5.5（75.3）超え。エージェント特化設計だが実務検証はこれから。", "2026-07-07"),
+      latency: score(84, "low", "MoEで効率的。提供元により変動。"),
+      costEfficiency: score(96, "high", "GPT-5.5 の約1/6（$1.40/$4.40、第三者経由は入力$0.73〜）。MITで自前ホスティングも可。", "2026-07-07", [{ label: "llm-stats.com／pricepertoken" }]),
+      reliability: score(78, "low", "公開直後で実務実績が浅い。"),
+    },
+    strengths: [
+      "オープンウェイト初の、コーディング系ベンチでの GPT-5.5 超え（SWE-bench Pro／FrontierSWE）。",
+      "フロンティア級のコーディングを約1/6の価格で。MITライセンスで自前ホスティング・改変も自由。",
+      "1Mコンテキスト＋エージェント特化設計（MCP-Atlas 上位）。",
+    ],
+    weaknesses: [
+      "総合知能（AA報道値51前後）・GPQA は Claude／GPT／Gemini に明確に届かない。",
+      "マルチモーダル対応が限定的。",
+      "公開直後で実務の信頼性・エコシステム実績が浅い。地政学・ガバナンスの懸念も。",
+    ],
+    useCases: [
+      "コスト重視の大規模コーディングエージェント",
+      "オンプレ・自前ホスティングの開発ワークロード",
+      "長大なコードベースの解析・リファクタリング",
+    ],
+    competitors: ["deepseek", "llama", "gpt"],
+    benchmarks: [
+      { name: "SWE-bench Pro", detail: "62.1%（GPT-5.5 58.6%・前世代 GLM-5.1 58.4% を上回る）。Verified は未掲載。" },
+      { name: "FrontierSWE / MCP-Atlas", detail: "74.4 / 77.0 でいずれも GPT-5.5 超え。" },
+      { name: "AIME 2026 / GPQA", detail: "99.2%／報道値 89.5〜91.2%（一次未確認）。" },
+    ],
+    practitionerNote:
+      "コーディングエージェントのコストが支配的なら第一候補級。品質最優先なら Claude、総合力なら GPT が上。公開直後につき、本番投入前に自分のワークロードで信頼性検証を。",
+  },
 ];
 
 export function getModel(slug: string): Model | undefined {

@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     "xAI",
     "DeepSeek",
     "Mistral",
+    "Zhipu AI",
+    "GLM",
     "AIベンチマーク",
   ],
   openGraph: {

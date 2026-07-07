@@ -88,6 +88,19 @@ export const benchmarkRows: BenchmarkRow[] = [
     lastUpdated: "2026-06-15",
   },
   {
+    model: "GLM-5.2",
+    seriesSlug: "glm",
+    companySlug: "zhipu-ai",
+    scores: { reasoning: 86, coding: 88, multimodal: 62, longContext: 90, toolUse: 84, costEfficiency: 96 },
+    // SWE-bench Verified は未掲載（公表は別ベンチの SWE-bench Pro 62.1% で GPT-5.5 超え）。
+    // 列の比較可能性を保つため Verified は null とし、編集部推定にフォールバック。
+    coding: { ...SWE, value: null, confidence: "low" },
+    source: "編集部推定（コーディング除く）",
+    confidence: "medium",
+    notes: "オープン初のGPT-5.5超え（SWE-bench Pro 62.1%、Verified は未掲載のため推定表示）。約753B MoE・MIT・1M。コスパは DeepSeek と並ぶ最強クラス。",
+    lastUpdated: "2026-07-07",
+  },
+  {
     model: "Grok 4",
     seriesSlug: "grok",
     companySlug: "xai",

@@ -14,6 +14,16 @@ import type { NewsItem, NewsCategory } from "./types";
 export const news: NewsItem[] = [
   {
     date: "2026-07-07",
+    title: "Zhipu AI／GLM系列を追跡対象に追加（8社目）——オープン初のGPT-5.5超えを評価",
+    summary:
+      "GLM-5.2（約753B MoE・MIT・1Mコンテキスト、2026-06-16公開）が SWE-bench Pro 62.1%・FrontierSWE 74.4 でオープンウェイトとして初めて GPT-5.5 を上回り、価格は約1/6。オープン勢の勢力図を変えたと判断し、Zhipu AI（Z.ai）を8社目の追跡対象に追加した。実測層は規律を維持：SWE-bench Verified・GPQA・Arena・AA は主要リーダーボード未掲載のため「—」とし、Pro 等の公表値は注記で示す。総合知能はフロンティアに届かず、位置づけは『コーディング特化のコスパ最強を DeepSeek と争う』。",
+    category: "company",
+    companySlugs: ["zhipu-ai", "deepseek", "openai"],
+    modelSlugs: ["glm", "deepseek", "gpt"],
+    source: "Z.ai 公表／llm-stats.com／VentureBeat",
+  },
+  {
+    date: "2026-07-07",
     title: "編集部スコア再較正：モデル総合順位を実測の三角測量に整合（Claude > GPT > Gemini）",
     summary:
       "モデル系列の総合で Gemini が首位となっていたのは、コーディング（90）・ツール利用（89）の編集部推定が実測と乖離していたため。SWE-bench Verified（Claude 88.6 > GPT-5.5 82.6 > Gemini 80.6）・AA Intelligence Index（61.4 > 60.2 > 57）・Arena Elo（1510 > 1487/1481）の三角測量に整合するよう、Gemini のコーディングを 90→82（確信度High・出典付き）、ツール利用を 89→86 に再較正。Claude は AA/Arena 首位を根拠に推論 93→94・ツール利用 94→95。総合は Claude 90 / GPT 89 / Gemini 88 に。マルチモーダル・長文脈・GPQA での Gemini の強みは維持。",
@@ -38,7 +48,8 @@ export const news: NewsItem[] = [
     summary:
       "Zhipu AI の GLM-5.2（オープン）、Moonshot AI の Kimi K2.7 Code（コーディング特化・オープン）など、中国系のオープンウェイトが短期間に連続投入。クローズドのフロンティアとの差を詰めつつ、コスト対性能でオープン勢の重力が一段と増している。",
     category: "market",
-    companySlugs: ["deepseek"],
+    companySlugs: ["deepseek", "zhipu-ai"],
+    modelSlugs: ["glm"],
   },
   {
     date: "2026-06-13",
