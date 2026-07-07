@@ -65,11 +65,11 @@ export const models: Model[] = [
     overview:
       "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。2026-06-09 に投入された Fable 5 と最上位プレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）は記録上最強クラス（Fable 5 は SWE-bench Verified 95.0% で首位）だったが、自律的サイバー能力を巡る米政府の輸出規制命令により 2026-06-12 から全ユーザーへ提供停止中（AWS等は Opus 4.8 へフォールバック）。現在の利用可能最上位 Opus 4.8 は AA Intelligence Index・LMArena で首位にあり、高難度のエンジニアリングや長期エージェント作業で選ばれる。",
     scores: {
-      reasoning: score(93, "medium", "推論系ベンチでフロンティア級。非常に強い。"),
-      coding: score(95, "medium", "長期のソフトウェアタスクでカテゴリーをリードとの評価。"),
+      reasoning: score(94, "high", "AA Intelligence Index 61.4・Arena Elo 1510 でいずれも首位（Opus 4.8）。", "2026-07-07", [{ label: "Artificial Analysis／LMArena" }]),
+      coding: score(95, "high", "SWE-bench Verified で利用可能モデル首位（Opus 4.8 88.6%）。記録上は Fable 5 95.0%。", "2026-07-07", [{ label: "llm-stats.com（SWE-bench Verified）", url: "https://llm-stats.com/benchmarks/swe-bench-verified" }]),
       multimodal: score(85, "low", "画像対応は良好。音声・動画はGPT/Geminiより狭い。"),
       longContext: score(92, "medium", "長文脈の想起・推論が優秀。"),
-      toolUse: score(94, "medium", "多段のエージェント的ツール利用が最高水準。"),
+      toolUse: score(95, "medium", "多段のエージェント的ツール利用が最高水準。Opus 4.8 でエージェント面をさらに強化。", "2026-07-07"),
       latency: score(83, "low", "体感は良好だがティアで変動。実データ未連携。"),
       costEfficiency: score(78, "medium", "性能比で妥当。最安クラスではない。", "2026-06-15", [{ label: "公表API価格" }]),
       reliability: score(94, "medium", "低ハルシネーション・拒否較正が良好との評価。"),
@@ -112,11 +112,11 @@ export const models: Model[] = [
     overview:
       "Google DeepMindのネイティブマルチモーダル系列。実用上最大級のコンテキスト窓と、Googleプロダクト全体への深い統合を持つ。近年のリリースは性能のフロンティアに到達している。",
     scores: {
-      reasoning: score(92, "medium", "推論系ベンチでフロンティア級。"),
-      coding: score(90, "medium", "コーディングは上位。リーダー勢に僅差。"),
+      reasoning: score(92, "medium", "GPQA Diamond 94.3% は首位だが、総合知能指数（AA 57）は Claude・GPT に劣後。", "2026-07-07"),
+      coding: score(82, "high", "SWE-bench Verified 80.6% で、Claude（88.6%）・GPT-5.5（82.6%）に実測で明確に遅れる。", "2026-07-07", [{ label: "llm-stats.com（SWE-bench Verified）", url: "https://llm-stats.com/benchmarks/swe-bench-verified" }]),
       multimodal: score(95, "medium", "ネイティブ動画を含み最高水準との評価。"),
       longContext: score(95, "medium", "最大級の実用窓と強い検索性能。"),
-      toolUse: score(89, "low", "ツール信頼性は実務でClaudeにやや劣るとの観測。"),
+      toolUse: score(86, "medium", "ツール信頼性は実務でClaude・GPTに劣るとの観測が一貫。", "2026-07-07"),
       latency: score(86, "low", "中位ティアは高速だが、実データ未連携。"),
       costEfficiency: score(82, "medium", "中位ティアのコストが魅力的。", "2026-06-15", [{ label: "公表API価格" }]),
       reliability: score(88, "low", "概ね良好だが、ティア間で挙動にばらつき。"),
@@ -127,7 +127,8 @@ export const models: Model[] = [
       "Search・Workspace・Google Cloudとの緊密な統合。",
     ],
     weaknesses: [
-      "実務上のエージェント／ツール信頼性はClaudeにやや劣る。",
+      "コーディング実測（SWE-bench 80.6%）と総合知能指数（AA 57）で Claude・GPT に明確に劣後。",
+      "実務上のエージェント／ツール信頼性はClaude・GPTにやや劣る。",
       "幅広いモデル階層で挙動にばらつきが出ることがある。",
     ],
     useCases: [
@@ -139,10 +140,11 @@ export const models: Model[] = [
     benchmarks: [
       { name: "マルチモーダル", detail: "最上位。ネイティブ動画が差別化要因。" },
       { name: "ロングコンテキスト", detail: "最大級の実用窓と強い検索性能。" },
-      { name: "推論系ベンチマーク", detail: "フロンティア級。" },
+      { name: "GPQA Diamond", detail: "94.3% で首位（ただし飽和帯で僅差）。" },
+      { name: "コーディング（SWE-bench Verified）", detail: "80.6% で Claude・GPT-5.5 に次ぐ3番手。" },
     ],
     practitionerNote:
-      "マルチモーダルと超長文で最有力。中位ティアはコストも魅力的。自分のツール構成でのエージェント信頼性は検証を。",
+      "マルチモーダルと超長文で最有力。中位ティアはコストも魅力的。コーディングとエージェント信頼性は Claude・GPT に一歩譲るため、用途で使い分けを。",
   },
   {
     slug: "llama",

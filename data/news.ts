@@ -13,6 +13,16 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-07-07",
+    title: "編集部スコア再較正：モデル総合順位を実測の三角測量に整合（Claude > GPT > Gemini）",
+    summary:
+      "モデル系列の総合で Gemini が首位となっていたのは、コーディング（90）・ツール利用（89）の編集部推定が実測と乖離していたため。SWE-bench Verified（Claude 88.6 > GPT-5.5 82.6 > Gemini 80.6）・AA Intelligence Index（61.4 > 60.2 > 57）・Arena Elo（1510 > 1487/1481）の三角測量に整合するよう、Gemini のコーディングを 90→82（確信度High・出典付き）、ツール利用を 89→86 に再較正。Claude は AA/Arena 首位を根拠に推論 93→94・ツール利用 94→95。総合は Claude 90 / GPT 89 / Gemini 88 に。マルチモーダル・長文脈・GPQA での Gemini の強みは維持。",
+    category: "research",
+    companySlugs: ["anthropic", "openai", "google-deepmind"],
+    modelSlugs: ["claude", "gpt", "gemini"],
+    source: "llm-stats.com／Artificial Analysis／LMArena",
+  },
+  {
     date: "2026-06-18",
     title: "データ刷新：Fable 5／Mythos 提供停止を反映、利用可能最上位 Opus 4.8 を各指標で首位に",
     summary:
