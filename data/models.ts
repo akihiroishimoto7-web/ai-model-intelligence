@@ -11,10 +11,15 @@ export const models: Model[] = [
   {
     slug: "gpt",
     series: "GPT",
-    flagship: "GPT-5.5（現行フラッグシップ）",
+    flagship: "GPT-5.5（現行）／GPT-5.6 は 7/9 GA 予定",
     companySlug: "openai",
     modality: "テキスト・画像・音声（マルチモーダル）",
     releasedAround: "最新世代（2025–2026年の更新サイクル）",
+    status: {
+      kind: "preview",
+      label: "GPT-5.6 予告（7/9 GA予定）",
+      note: "GPT-5.6 は 6/26 から米政府の安全性審査下でゲート付きプレビュー中。Sol（$5/$30）・Terra（$2.5/$15）・Luna（$1/$6）の3ティアで 7/9 GA 予定。",
+    },
     overview:
       "OpenAIのフラッグシップであり、カテゴリーの基準点。バランスのよい総合性能と、どのモデル系列より深いツール・統合・エコシステムの対応を備える。",
     scores: {
@@ -53,20 +58,20 @@ export const models: Model[] = [
   {
     slug: "claude",
     series: "Claude",
-    flagship: "Claude Opus 4.8（利用可能最上位）／Fable 5・Mythos は提供停止中",
+    flagship: "Claude Fable 5（出荷最上位・7/1提供再開）／Mythos は未提供",
     companySlug: "anthropic",
     modality: "テキスト・画像（マルチモーダル）",
-    releasedAround: "最新世代（2026年。Fable 5／Mythos は輸出規制で提供停止中）",
+    releasedAround: "最新世代（2026年。Fable 5 は 7/1 に提供再開）",
     status: {
-      kind: "suspended",
-      label: "最上位モデル 提供停止中",
-      note: "Fable 5／Mythos は米政府の輸出規制命令で2026-06-12から全ユーザーに提供停止。利用可能最上位は Opus 4.8。",
+      kind: "new",
+      label: "Fable 5 提供再開（7/1）",
+      note: "米政府の輸出規制命令による19日間の提供停止（6/12〜）を経て、2026-07-01 に Fable 5 が提供再開。最上位プレビュー Mythos は引き続き未提供。",
     },
     overview:
-      "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。2026-06-09 に投入された Fable 5 と最上位プレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）は記録上最強クラス（Fable 5 は SWE-bench Verified 95.0% で首位）だったが、自律的サイバー能力を巡る米政府の輸出規制命令により 2026-06-12 から全ユーザーへ提供停止中（AWS等は Opus 4.8 へフォールバック）。現在の利用可能最上位 Opus 4.8 は AA Intelligence Index・LMArena で首位にあり、高難度のエンジニアリングや長期エージェント作業で選ばれる。",
+      "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。出荷最上位の Fable 5（2026-06-09 投入）は SWE-bench Verified 95.0%・Arena Elo 1510・AA Intelligence Index 65 でいずれも首位。自律的サイバー能力を巡る米政府の輸出規制命令で史上初の提供停止（6/12〜19日間）を経験したが、2026-07-01 に提供再開した。さらに上位のプレビュー Mythos（内部コード Capybara、報道で約10兆パラメータ＝非公表）は記録上最強クラスだが引き続き未提供。高難度のエンジニアリングや長期エージェント作業で選ばれるモデル。",
     scores: {
-      reasoning: score(94, "high", "AA Intelligence Index 61.4・Arena Elo 1510 でいずれも首位（Opus 4.8）。", "2026-07-07", [{ label: "Artificial Analysis／LMArena" }]),
-      coding: score(95, "high", "SWE-bench Verified で利用可能モデル首位（Opus 4.8 88.6%）。記録上は Fable 5 95.0%。", "2026-07-07", [{ label: "llm-stats.com（SWE-bench Verified）", url: "https://llm-stats.com/benchmarks/swe-bench-verified" }]),
+      reasoning: score(94, "high", "AA Intelligence Index 65（Fable 5）・Arena Elo 1510 でいずれも首位。", "2026-07-07", [{ label: "Artificial Analysis／LMArena" }]),
+      coding: score(95, "high", "SWE-bench Verified 95.0%（Fable 5）で首位。7/1 の提供再開で再び利用可能に。", "2026-07-07", [{ label: "llm-stats.com（SWE-bench Verified）", url: "https://llm-stats.com/benchmarks/swe-bench-verified" }]),
       multimodal: score(85, "low", "画像対応は良好。音声・動画はGPT/Geminiより狭い。"),
       longContext: score(92, "medium", "長文脈の想起・推論が優秀。"),
       toolUse: score(95, "medium", "多段のエージェント的ツール利用が最高水準。Opus 4.8 でエージェント面をさらに強化。", "2026-07-07"),
@@ -90,12 +95,12 @@ export const models: Model[] = [
     ],
     competitors: ["gpt", "gemini"],
     benchmarks: [
-      { name: "SWE-bench Verified（Opus 4.8）", detail: "88.6%（利用可能な最上位）。Fable 5 の 95.0% は提供停止中。" },
-      { name: "AA Index / LMArena（Opus 4.8）", detail: "AA Intelligence Index 61.4 で首位、LMArena 総合も約1510で首位。" },
-      { name: "Fable 5／Mythos（提供停止）", detail: "輸出規制命令により2026-06-12から全停止。Mythos は GPQA 94.6% 等で記録上最強クラス。" },
+      { name: "SWE-bench Verified（Fable 5）", detail: "95.0% で首位。7/1 の提供再開で再び利用可能。Opus 4.8 は 88.6%。" },
+      { name: "AA Index / LMArena", detail: "AA Intelligence Index 65（Fable 5）で首位、LMArena 総合も 1510 で首位。" },
+      { name: "Mythos Preview（未提供）", detail: "GPQA 94.6% 等で記録上最強クラス。安全性上の理由で引き続き一般提供なし。" },
     ],
     practitionerNote:
-      "コーディングエージェントや信頼性が重要なワークロードの第一候補（現状は Opus 4.8）。最上位の Fable 5／Mythos は輸出規制で提供停止中のため、復帰時期は要注視。音声・動画やより広いマルチモーダルが必要なら、GPTやGeminiと併用を。",
+      "コーディングエージェントや信頼性が重要なワークロードの第一候補（Fable 5 が 7/1 に提供再開）。ただし輸出規制の対象になった前例があるため、基幹用途では Opus 4.8 へのフォールバック手順を用意しておくと安全。音声・動画やより広いマルチモーダルが必要なら、GPTやGeminiと併用を。",
   },
   {
     slug: "gemini",
@@ -106,8 +111,8 @@ export const models: Model[] = [
     releasedAround: "最新世代（2025–2026年の更新サイクル）",
     status: {
       kind: "preview",
-      label: "3.5 Pro 予告",
-      note: "Gemini 3.5 Pro を I/O 2026（5月）で発表、6月中のGAを予告（確報・実測は未確定）。実測層は測定済みの 3.1 Pro を掲載。",
+      label: "3.5 Pro 限定プレビュー",
+      note: "Gemini 3.5 Pro は Vertex AI の一部企業顧客向け限定プレビュー中。GAは6月予定から7月目標へ後ろ倒し。実測層は測定済みの 3.1 Pro を掲載。",
     },
     overview:
       "Google DeepMindのネイティブマルチモーダル系列。実用上最大級のコンテキスト窓と、Googleプロダクト全体への深い統合を持つ。近年のリリースは性能のフロンティアに到達している。",
@@ -361,6 +366,54 @@ export const models: Model[] = [
     ],
     practitionerNote:
       "コーディングエージェントのコストが支配的なら第一候補級。品質最優先なら Claude、総合力なら GPT が上。公開直後につき、本番投入前に自分のワークロードで信頼性検証を。",
+  },
+  {
+    slug: "kimi",
+    series: "Kimi",
+    flagship: "Kimi K2.7 Code",
+    companySlug: "moonshot-ai",
+    modality: "テキスト・画像・動画入力（オープンウェイト、コーディング特化）",
+    releasedAround: "最新世代（K2.7 Code、2026-06-12公開）",
+    status: {
+      kind: "new",
+      label: "新着（6/12公開）",
+      note: "総パラメータ約1T（アクティブ32B）のMoE・256Kコンテキスト。12時間超・4,000ツール呼び出し超の無人稼働を実証した長期エージェント特化。",
+    },
+    overview:
+      "Moonshot AI のオープンウェイト旗艦。総パラメータ約1T・アクティブ32BのMoEで、256Kコンテキストと画像・動画のネイティブ入力を持つ。12時間超の無人稼働・4,000超のツール呼び出しを持続する長期エージェント適性が特徴で、ベンダー報告では SWE-bench Verified 60.4%（オープン最高水準）・幻覚率の大幅改善を主張する。ただし第三者による独立検証はまだなく、実測層は未検証として扱う。GLM-5.2・DeepSeek と「オープン中国勢」のコーディング特化枠を争う。",
+    scores: {
+      reasoning: score(84, "low", "ベンダー報告は高水準だが、GPQA等の第三者検証がまだない。", "2026-07-07"),
+      coding: score(86, "medium", "ベンダー報告 SWE-bench Verified 60.4%・Pro 58.6。オープン上位だが独立検証待ち。", "2026-07-07", [{ label: "Moonshot AI 公表" }]),
+      multimodal: score(72, "low", "画像・動画のネイティブ入力を持つ（コーディング特化ながらGLMより広い）。"),
+      longContext: score(86, "medium", "256Kコンテキスト。12時間超の無人稼働で文脈保持を実証。", "2026-07-07"),
+      toolUse: score(84, "medium", "4,000超のツール呼び出しを持続する長期エージェント設計。", "2026-07-07"),
+      latency: score(84, "low", "アクティブ32Bで推論効率は高い。提供元により変動。"),
+      costEfficiency: score(95, "high", "$1.14/$4.80 per Mtok。アクティブ32Bで自前ホスティングも軽い。", "2026-07-07", [{ label: "Moonshot AI 公表価格" }]),
+      reliability: score(76, "low", "幻覚率改善はベンダー主張。実務実績はこれから。"),
+    },
+    strengths: [
+      "12時間超・4,000ツール呼び出し超の無人稼働を実証した長期エージェント適性。",
+      "総1T・アクティブ32BのMoEで、性能とホスティングコストのバランスが良い。",
+      "コーディング特化ながら画像・動画入力を備え、オープン勢では守備範囲が広い。",
+    ],
+    weaknesses: [
+      "主要ベンチはベンダー報告のみで、第三者の独立検証がまだない。",
+      "コンテキストは256Kと、1M勢（GLM/Gemini/Claude）より短い。",
+      "公開直後で実務実績が浅い。地政学・ガバナンスの懸念も。",
+    ],
+    useCases: [
+      "長時間無人で回すコーディングエージェント",
+      "コスト重視の自前ホスティング開発ワークロード",
+      "画像・動画を含む開発タスク（UI検証など）",
+    ],
+    competitors: ["glm", "deepseek", "llama"],
+    benchmarks: [
+      { name: "SWE-bench Verified（ベンダー報告）", detail: "60.4%（オープン最高水準の主張）。独立リーダーボード未掲載。" },
+      { name: "SWE-bench Pro（ベンダー報告）", detail: "58.6。GLM-5.2 の 62.1% には届かない。" },
+      { name: "長期稼働", detail: "12時間超・4,000ツール呼び出し超の無人セッションを文書化。" },
+    ],
+    practitionerNote:
+      "長時間の無人エージェント運用に興味があるなら試す価値あり。ただし主要数値はベンダー報告のみなので、独立検証が出るまでは自分のワークロードでの実測を前提に。品質最優先なら Claude、オープンのコーディング実績なら GLM が先。",
   },
 ];
 

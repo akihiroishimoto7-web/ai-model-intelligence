@@ -27,6 +27,8 @@ export const metadata: Metadata = {
     "Mistral",
     "Zhipu AI",
     "GLM",
+    "Moonshot AI",
+    "Kimi",
     "AIベンチマーク",
   ],
   openGraph: {

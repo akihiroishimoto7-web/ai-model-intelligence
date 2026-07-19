@@ -26,6 +26,7 @@ const COMPANY_COLOR: Record<string, string> = {
   deepseek: "#b3308f",
   mistral: "#e08a1e",
   "zhipu-ai": "#0e7490",
+  "moonshot-ai": "#4d7c0f",
 };
 
 const AXIS_OPTIONS: { key: AxisKey; label: string }[] = [

@@ -14,6 +14,26 @@ import type { NewsItem, NewsCategory } from "./types";
 export const news: NewsItem[] = [
   {
     date: "2026-07-07",
+    title: "Moonshot AI／Kimi系列を追跡対象に追加（9社目）——長期エージェントの無人稼働に特化",
+    summary:
+      "Kimi K2.7 Code（総1T・アクティブ32B MoE・256K、2026-06-12公開）を擁する Moonshot AI を9社目の追跡対象に追加。12時間超・4,000ツール呼び出し超の無人稼働を実証した長期エージェント特化が特徴。ベンダー報告では SWE-bench Verified 60.4%（オープン最高水準の主張）だが第三者検証がまだないため、実測層は「—」＋注記の規律を維持し、確信度は Low 中心で評価。GLM-5.2・DeepSeek とオープン中国勢のコーディング特化枠を争う構図に。",
+    category: "company",
+    companySlugs: ["moonshot-ai", "zhipu-ai", "deepseek"],
+    modelSlugs: ["kimi", "glm", "deepseek"],
+    source: "Moonshot AI 公表／DevOps.com 等",
+  },
+  {
+    date: "2026-07-01",
+    title: "Claude Fable 5 が提供再開——19日間の輸出規制停止が解除",
+    summary:
+      "米商務省の輸出規制命令で 6/12 から提供停止されていた Claude Fable 5 が、19日間の停止を経て 7/1 に公開アクセスへ復帰した。停止の発端は、コードベースの脆弱性を特定し攻撃コードを生成しうるジェイルブレイクの報告。復帰により SWE-bench Verified 95.0%・Arena Elo 1510・AA Index 65 の三冠首位が再び利用可能に。6/2 の大統領令は『対象フロンティアモデル』の指定手続きと最大30日の政府事前アクセスを定めており、規制リスクはフロンティア提供の恒常的な論点になった。なお GPT-5.6 も 6/26 から政府安全性審査下のゲート付きプレビューに入っており（7/9 GA予定）、Gemini 3.5 Pro の GA は7月目標に後ろ倒し。",
+    category: "safety",
+    companySlugs: ["anthropic", "openai", "google-deepmind"],
+    modelSlugs: ["claude", "gpt", "gemini"],
+    source: "各種報道（TechTimes 等）",
+  },
+  {
+    date: "2026-07-07",
     title: "Zhipu AI／GLM系列を追跡対象に追加（8社目）——オープン初のGPT-5.5超えを評価",
     summary:
       "GLM-5.2（約753B MoE・MIT・1Mコンテキスト、2026-06-16公開）が SWE-bench Pro 62.1%・FrontierSWE 74.4 でオープンウェイトとして初めて GPT-5.5 を上回り、価格は約1/6。オープン勢の勢力図を変えたと判断し、Zhipu AI（Z.ai）を8社目の追跡対象に追加した。実測層は規律を維持：SWE-bench Verified・GPQA・Arena・AA は主要リーダーボード未掲載のため「—」とし、Pro 等の公表値は注記で示す。総合知能はフロンティアに届かず、位置づけは『コーディング特化のコスパ最強を DeepSeek と争う』。",
@@ -48,8 +68,8 @@ export const news: NewsItem[] = [
     summary:
       "Zhipu AI の GLM-5.2（オープン）、Moonshot AI の Kimi K2.7 Code（コーディング特化・オープン）など、中国系のオープンウェイトが短期間に連続投入。クローズドのフロンティアとの差を詰めつつ、コスト対性能でオープン勢の重力が一段と増している。",
     category: "market",
-    companySlugs: ["deepseek", "zhipu-ai"],
-    modelSlugs: ["glm"],
+    companySlugs: ["deepseek", "zhipu-ai", "moonshot-ai"],
+    modelSlugs: ["glm", "kimi"],
   },
   {
     date: "2026-06-13",

@@ -75,7 +75,7 @@ export const companies: Company[] = [
     founded: 2021,
     tagline: "安全性を前面に置き、コーディングとエージェントの信頼性で群を抜くラボ。",
     overview:
-      "AnthropicはClaudeを、信頼性・長期的なエージェント作業・安全性研究を軸に位置づけている。戦略は法人向けに全振りで、消費者向けの配布は意図的に薄く、API・コーディング・エージェント用途で選ばれている。最上位の Fable 5／Mythos は記録上最強クラスだったが、自律的サイバー能力を巡る米政府の輸出規制命令で2026-06-12から提供停止中。現行の Opus 4.8 が AA Intelligence Index・LMArena で首位を保ち、性能では引き続きトップ級にある。",
+      "AnthropicはClaudeを、信頼性・長期的なエージェント作業・安全性研究を軸に位置づけている。戦略は法人向けに全振りで、消費者向けの配布は意図的に薄く、API・コーディング・エージェント用途で選ばれている。出荷最上位の Fable 5 は、自律的サイバー能力を巡る米政府の輸出規制命令で史上初の提供停止（6/12〜19日間）を経験したが、2026-07-01 に提供再開。SWE-bench Verified・Arena Elo・AA Intelligence Index の三冠で性能首位に立つ。最上位プレビュー Mythos は引き続き未提供。",
     leadership: [
       { name: "ダリオ・アモデイ", role: "CEO・共同創業者" },
       { name: "ダニエラ・アモデイ", role: "社長・共同創業者" },
@@ -91,7 +91,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(96, "high", "現行 Opus 4.8 が AA Intelligence Index（61.4）・LMArena（総合/コーディング）で首位。最上位 Fable 5（SWE 95.0%）・Mythos（GPQA 94.6%）は記録上最強クラスだが輸出規制で提供停止中。実運用で常にトップ級。", "2026-06-18", [{ label: "Artificial Analysis／LMArena／各種報道" }]),
+      modelCapability: score(96, "high", "Fable 5（7/1提供再開）が SWE-bench Verified 95.0%・Arena Elo 1510・AA Index 65 の三冠首位。Mythos（GPQA 94.6%）は記録上最強クラスだが未提供。実運用で常にトップ級。", "2026-07-07", [{ label: "Artificial Analysis／LMArena／llm-stats.com" }]),
       productDistribution: score(82, "medium", "APIと開発者面は広いが、消費者リーチはトップ勢に劣る。"),
       enterpriseAdoption: score(93, "medium", "年換算売上は約$300億規模に急伸（2025末比で大幅拡大）、売上の約8割が法人。大口アカウントは前年比7倍との報道で、法人導入は最上位級。", "2026-06-16", [{ label: "各種報道（売上ランレート）" }]),
       researchOutput: score(91, "medium", "解釈可能性・安全性研究やスケーリング則の系譜など field-shaping な公開研究。人員規模比の影響力は最大級。"),
@@ -119,11 +119,11 @@ export const companies: Company[] = [
     },
     modelSlugs: ["claude"],
     latestComment: {
-      date: "2026-06-18",
-      text: "最上位の Fable 5／Mythos が史上初のAIモデル輸出規制で全面提供停止に。それでも Opus 4.8 が AA Index・LMArena で首位を保ち、性能の厚みを示した。論点は復帰時期と、規制リスク下での法人提供の安定性。",
+      date: "2026-07-07",
+      text: "Fable 5 が19日間の輸出規制停止を経て 7/1 に提供再開。停止中も Opus 4.8 が首位を保ち、系列としての性能の厚みを示した。規制対象になった前例は残るため、法人提供の安定性設計（フォールバック）が新しい論点。",
     },
     scoreRationale:
-      "安全性・ガバナンスで最高評価、性能もトップ級（現行 Opus 4.8 が AA Index・Arena 首位）。法人売上の急伸で企業導入は最上位級、AWS/Google との大型契約で計算資源も上位に。直近は最上位モデルの輸出規制による提供停止が新たな不確実性。主な見劣りは依然として配布力（消費者リーチ）。",
+      "安全性・ガバナンスで最高評価、性能は Fable 5 の三冠（SWE/Arena/AA）で首位。法人売上の急伸で企業導入は最上位級、AWS/Google との大型契約で計算資源も上位に。輸出規制の対象になった前例は規制リスクとして残る。主な見劣りは依然として配布力（消費者リーチ）。",
   },
   {
     slug: "google-deepmind",
@@ -479,6 +479,60 @@ export const companies: Company[] = [
     },
     scoreRationale:
       "コーディング特化の性能とコスト構造で高評価。配布力・企業導入・計算資源・安全性開示は、DeepSeek 同様に構造的・地政学的な制約を反映している。",
+  },
+  {
+    slug: "moonshot-ai",
+    name: "Moonshot AI",
+    shortName: "Moonshot",
+    headquarters: "中国・北京",
+    founded: 2023,
+    tagline: "長期エージェントの無人稼働に賭ける、Kimi のオープンウェイト勢。",
+    overview:
+      "Moonshot AI は Kimi 系列を展開する北京のラボ。消費者向けチャット「Kimi」で中国国内の知名度を築き、K2 系列からオープンウェイト路線を強化した。2026-06-12 公開の K2.7 Code（総1T・アクティブ32B MoE・256K）は、12時間超の無人稼働・4,000超のツール呼び出しを実証した長期エージェント特化で、ベンダー報告では SWE-bench Verified 60.4% とオープン最高水準を主張する。第三者検証はまだなく、GLM-5.2・DeepSeek とオープン中国勢のコーディング特化枠を争う。",
+    leadership: [
+      { name: "楊植麟（ヤン・ジーリン）", role: "CEO・共同創業者", note: "清華大→CMU博士。Transformer-XL/XLNet の共著者" },
+    ],
+    philosophy:
+      "「ロングコンテキストこそ知能の基盤」を掲げ、創業時から長文脈・長期タスクに集中投資する路線。消費者アプリで得た利用データと、K2系列からのオープンウェイト公開を両輪に、無人で長時間働くエージェントの実用化を目指す。",
+    evidence: [
+      "publicBenchmarks",
+      "apiPricing",
+      "developerEcosystem",
+    ],
+    scores: {
+      modelCapability: score(83, "low", "ベンダー報告では SWE Verified 60.4%（オープン最高水準の主張）だが第三者検証待ち。GLM-5.2 の実証水準には一歩譲る。", "2026-07-07", [{ label: "Moonshot AI 公表" }]),
+      productDistribution: score(62, "low", "消費者アプリ Kimi は中国国内で有力。国際配布はオープンウェイト経由。"),
+      enterpriseAdoption: score(54, "low", "国内中心。国際的な企業導入は地政学の制約。"),
+      researchOutput: score(76, "medium", "創業者は Transformer-XL/XLNet 共著者。長文脈研究の系譜。"),
+      computeInfrastructure: score(64, "low", "輸出規制下。詳細は不透明。"),
+      safetyGovernance: score(56, "low", "安全性運用の開示が限定的。"),
+      ecosystemStrength: score(70, "medium", "K2系列のオープン公開でOSS界隈の採用が拡大中。", "2026-07-07"),
+    },
+    strengths: [
+      "12時間超の無人稼働を実証した、長期エージェント特化の設計力。",
+      "総1T・アクティブ32Bの効率的なMoEと低価格（$1.14/$4.80）。",
+      "消費者アプリで築いた国内基盤と、オープンウェイトの国際リーチの両輪。",
+    ],
+    risks: [
+      "主要ベンチがベンダー報告のみで、第三者検証の不在が信頼の上限。",
+      "GLM-5.2・DeepSeek と特化領域が重なり、オープン中国勢内の競争が激しい。",
+      "地政学・データガバナンスの懸念が国際展開を制限。",
+    ],
+    assessment: {
+      research:
+        "長文脈・長期エージェントに集中した研究路線。創業者の系譜（Transformer-XL/XLNet）に裏打ちされた技術基盤を持つ。",
+      product:
+        "消費者アプリ Kimi が国内で有力。国際的にはオープンウェイトとAPIが主力で、企業向けの足場はこれから。",
+      ecosystem:
+        "K2系列のオープン公開で開発者の関心が拡大。ただし独立検証の不在が採用判断のボトルネック。",
+    },
+    modelSlugs: ["kimi"],
+    latestComment: {
+      date: "2026-07-07",
+      text: "K2.7 Code の「12時間無人稼働」は長期エージェントの実用化に向けた重要な一歩。ただし主要数値がベンダー報告に留まる間は、評価は保守的にならざるを得ない。独立検証の登場が次の節目。",
+    },
+    scoreRationale:
+      "長期エージェント特化の設計力とコスト構造を評価しつつ、第三者検証の不在を性能の確信度に反映（Low中心）。配布力・企業導入・計算資源は中国勢共通の構造的制約。",
   },
 ];
 

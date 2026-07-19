@@ -22,15 +22,15 @@ const SWE = {
 
 export const benchmarkRows: BenchmarkRow[] = [
   {
-    model: "Claude Opus 4.8",
+    model: "Claude Fable 5",
     seriesSlug: "claude",
     companySlug: "anthropic",
-    scores: { reasoning: 94, coding: 94, multimodal: 86, longContext: 93, toolUse: 95, costEfficiency: 78 },
-    coding: { ...SWE, value: 88.6, confidence: "high" },
+    scores: { reasoning: 94, coding: 95, multimodal: 86, longContext: 93, toolUse: 95, costEfficiency: 78 },
+    coding: { ...SWE, value: 95.0, confidence: "high" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "利用可能な最上位。AA Index・LMArena で首位。Fable 5（SWE 95.0% で記録上首位）と Mythos は、史上初のAIモデル輸出規制で2026-06-12より提供停止中。",
-    lastUpdated: "2026-06-18",
+    notes: "SWE-bench Verified 首位。史上初のAIモデル輸出規制による停止（6/12〜19日間）を経て 7/1 に提供再開。Opus 4.8（88.6%）がフォールバック。Mythos は未提供。",
+    lastUpdated: "2026-07-07",
   },
   {
     model: "Gemini 3.1 Pro",
@@ -98,6 +98,18 @@ export const benchmarkRows: BenchmarkRow[] = [
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
     notes: "オープン初のGPT-5.5超え（SWE-bench Pro 62.1%、Verified は未掲載のため推定表示）。約753B MoE・MIT・1M。コスパは DeepSeek と並ぶ最強クラス。",
+    lastUpdated: "2026-07-07",
+  },
+  {
+    model: "Kimi K2.7 Code",
+    seriesSlug: "kimi",
+    companySlug: "moonshot-ai",
+    scores: { reasoning: 84, coding: 86, multimodal: 72, longContext: 86, toolUse: 84, costEfficiency: 95 },
+    // ベンダー報告は SWE-bench Verified 60.4% だが独立LB未掲載のため null（推定表示）。
+    coding: { ...SWE, value: null, confidence: "low" },
+    source: "編集部推定（コーディング除く）",
+    confidence: "low",
+    notes: "総1T・アクティブ32B MoE・256K。ベンダー報告 SWE Verified 60.4%（第三者未検証のため推定表示）。12時間超の無人稼働を実証。",
     lastUpdated: "2026-07-07",
   },
   {
