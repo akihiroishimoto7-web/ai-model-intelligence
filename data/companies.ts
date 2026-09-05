@@ -33,7 +33,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(95, "medium", "公開ベンチマークで一貫して上位。フロンティア性能は実務評価でも確認できる。"),
+      modelCapability: score(96, "medium", "GPT-6 Astra（9/3）で ARC-AGI-3 99.9%・FrontierMath T4 97.6%・ExploitBench 100% を公表。史上最大の学習（10万GPU超）。ただし独立系LBの掲載待ちで確信度は medium。", "2026-09-06", [{ label: "OpenAI 公表" }]),
       productDistribution: score(95, "high", "ChatGPTは単体AIプロダクトとして最大、APIも最普及。ただしSearch/OS等への既定組み込みによる構造的リーチではGoogleに劣る。", "2026-06-16", [{ label: "公開利用統計・各種報道" }]),
       enterpriseAdoption: score(90, "medium", "大規模な有償契約が報じられるが、内訳は非公開部分が多い。"),
       researchOutput: score(90, "medium", "影響力ある公開研究は多いが、近年は技術詳細の開示が縮小。"),
@@ -91,7 +91,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(96, "high", "Fable 5（7/1提供再開）が SWE-bench Verified 95.0%・Arena Elo 1510・AA Index 65 の三冠首位。Mythos（GPQA 94.6%）は記録上最強クラスだが未提供。実運用で常にトップ級。", "2026-07-07", [{ label: "Artificial Analysis／LMArena／llm-stats.com" }]),
+      modelCapability: score(96, "high", "Fable 5.1（9/1）が独立系 AA Intelligence Index 65.7 で首位。Terminal-Bench-Science は前世代比で倍増（24.7→52.6%）。実運用で常にトップ級。", "2026-09-06", [{ label: "Artificial Analysis／Anthropic 公表" }]),
       productDistribution: score(82, "medium", "APIと開発者面は広いが、消費者リーチはトップ勢に劣る。"),
       enterpriseAdoption: score(93, "medium", "年換算売上は約$300億規模に急伸（2025末比で大幅拡大）、売上の約8割が法人。大口アカウントは前年比7倍との報道で、法人導入は最上位級。", "2026-06-16", [{ label: "各種報道（売上ランレート）" }]),
       researchOutput: score(91, "medium", "解釈可能性・安全性研究やスケーリング則の系譜など field-shaping な公開研究。人員規模比の影響力は最大級。"),
@@ -154,7 +154,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(93, "medium", "最新Geminiは推論・マルチモーダルで上位群。長文脈に強み。"),
+      modelCapability: score(87, "high", "本命 Gemini 3.5 Pro が6月・7月中旬・8月初旬と3度の公開目標を逃し、モデルID・価格・公開日とも未定。coding性能の不足と学習データ刷新の不調が報道され、GA最上位は 3.7 Flash という変則状態。マルチモーダル・長文脈の強みは健在。", "2026-09-06", [{ label: "各種報道（TechCrunch 等）" }]),
       productDistribution: score(97, "high", "Search・Android（数十億台）・Chrome・Workspaceへの既定組み込みで、到達可能ユーザーは実質最大級。配布の構造的優位を持つ。", "2026-06-16", [{ label: "公開プロダクト統合" }]),
       enterpriseAdoption: score(86, "medium", "Google Cloud経由で拡大。一部セグメントで認知が遅れ。"),
       researchOutput: score(96, "high", "査読論文・主要会議での発表数と影響力が観測可能。", "2026-06-15", [{ label: "公開論文・主要学会" }]),

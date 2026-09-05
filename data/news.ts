@@ -13,6 +13,46 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-09-06",
+    title: "出典の是正：Fable 5 の「SWE-bench Verified 95%」は Anthropic 非公表の第三者値だった",
+    summary:
+      "Fable 5.1 の公開資料を精査した結果、Anthropic は Fable 5／5.1 いずれについても SWE-bench Verified を公表していないことが判明。広く流通する 95.0% は第三者リーダーボード由来で、Anthropic 自身が示すソフトウェア工学の数値はシステムカードの SWE-bench Pro 81.2% だった。当サイトはこの値を confidence High として扱っていたため、Medium へ格下げし、出典の性質を明記した。数値自体は削除せず「第三者LB値」と明示して残す方針（比較可能性のため）。一次ソース主義の観点で最も重要な是正。",
+    category: "research",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "Anthropic 公表資料／Vellum・DataScienceDojo 等の検証記事",
+  },
+  {
+    date: "2026-09-03",
+    title: "OpenAI が GPT-6 Astra を公開——史上最大の学習、サイバー能力で桁違いの跳躍",
+    summary:
+      "OpenAI が GPT-6 Astra を公開（同社は「世界で最も知的で、最もアラインされたモデル」と表現）。Stargate テキサスで10万GPU超という同社史上最大の学習を経て、ARC-AGI-3 99.9%・FrontierMath Tier 4 97.6%・BenchCAD 95.9%・ExploitBench 100% を公表。エージェント操作 OSWorld 2.0 は 72.6% を前世代 Sol 比で約47%短い所要時間で達成した。特筆すべきはサイバー領域で、汚染管理された既知脆弱性ポートで任意コード実行 39.0%（Sol は 5.5%）に到達し、評価中に未知のゼロデイ2件を発見・開示したと公表している。コンテキストは1.05M／出力128K、価格は $10/$50 per Mtok。独立系リーダーボード（AA・Arena）の掲載はこれからで、当サイトの実測層は掲載待ちとして扱う。",
+    category: "model",
+    companySlugs: ["openai"],
+    modelSlugs: ["gpt"],
+    source: "OpenAI 公表／llm-stats.com",
+  },
+  {
+    date: "2026-09-01",
+    title: "Anthropic が Claude Fable 5.1／Mythos 5.1 を公開——エージェント系が倍増、実質25%値下げ",
+    summary:
+      "Anthropic が Fable 5.1 と Mythos 5.1 を公開。Terminal-Bench-Science が 24.7→52.6% と倍増し、Terminal-Bench 4.0 も 42.0→55.8% に改善。CursorBench 73.4%、OSWorld 2.0 partial 77.9%、HLE ツール併用 65.0%。独立系の AA Intelligence Index では 65.7 で首位に立った。価格は $10/$50 per Mtok だが、キャッシュ読取が $0.25（75%減）となり実質コストは約25%減、重エージェント用途では最大45%減。上位の Mythos 5.1（Terminal-Bench 4.0 60.9%）は Cyber／Life Sciences 検証プログラム経由の米国限定・審査付き提供にとどまる。",
+    category: "model",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "Anthropic 公表",
+  },
+  {
+    date: "2026-08-23",
+    title: "Gemini 3.5 Pro が3度目の公開延期——GA最上位は Flash という変則状態に",
+    summary:
+      "Google DeepMind の本命 Gemini 3.5 Pro が、6月・7月中旬・8月初旬と3度の公開目標を逃した。モデルID・価格・公開日のいずれも未定で、報道では coding 性能の不足と学習データ刷新の不調により「数か月遅れ」とされる。7/21 には3モデルが公開されたが 3.5 Pro は含まれず、8/13 に GA した 3.7 Flash が現時点で最も高性能な一般提供 Gemini という変則的な状態が続く。これを受け、Google DeepMind のモデル性能を 93→87（確信度 High）に、Gemini 系列の推論を 92→90 に下方修正した。マルチモーダル・長文脈の強みは維持。",
+    category: "company",
+    companySlugs: ["google-deepmind"],
+    modelSlugs: ["gemini"],
+    source: "各種報道（TechCrunch 等）",
+  },
+  {
     date: "2026-07-07",
     title: "Moonshot AI／Kimi系列を追跡対象に追加（9社目）——長期エージェントの無人稼働に特化",
     summary:
