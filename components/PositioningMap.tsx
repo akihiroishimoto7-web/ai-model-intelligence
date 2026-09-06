@@ -4,6 +4,7 @@ import { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { MODEL_METRICS } from "@/data/metrics";
 import type { ModelMetricKey } from "@/data/types";
+import { COMPANY_COLOR } from "@/lib/colors";
 
 type AxisKey = ModelMetricKey | "overall";
 
@@ -15,19 +16,6 @@ export interface MapPoint {
   scores: Record<ModelMetricKey, number>;
   overall: number;
 }
-
-// 企業ごとの抑えた識別色（白背景で判別しやすい範囲）。
-const COMPANY_COLOR: Record<string, string> = {
-  openai: "#0e8a6e",
-  anthropic: "#cc6a3e",
-  "google-deepmind": "#2f6df0",
-  "meta-ai": "#7a5cf0",
-  xai: "#1f2937",
-  deepseek: "#b3308f",
-  mistral: "#e08a1e",
-  "zhipu-ai": "#0e7490",
-  "moonshot-ai": "#4d7c0f",
-};
 
 const AXIS_OPTIONS: { key: AxisKey; label: string }[] = [
   { key: "overall", label: "総合スコア" },
@@ -102,8 +90,47 @@ export function PositioningMap({
       const cx = sx(vx);
       // 右端に近い点はラベルを左に出す
       const labelLeft = cx > M.left + plotW * 0.72;
-      return { p, vx, vy, cx, cy: sy(vy), labelLeft };
+      return { p, vx, vy, cx, cy: sy(vy), labelLeft, labelDy: 0 };
     });
+
+    // ラベルが隣のノードに重ならないよう、左右どちらに出すかを見直す。
+    // 現在の向きが塞がれていて反対側が空いていれば反転させる。
+    const NODE_NEAR_X = 58;
+    const NODE_NEAR_Y = 10;
+    const blocked = (cur: (typeof placed)[number], side: "left" | "right") =>
+      placed.some((o) => {
+        if (o === cur) return false;
+        const dx = side === "right" ? o.cx - cur.cx : cur.cx - o.cx;
+        return (
+          dx > 0 && dx <= NODE_NEAR_X && Math.abs(o.cy - cur.cy) <= NODE_NEAR_Y
+        );
+      });
+    for (const cur of placed) {
+      const here = cur.labelLeft ? "left" : "right";
+      const other = cur.labelLeft ? "right" : "left";
+      if (blocked(cur, here) && !blocked(cur, other)) {
+        cur.labelLeft = !cur.labelLeft;
+      }
+    }
+
+    // ラベルの重なり回避（デクラッタ）。
+    // 近接する点どうしはラベルを上下に振り分け、文字が重なるのを防ぐ。
+    const X_NEAR = 74; // これ以内に並ぶと文字列が重なりうる
+    const Y_NEAR = 13;
+    const sortedForLabels = [...placed].sort((a, b) => a.cy - b.cy || a.cx - b.cx);
+    for (let i = 0; i < sortedForLabels.length; i++) {
+      const cur = sortedForLabels[i];
+      for (let j = 0; j < i; j++) {
+        const prev = sortedForLabels[j];
+        if (prev.labelLeft !== cur.labelLeft) continue;
+        const dx = Math.abs(prev.cx - cur.cx);
+        const dy = Math.abs(prev.cy + prev.labelDy - (cur.cy + cur.labelDy));
+        if (dx < X_NEAR && dy < Y_NEAR) {
+          // 下方向へ逃がす（既に押し出された分も考慮）
+          cur.labelDy = prev.labelDy + Y_NEAR;
+        }
+      }
+    }
     return {
       xDom,
       yDom,
@@ -260,9 +287,21 @@ export function PositioningMap({
                   strokeWidth={2}
                   style={{ transition: "r 180ms cubic-bezier(.34,1.56,.64,1)" }}
                 />
+                {/* ラベルが点から離れた場合は細い引き出し線でつなぐ */}
+                {d.labelDy > 0 && (
+                  <line
+                    x1={d.labelLeft ? d.cx - r - 2 : d.cx + r + 2}
+                    y1={d.cy}
+                    x2={d.labelLeft ? d.cx - r - 5 : d.cx + r + 5}
+                    y2={d.cy + d.labelDy}
+                    stroke="#8A8478"
+                    strokeWidth={0.6}
+                    opacity={0.5}
+                  />
+                )}
                 <text
                   x={d.labelLeft ? d.cx - r - 6 : d.cx + r + 6}
-                  y={d.cy + 3.5}
+                  y={d.cy + d.labelDy + 3.5}
                   textAnchor={d.labelLeft ? "end" : "start"}
                   fontSize={11}
                   fontWeight={isHover ? 700 : 600}

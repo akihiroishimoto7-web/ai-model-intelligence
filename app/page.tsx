@@ -13,6 +13,7 @@ import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
 import { HeatmapLegend } from "@/components/HeatmapLegend";
 import { PositioningMap, type MapPoint } from "@/components/PositioningMap";
 import { HeroMotif } from "@/components/HeroMotif";
+import { FrontierMap, type FrontierNode } from "@/components/FrontierMap";
 import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
 import { getCompany } from "@/data/companies";
@@ -43,6 +44,21 @@ export default function HomePage() {
 
   const latestNews = sortedNews().slice(0, 5);
   const mapPoints = buildMapPoints();
+
+  // 勢力図（Frontier Map）用のノード。
+  const frontierNodes: FrontierNode[] = companies.map((c) => {
+    const series = c.modelSlugs
+      .map((s) => models.find((m) => m.slug === s)?.series)
+      .filter((s): s is string => Boolean(s));
+    return {
+      slug: c.slug,
+      name: c.name,
+      shortName: c.shortName,
+      overall: companyOverall(c.scores),
+      modelCount: Math.max(series.length, 1),
+      modelLabel: series.length ? `${series.join("・")} 系列` : "—",
+    };
+  });
 
   // 全企業 × 7指標のヒートマップ行（総合スコア降順）。
   const heatmapRows: HeatRow[] = rankedCompanies.map((c) => ({
@@ -124,6 +140,22 @@ export default function HomePage() {
           </dl>
         </div>
       </section>
+
+      {/* Frontier map — the signature graphic */}
+      <Reveal as="section">
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <p className="label-eyebrow">勢力図</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+              フロンティアまでの距離
+            </h2>
+          </div>
+          <p className="hidden max-w-xs text-right text-xs leading-relaxed text-ink-faint sm:block">
+            全{companies.length}社を1枚に。中心に近いほど総合が高く、角度は陣営を示します。
+          </p>
+        </div>
+        <FrontierMap nodes={frontierNodes} />
+      </Reveal>
 
       {/* Positioning map (featured) */}
       <Reveal as="section">
