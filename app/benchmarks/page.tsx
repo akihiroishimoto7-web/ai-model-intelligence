@@ -6,6 +6,7 @@ import { benchmarkRows } from "@/data/benchmarks";
 import {
   MODEL_METRICS,
   modelOverall,
+  modelOverallRaw,
   aggregateConfidence,
   latestDate,
 } from "@/data/metrics";
@@ -89,7 +90,7 @@ export default function BenchmarksPage() {
 
   // 全モデル系列 × 8指標のヒートマップ（総合降順）。
   const heatmapRows: HeatRow[] = [...models]
-    .sort((a, b) => modelOverall(b.scores) - modelOverall(a.scores))
+    .sort((a, b) => modelOverallRaw(b.scores) - modelOverallRaw(a.scores))
     .map((m) => ({
       label: m.series,
       sublabel: companyName(m.companySlug),

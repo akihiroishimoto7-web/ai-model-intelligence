@@ -70,6 +70,13 @@ export interface MetricDefinition<K extends string> {
   label: string;
   short: string;
   description: string;
+  /**
+   * 総合スコアの重み（省略時は 1）。
+   * 「実現された成果」を重く、「潜在能力」を軽く配分する。
+   */
+  weight?: number;
+  /** 重みの根拠（評価手法ページに表示）。 */
+  weightNote?: string;
 }
 
 /** 経営陣・主要幹部の一人分。 */

@@ -3,7 +3,9 @@ import { companies } from "@/data/companies";
 import { models } from "@/data/models";
 import {
   companyOverall,
+  companyOverallRaw,
   modelOverall,
+  modelOverallRaw,
   COMPANY_METRICS,
   MODEL_METRICS,
 } from "@/data/metrics";
@@ -35,11 +37,12 @@ function buildMapPoints(): MapPoint[] {
 }
 
 export default function HomePage() {
+  // 並べ替えは丸める前の値で（同点表示でも実際の序列を保つ）。
   const rankedCompanies = [...companies].sort(
-    (a, b) => companyOverall(b.scores) - companyOverall(a.scores)
+    (a, b) => companyOverallRaw(b.scores) - companyOverallRaw(a.scores)
   );
   const rankedModels = [...models].sort(
-    (a, b) => modelOverall(b.scores) - modelOverall(a.scores)
+    (a, b) => modelOverallRaw(b.scores) - modelOverallRaw(a.scores)
   );
 
   const latestNews = sortedNews().slice(0, 5);
