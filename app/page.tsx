@@ -15,7 +15,11 @@ import { ScoreHeatmap, type HeatRow } from "@/components/ScoreHeatmap";
 import { HeatmapLegend } from "@/components/HeatmapLegend";
 import { PositioningMap, type MapPoint } from "@/components/PositioningMap";
 import { HeroMotif } from "@/components/HeroMotif";
-import { FrontierMap, type FrontierNode } from "@/components/FrontierMap";
+import {
+  FrontierMap,
+  type FrontierNode,
+  type FrontierAxis,
+} from "@/components/FrontierMap";
 import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
 import { getCompany } from "@/data/companies";
@@ -58,10 +62,19 @@ export default function HomePage() {
       name: c.name,
       shortName: c.shortName,
       overall: companyOverall(c.scores),
+      metrics: Object.fromEntries(
+        COMPANY_METRICS.map((m) => [m.key, c.scores[m.key].value])
+      ),
       modelCount: Math.max(series.length, 1),
       modelLabel: series.length ? `${series.join("・")} 系列` : "—",
     };
   });
+
+  // 半径に割り当てられる指標（総合＋企業7指標）。
+  const frontierAxes: FrontierAxis[] = [
+    { key: "overall", label: "総合スコア" },
+    ...COMPANY_METRICS.map((m) => ({ key: m.key, label: m.label })),
+  ];
 
   // 全企業 × 7指標のヒートマップ行（総合スコア降順）。
   const heatmapRows: HeatRow[] = rankedCompanies.map((c) => ({
@@ -157,7 +170,7 @@ export default function HomePage() {
             全{companies.length}社を1枚に。中心に近いほど総合が高く、角度は陣営を示します。
           </p>
         </div>
-        <FrontierMap nodes={frontierNodes} />
+        <FrontierMap nodes={frontierNodes} axes={frontierAxes} />
       </Reveal>
 
       {/* Positioning map (featured) */}

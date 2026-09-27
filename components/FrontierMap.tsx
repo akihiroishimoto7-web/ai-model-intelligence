@@ -9,14 +9,23 @@ export interface FrontierNode {
   name: string;
   shortName: string;
   overall: number;
+  /** 7指標それぞれの値。軸の切り替えに使う。 */
+  metrics: Record<string, number>;
   /** 系列数（ツールチップに出す）。 */
   modelCount: number;
   /** その企業のモデル系列名（ツールチップ用）。 */
   modelLabel: string;
 }
 
+export interface FrontierAxis {
+  key: string;
+  label: string;
+}
+
 interface Props {
   nodes: FrontierNode[];
+  /** 半径に割り当てられる指標の選択肢（先頭は総合）。 */
+  axes: FrontierAxis[];
 }
 
 // ジオメトリ
@@ -43,18 +52,24 @@ const polar = (angleDeg: number, r: number): [number, number] => [
  *
  * ヒーローの装飾的な軌道モチーフと同じ視覚言語を、実データで再構成している。
  */
-export function FrontierMap({ nodes }: Props) {
+export function FrontierMap({ nodes, axes }: Props) {
   const router = useRouter();
   const [hover, setHover] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [axis, setAxis] = useState<string>(axes[0]?.key ?? "overall");
 
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 60);
     return () => clearTimeout(t);
   }, []);
 
-  const { placed, rings, arcs, scale } = useMemo(() => {
-    const scores = nodes.map((n) => n.overall);
+  const valueOf = (n: FrontierNode) =>
+    axis === "overall" ? n.overall : (n.metrics[axis] ?? n.overall);
+
+  const { placed, rings, arcs, tickAngle, scale } = useMemo(() => {
+    const scoreOf = (n: FrontierNode) =>
+      axis === "overall" ? n.overall : (n.metrics[axis] ?? n.overall);
+    const scores = nodes.map(scoreOf);
     const hi = Math.max(...scores);
     const lo = Math.min(...scores);
     // 端に余白を持たせ、最高/最低が枠に貼り付かないようにする
@@ -65,6 +80,8 @@ export function FrontierMap({ nodes }: Props) {
     // スコア → 半径（高いほど内側）
     const rOf = (s: number) => R_MIN + ((top - s) / span) * (R_MAX - R_MIN);
 
+    // 角度は陣営内の総合順で固定する。軸を切り替えても企業が円周上を
+    // 飛び回らず、半径だけが動くので「どこが伸びたか」を追える。
     const membersOf = (camp: Camp) =>
       camp.companySlugs
         .map((slug) => nodes.find((n) => n.slug === slug))
@@ -83,9 +100,9 @@ export function FrontierMap({ nodes }: Props) {
       return members.map((node, i) => {
         const t = n === 1 ? 0.5 : i / (n - 1);
         const angle = a0 + t * (a1 - a0);
-        const r = rOf(node.overall);
+        const r = rOf(scoreOf(node));
         const [x, y] = polar(angle, r);
-        return { node, camp, angle, r, x, y };
+        return { node, camp, angle, r, x, y, value: scoreOf(node) };
       });
     });
 
@@ -96,13 +113,52 @@ export function FrontierMap({ nodes }: Props) {
     }
     const rings = ringScores.map((s) => ({ score: s, r: rOf(s) }));
 
-    return { placed, rings, arcs, scale: { top, bottom } };
-  }, [nodes]);
+    // 目盛りの数字は、陣営どうしの一番広い隙間に逃がす。
+    // 真上に固定すると、企業が密集する陣営のラベルと重なるため。
+    let tickAngle = -90;
+    if (arcs.length > 0) {
+      let widest = -1;
+      for (let i = 0; i < arcs.length; i++) {
+        const cur = arcs[i];
+        const next = arcs[(i + 1) % arcs.length];
+        const nextStart = i === arcs.length - 1 ? next.start + 360 : next.start;
+        const gap = nextStart - cur.end;
+        if (gap > widest) {
+          widest = gap;
+          tickAngle = cur.end + gap / 2;
+        }
+      }
+    }
+
+    return { placed, rings, arcs, tickAngle, scale: { top, bottom } };
+  }, [nodes, axis]);
 
   const hovered = placed.find((p) => p.node.slug === hover);
+  const axisLabel = axes.find((a) => a.key === axis)?.label ?? "総合スコア";
 
   return (
     <div className="panel relative overflow-hidden p-4 sm:p-6">
+      {/* 半径に割り当てる指標のセレクタ */}
+      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <label className="text-[11px] font-medium uppercase tracking-wide text-ink-faint">
+          中心までの距離
+        </label>
+        <select
+          value={axis}
+          onChange={(e) => setAxis(e.target.value)}
+          className="rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-sm text-ink focus:border-accent focus:outline-none"
+        >
+          {axes.map((a) => (
+            <option key={a.key} value={a.key}>
+              {a.label}
+            </option>
+          ))}
+        </select>
+        <p className="ml-auto hidden max-w-[300px] text-right text-[11px] leading-relaxed text-ink-faint sm:block">
+          指標を切り替えると、角度はそのままに各社が内外へ動く。どこが伸びているかを追える。
+        </p>
+      </div>
+
       <svg
         viewBox={`0 0 ${W} ${H}`}
         width="100%"
@@ -160,15 +216,15 @@ export function FrontierMap({ nodes }: Props) {
               }}
             />
             <text
-              x={CX}
-              y={CY - ring.r - 5}
+              x={polar(tickAngle, ring.r)[0]}
+              y={polar(tickAngle, ring.r)[1] + 3}
               textAnchor="middle"
               fontSize={10}
               fill="#8A8478"
               className="mono-num"
               style={{
                 opacity: mounted ? 1 : 0,
-                transition: `opacity 700ms ease ${i * 70 + 150}ms`,
+                transition: `opacity 700ms ease ${i * 70 + 150}ms, x 700ms cubic-bezier(.34,1.3,.5,1), y 700ms cubic-bezier(.34,1.3,.5,1)`,
               }}
             >
               {ring.score}
@@ -189,7 +245,7 @@ export function FrontierMap({ nodes }: Props) {
           FRONTIER
         </text>
         <text x={CX} y={CY + 13} textAnchor="middle" fontSize={10} fill="#8A8478">
-          中心に近いほど総合が高い
+          {axisLabel} が高いほど中心
         </text>
 
         {/* 陣営ラベル */}
@@ -232,7 +288,8 @@ export function FrontierMap({ nodes }: Props) {
               style={{
                 strokeDasharray: 1,
                 strokeDashoffset: mounted ? 0 : 1,
-                transition: `stroke-dashoffset 900ms cubic-bezier(.22,1,.36,1) ${i * 60}ms, opacity 200ms ease, stroke-width 200ms ease`,
+                // 軸切り替え時は端点(x2,y2)も滑らかに追従させる
+                transition: `stroke-dashoffset 900ms cubic-bezier(.22,1,.36,1) ${i * 60}ms, opacity 200ms ease, stroke-width 200ms ease, x2 700ms cubic-bezier(.34,1.3,.5,1), y2 700ms cubic-bezier(.34,1.3,.5,1)`,
               }}
             />
           );
@@ -242,21 +299,24 @@ export function FrontierMap({ nodes }: Props) {
         {placed.map((p, i) => {
           const color = companyColor(p.node.slug);
           const isHover = hover === p.node.slug;
-          const base = 7 + (p.node.overall - scale.bottom) * 0.42;
+          const base = 7 + (p.value - scale.bottom) * 0.42;
           const r = isHover ? base + 3 : base;
           // ラベルは中心から見て外側へ、ノード縁から十分離す
           const [lx, ly] = polar(p.angle, p.r + base + 22);
           const cos = Math.cos(rad(p.angle));
           const anchor = cos > 0.3 ? "start" : cos < -0.3 ? "end" : "middle";
+          // 軸切り替え時の移動。座標アニメは各要素に個別に効かせる。
+          const glide =
+            "cx 700ms cubic-bezier(.34,1.3,.5,1), cy 700ms cubic-bezier(.34,1.3,.5,1), r 320ms cubic-bezier(.34,1.56,.64,1)";
+          const glideText =
+            "x 700ms cubic-bezier(.34,1.3,.5,1), y 700ms cubic-bezier(.34,1.3,.5,1)";
 
           return (
             <g
               key={p.node.slug}
               style={{
                 opacity: mounted ? 1 : 0,
-                transform: mounted ? "scale(1)" : "scale(0.4)",
-                transformOrigin: `${p.x}px ${p.y}px`,
-                transition: `opacity 500ms ease ${300 + i * 70}ms, transform 620ms cubic-bezier(.34,1.56,.64,1) ${300 + i * 70}ms`,
+                transition: `opacity 500ms ease ${300 + i * 70}ms`,
                 cursor: "pointer",
               }}
               onMouseEnter={() => setHover(p.node.slug)}
@@ -264,17 +324,27 @@ export function FrontierMap({ nodes }: Props) {
               onClick={() => router.push(`/companies/${p.node.slug}`)}
             >
               {isHover && (
-                <circle cx={p.x} cy={p.y} r={r + 8} fill={color} opacity={0.12} />
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r={r + 8}
+                  fill={color}
+                  opacity={0.12}
+                  style={{ transition: glide }}
+                />
               )}
               <circle
                 cx={p.x}
                 cy={p.y}
-                r={r}
+                r={mounted ? r : 0}
                 fill={color}
                 fillOpacity={0.88}
                 stroke="#FCFBF6"
                 strokeWidth={2}
-                style={{ transition: "r 180ms cubic-bezier(.34,1.56,.64,1)" }}
+                style={{
+                  transition: `${glide} ${mounted ? "" : ""}`,
+                  transitionDelay: mounted ? "0ms" : `${300 + i * 70}ms`,
+                }}
               />
 
               <text
@@ -284,6 +354,7 @@ export function FrontierMap({ nodes }: Props) {
                 fontSize={12}
                 fontWeight={isHover ? 700 : 600}
                 fill="#181712"
+                style={{ transition: glideText }}
               >
                 {p.node.shortName}
               </text>
@@ -294,8 +365,9 @@ export function FrontierMap({ nodes }: Props) {
                 fontSize={10.5}
                 fill="#8A8478"
                 className="mono-num"
+                style={{ transition: glideText }}
               >
-                {p.node.overall}
+                {p.value}
               </text>
             </g>
           );
@@ -315,19 +387,26 @@ export function FrontierMap({ nodes }: Props) {
           <div className="font-semibold text-ink">{hovered.node.name}</div>
           <div className="text-ink-faint">{hovered.camp.label}</div>
           <div className="mt-1 text-ink-muted">
-            総合{" "}
+            {axisLabel}{" "}
             <span className="mono-num font-semibold text-ink">
-              {hovered.node.overall}
+              {hovered.value}
             </span>
           </div>
+          {axis !== "overall" && (
+            <div className="text-ink-faint">
+              総合{" "}
+              <span className="mono-num">{hovered.node.overall}</span>
+            </div>
+          )}
           <div className="text-ink-muted">{hovered.node.modelLabel}</div>
         </div>
       )}
 
       <p className="mt-2 text-[11px] leading-relaxed text-ink-faint">
         中心＝フロンティア。
-        <span className="text-ink-muted">中心に近いほど総合スコアが高い</span>。
-        角度は陣営、円の大きさも総合スコアを表す。企業をクリックすると詳細へ。
+        <span className="text-ink-muted">中心に近いほど「{axisLabel}」が高い</span>。
+        角度は陣営を示し、指標を切り替えても変わらないので、各社が内外に動く様子で強みと弱みが読める。
+        円の大きさも同じ指標。企業をクリックすると詳細へ。
       </p>
     </div>
   );

@@ -39,7 +39,9 @@ export const CAMPS: Camp[] = [
   {
     key: "frontier-closed",
     label: "クローズド・フロンティア",
-    companySlugs: ["openai", "anthropic", "google-deepmind", "xai"],
+    // Meta は 2026-09 の Muse Spark 1.3（クローズド）でこの陣営へ移動。
+    // Llama のオープン路線は土台として継続するが、フロンティアの本命は非公開。
+    companySlugs: ["openai", "anthropic", "google-deepmind", "meta-ai", "xai"],
   },
   {
     key: "open-china",
@@ -48,8 +50,8 @@ export const CAMPS: Camp[] = [
   },
   {
     key: "open-west",
-    label: "欧米オープン",
-    companySlugs: ["meta-ai", "mistral"],
+    label: "欧州オープン",
+    companySlugs: ["mistral"],
   },
 ];
 

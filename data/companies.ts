@@ -33,7 +33,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(96, "medium", "GPT-6 Astra（9/3）で ARC-AGI-3 99.9%・FrontierMath T4 97.6%・ExploitBench 100% を公表。史上最大の学習（10万GPU超）。ただし独立系LBの掲載待ちで確信度は medium。", "2026-09-06", [{ label: "OpenAI 公表" }]),
+      modelCapability: score(93, "high", "GPT-6 Astra は独立系 AA Intelligence Index 61.2 で2位（Fable 5.1 の65.7に4.5ポイント差）。自社公表の ARC-AGI-3 99.9% ほどの飛躍は独立検証では確認されず、GDPval-AA v2 は前世代比 約45 Elo 低下。9/22 に Sol／Luna を追加。", "2026-09-27", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra" }]),
       productDistribution: score(95, "high", "ChatGPTは単体AIプロダクトとして最大、APIも最普及。ただしSearch/OS等への既定組み込みによる構造的リーチではGoogleに劣る。", "2026-06-16", [{ label: "公開利用統計・各種報道" }]),
       enterpriseAdoption: score(90, "medium", "大規模な有償契約が報じられるが、内訳は非公開部分が多い。"),
       researchOutput: score(90, "medium", "影響力ある公開研究は多いが、近年は技術詳細の開示が縮小。"),
@@ -91,7 +91,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(96, "high", "Fable 5.1（9/1）が独立系 AA Intelligence Index 65.7 で首位。Terminal-Bench-Science は前世代比で倍増（24.7→52.6%）。実運用で常にトップ級。", "2026-09-06", [{ label: "Artificial Analysis／Anthropic 公表" }]),
+      modelCapability: score(97, "high", "Fable 5.1 が独立系 AA Intelligence Index 65.7 で首位、2位の GPT-6 Astra（61.2）に4.5ポイント差。9/22 の Opus 5.5 は同水準の性能を約40%安いコストで提供し、性能と実用価格の両面を押さえた。", "2026-09-27", [{ label: "Artificial Analysis／Anthropic 公表" }]),
       productDistribution: score(82, "medium", "APIと開発者面は広いが、消費者リーチはトップ勢に劣る。"),
       enterpriseAdoption: score(93, "medium", "年換算売上は約$300億規模に急伸（2025末比で大幅拡大）、売上の約8割が法人。大口アカウントは前年比7倍との報道で、法人導入は最上位級。", "2026-06-16", [{ label: "各種報道（売上ランレート）" }]),
       researchOutput: score(91, "medium", "解釈可能性・安全性研究やスケーリング則の系譜など field-shaping な公開研究。人員規模比の影響力は最大級。"),
@@ -154,7 +154,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(87, "high", "本命 Gemini 3.5 Pro が6月・7月中旬・8月初旬と3度の公開目標を逃し、モデルID・価格・公開日とも未定。coding性能の不足と学習データ刷新の不調が報道され、GA最上位は 3.7 Flash という変則状態。マルチモーダル・長文脈の強みは健在。", "2026-09-06", [{ label: "各種報道（TechCrunch 等）" }]),
+      modelCapability: score(84, "high", "Gemini 3.5 Pro はベースモデルごと破棄（再帰的ツール呼び出しと SVG 生成に構造的欠陥、パッチ不能と判断）。Gemini 3 基盤から事前学習をやり直しつつ Gemini 4 も新規学習開始。現行 Pro は 3.1 Pro のままで、AA Index 57 は Claude 65.7・GPT 61.2 に明確に劣後。", "2026-09-27", [{ label: "各種報道（TechCrunch 等）" }]),
       productDistribution: score(97, "high", "Search・Android（数十億台）・Chrome・Workspaceへの既定組み込みで、到達可能ユーザーは実質最大級。配布の構造的優位を持つ。", "2026-06-16", [{ label: "公開プロダクト統合" }]),
       enterpriseAdoption: score(86, "medium", "Google Cloud経由で拡大。一部セグメントで認知が遅れ。"),
       researchOutput: score(96, "high", "査読論文・主要会議での発表数と影響力が観測可能。", "2026-06-15", [{ label: "公開論文・主要学会" }]),
@@ -194,9 +194,9 @@ export const companies: Company[] = [
     shortName: "Meta",
     headquarters: "米国・メンローパーク",
     founded: 2013,
-    tagline: "オープンウェイトモデルの重心。",
+    tagline: "オープンの盟主から、クローズド・フロンティアへの転換。",
     overview:
-      "Meta AI（FAIRとGenAI組織）は、Llamaシリーズでオープンウェイトのエコシステムを支える中核だ。直接のAPI収益よりエコシステムの遍在性・自社アプリ群への配布・オープンツールへの影響力を取る戦略を採る。",
+      "Meta AI（FAIRとGenAI組織）は長らくLlamaシリーズでオープンウェイトのエコシステムを支えてきたが、2026年に戦略を大きく転換した。9/2 公開のクローズドモデル Muse Spark 1.3 でフロンティアに復帰し、エージェント型コーディングでは GPT-6 Astra を上回る水準（DeepSWE 1.1 75.4%、Terminal-Bench 2.1 88.8%）に到達。オープンウェイト版は「ロードマップ上」とされるが日付もライセンスも未公表で、Llama は土台として維持しつつフロンティアの本命はクローズドという二段構えになった。Instagram/WhatsApp/Facebook への巨大な配布力は引き続き固有の強み。",
     leadership: [
       { name: "マーク・ザッカーバーグ", role: "Meta CEO（AI戦略を主導）" },
       {
@@ -218,7 +218,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(85, "medium", "オープンとしては最強級だが、クローズドのフロンティアには劣る。"),
+      modelCapability: score(91, "high", "クローズドの Muse Spark 1.3（9/2）でフロンティア復帰。AA 観測ではエージェント型コーディングで GPT-6 Astra を上回る。DeepSWE 1.1 75.4%・Terminal-Bench 2.1 88.8%・長文脈想起 98.5%。総合知能指数の独立掲載は限定的。", "2026-09-27", [{ label: "Meta AI Research／Artificial Analysis" }]),
       productDistribution: score(88, "high", "Instagram/WhatsApp/Facebookへの組み込みは巨大で観測可能。"),
       enterpriseAdoption: score(72, "low", "オープンウェイト中心で、有償導入の把握が難しい。"),
       researchOutput: score(89, "high", "FAIRの公開研究は多産で、オープンリリースが下流を形作る。", "2026-06-15", [{ label: "公開論文・オープンリリース" }]),

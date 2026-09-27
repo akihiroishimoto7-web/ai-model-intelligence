@@ -13,6 +13,56 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-09-27",
+    title: "Meta が Muse Spark 1.3 でフロンティア復帰——ただしクローズド。陣営図を書き換え",
+    summary:
+      "Meta が 9/2 に公開した Muse Spark 1.3 は、DeepSWE 1.1 75.4%・Terminal-Bench 2.1 88.8%・長文脈想起 98.5%（1Mコンテキスト）を記録し、Artificial Analysis の観測ではエージェント型コーディングで GPT-6 Astra を上回った。前版比でツール呼び出し 約20%減・トークン 約25%減と効率も改善。注目すべきはこれが「クローズド」である点で、オープンウェイト版は『ロードマップ上』とされるが日付もライセンスも未公表。オープンの盟主だった Meta がフロンティアの本命を非公開にしたことを受け、当サイトの陣営分類で Meta を『欧米オープン』から『クローズド・フロンティア』へ移し、残る『欧州オープン』は Mistral のみとした。Meta のモデル性能は 85→91 に上方修正。",
+    category: "company",
+    companySlugs: ["meta-ai", "openai", "mistral"],
+    modelSlugs: ["llama", "gpt"],
+    source: "Meta AI Research／Artificial Analysis／MarkTechPost",
+  },
+  {
+    date: "2026-09-22",
+    title: "Anthropic が Opus 5.5 を公開——Fable 5.1 級の性能を約40%安く",
+    summary:
+      "Anthropic が Opus 5.5 を公開。多くの実務で Fable 5.1 と同水準の性能を、Opus 5 比で約40%安いコストで提供する（$4/$20 per Mtok＝20%値下げ、キャッシュ読取 $0.20＝60%減）。出力速度も30%超の改善。エージェント型コーディングと知識労働でリードするとされ、サイバー・生物・蒸留に関する安全策を Fable 5.1 相当で備えた初の Opus でもある。AWS・Google Cloud・Azure で提供。Sonnet 5.5／Haiku 5.5 も数週内と予告された。独立系 AA Intelligence Index では Fable 5.1 の 65.7 が引き続き首位で、Anthropic のモデル性能を 96→97 に。",
+    category: "model",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "Anthropic 公表",
+  },
+  {
+    date: "2026-09-22",
+    title: "GPT-6 Astra の独立検証が出揃う——AA Index 61.2 で2位、知識労働は退行",
+    summary:
+      "OpenAI が 9/3 に公開した GPT-6 Astra について、Artificial Analysis の独立検証が出た。AA Intelligence Index v4.1.1 で 61.2 と、Claude Fable 5.1（65.7）に次ぐ2位。コーディングエージェント指数では 62 で Fable 5.1 と同点だが、知識労働の GDPval-AA v2 は前世代 GPT-5.6 Sol 比で約45 Elo の低下が観測された（タスクあたりの手数は競合より少ない）。自社公表の ARC-AGI-3 99.9% ほどの飛躍は独立検証では確認されていない。これを受け当サイトは GPT の推論を 96→94（確信度 medium→high）、OpenAI のモデル性能を 96→93 に修正。9/22 には GPT-6 Sol／Luna が追加された。",
+    category: "research",
+    companySlugs: ["openai", "anthropic"],
+    modelSlugs: ["gpt", "claude"],
+    source: "Artificial Analysis",
+  },
+  {
+    date: "2026-09-27",
+    title: "Gemini 3.5 Pro は延期ではなく破棄だった——Google は Gemini 4 の学習を開始",
+    summary:
+      "3度の公開延期が続いていた Gemini 3.5 Pro について、DeepMind がベースモデル自体を破棄していたことが明らかになった。再帰的ツール呼び出しと SVG 生成に構造的な欠陥が見つかり、パッチ不能と判断されたため、Gemini 3 基盤からの事前学習をやり直している。同時に新フラッグシップ Gemini 4 の事前学習も開始。現行 Pro は 3.1 Pro のままで、GA最上位が 3.7 Flash という変則状態が続く。単なる遅延ではなく世代更新が振り出しに戻った事態を反映し、Google DeepMind のモデル性能を 87→84（確信度 High）、Gemini の推論を 90→88 に修正した。マルチモーダル・長文脈・配布力の構造的優位は維持。",
+    category: "company",
+    companySlugs: ["google-deepmind"],
+    modelSlugs: ["gemini"],
+    source: "各種報道（TechCrunch 等）",
+  },
+  {
+    date: "2026-09-27",
+    title: "オープンウェイトの首位が Kimi K3 に——独立検証で裏付け、GLM も 5.3 へ",
+    summary:
+      "Moonshot AI の Kimi K3 が、独立系 AA Intelligence Index v4.2 で 50 を記録しオープンウェイトの首位に立った（GLM-5.3 は 49）。総2.8T・アクティブ104BのMoEで、公開されたオープンウェイトとしては史上最大（DeepSeek V4 Pro の約1.75倍）。SWE-bench Verified 76.8%、Frontend Code Arena 首位、GPQA Diamond もオープン勢最高。ベンダー報告頼みだった K2.7 Code と違い独立検証で裏付けが取れた点が大きく、当サイトの確信度も Low 中心から High へ引き上げた。Zhipu の GLM も 5.3 へ更新。なお Alibaba の Qwen3.8 Max が一部のオープン総合リーダーボードで 71.8 と首位を取っており、当サイトの追跡対象に含まれていないことは現時点の限界として記録しておく。",
+    category: "model",
+    companySlugs: ["moonshot-ai", "zhipu-ai", "deepseek"],
+    modelSlugs: ["kimi", "glm", "deepseek"],
+    source: "Artificial Analysis／各種リーダーボード",
+  },
+  {
     date: "2026-09-06",
     title: "企業スコアを重み付き平均に変更——モデル性能を最重視し、潜在能力の比重を下げた",
     summary:
