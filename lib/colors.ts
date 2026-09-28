@@ -4,7 +4,8 @@ export const COMPANY_COLOR: Record<string, string> = {
   openai: "#0e8a6e",
   anthropic: "#cc6a3e",
   "google-deepmind": "#2f6df0",
-  "meta-ai": "#7a5cf0",
+  // #7a5cf0 は Google の青と色覚特性によって区別不能（ΔE 1.2）だったため変更。
+  "meta-ai": "#6b3fa0",
   xai: "#1f2937",
   deepseek: "#b3308f",
   mistral: "#e08a1e",

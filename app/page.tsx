@@ -21,6 +21,13 @@ import {
   type FrontierAxis,
 } from "@/components/FrontierMap";
 import { Reveal } from "@/components/Reveal";
+import {
+  CapabilityTrend,
+  type TrendSeries,
+  type TrendEvent,
+} from "@/components/CapabilityTrend";
+import { HISTORY_DATES, capabilityHistory, historyEvents } from "@/data/history";
+import { companyColor } from "@/lib/colors";
 import { CountUp } from "@/components/CountUp";
 import { getCompany } from "@/data/companies";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
@@ -69,6 +76,26 @@ export default function HomePage() {
       modelLabel: series.length ? `${series.join("・")} 系列` : "—",
     };
   });
+
+  // モデル性能の推移。期間中に値が動いた企業だけに色を割り当てる。
+  const trendSeries: TrendSeries[] = companies
+    .filter((c) => capabilityHistory[c.slug])
+    .map((c) => {
+      const values = capabilityHistory[c.slug];
+      const present = values.filter((v): v is number => v !== null);
+      const moved = present.some((v) => v !== present[0]);
+      return {
+        slug: c.slug,
+        name: c.shortName,
+        color: moved ? companyColor(c.slug) : null,
+        values,
+      };
+    });
+  const trendEvents: TrendEvent[] = historyEvents.map((e) => ({
+    dateIndex: HISTORY_DATES.indexOf(e.date),
+    slug: e.slug,
+    label: e.label,
+  }));
 
   // 半径に割り当てられる指標（総合＋企業7指標）。
   const frontierAxes: FrontierAxis[] = [
@@ -171,6 +198,22 @@ export default function HomePage() {
           </p>
         </div>
         <FrontierMap nodes={frontierNodes} axes={frontierAxes} />
+      </Reveal>
+
+      {/* Capability trend — how the map moved */}
+      <Reveal as="section">
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <p className="label-eyebrow">勢力の推移</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+              3か月で、何が動いたか
+            </h2>
+          </div>
+          <p className="hidden max-w-xs text-right text-xs leading-relaxed text-ink-faint sm:block">
+            各社のモデル性能スコアの推移。値は本サイトの更新履歴から再構成しています。
+          </p>
+        </div>
+        <CapabilityTrend dates={HISTORY_DATES} series={trendSeries} events={trendEvents} />
       </Reveal>
 
       {/* Positioning map (featured) */}
