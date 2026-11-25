@@ -25,11 +25,11 @@ export const benchmarkRows: BenchmarkRow[] = [
     model: "Claude Fable 5.2",
     seriesSlug: "claude",
     companySlug: "anthropic",
-    scores: { reasoning: 95, coding: 94, multimodal: 86, longContext: 93, toolUse: 97, costEfficiency: 84 },
+    scores: { reasoning: 95, coding: 96, multimodal: 86, longContext: 93, toolUse: 97, costEfficiency: 84 },
     coding: { ...SWE, value: 95.0, confidence: "medium" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "11/9 公開。AA Intelligence Index 64.8 で首位、ARC-AGI-3 81.2%・LMArena Agent 27.4% でも首位。$8/$40（前版比20%減）・最大30%高速。※Verified 95.0% は Fable 5 の第三者LB値で、Anthropic は Verified を公表していない。",
+    notes: "11/9 公開。AA Intelligence Index 65 で首位。SWE-bench Pro 93.0%・Terminal-Bench 4.0 67.6%（システムカード）。$8/$40（前版比20%減）。※Verified 95.0% は Fable 5 の第三者LB値で、Anthropic は Verified を公表していない。",
     lastUpdated: "2026-11-25",
   },
   {
@@ -41,7 +41,7 @@ export const benchmarkRows: BenchmarkRow[] = [
     coding: { ...SWE, value: null, confidence: "low" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "11/18 公開。AA Intelligence Index 61.5 で3位（Carbon は 60.1 を出力 $10 で）。出力上限 1M トークン。Verified 未掲載のため推定表示（前世代 3.1 Pro は 80.6%）。",
+    notes: "11/18 公開の中位モデル。AA Intelligence Index 62（xhigh）で2位グループ、最上位 Carbon は 60（high）で Terminal-Bench 4.0 65.2%。Neon は $3/$15。Verified 未掲載のため推定表示（前世代 3.1 Pro は 80.6%）。",
     lastUpdated: "2026-11-25",
   },
   {
@@ -53,7 +53,7 @@ export const benchmarkRows: BenchmarkRow[] = [
     coding: { ...SWE, value: null, confidence: "low" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "11/18 公開。AA Intelligence Index 62.2 で2位、ARC-AGI-2 95.8% で首位。API価格は GPT-6 Astra 比20%減。Verified 未掲載のため推定表示（前世代 GPT-5.5 は 82.6%）。",
+    notes: "11/17 公開。AA Intelligence Index 62 で2位グループ。$8/$40（前版比20%減）。コーディングエージェント指数は前版から横ばい。Verified 未掲載のため推定表示（前世代 GPT-5.5 は 82.6%）。",
     lastUpdated: "2026-11-25",
   },
   {
@@ -64,7 +64,7 @@ export const benchmarkRows: BenchmarkRow[] = [
     coding: { ...SWE, value: 80.6, confidence: "high" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "コスト対性能が突出。コーディングも上位水準（公式LBで確認済）。後継の V4.1 Pro は未公開で、現行最新は軽量の V4.1 Flash（AA 32.4・出力 $0.60）。",
+    notes: "コスト対性能が突出。コーディングも上位水準（公式LBで確認済）。後継の V4.1 Pro は未公開で、現行最新は軽量の V4.1 Flash（AA 32・出力 $0.60）。",
     lastUpdated: "2026-11-25",
   },
   {
@@ -87,7 +87,7 @@ export const benchmarkRows: BenchmarkRow[] = [
     coding: { ...SWE, value: null, confidence: "low" },
     source: "編集部推定",
     confidence: "low",
-    notes: "10/12 公開のクローズド旗艦（$4/$20・1M）。集計上の AA Index 43.7（Meta 公表 v4.3 は 52）。オープン版は Muse Spark Open（816B MoE）。SWE-bench Verified 未掲載。",
+    notes: "10/12 公開のクローズド旗艦（$4/$20・1M）。集計上の AA Index 44（Meta 公表 v4.3 は 52）。オープン版は Muse Spark Open（816B MoE）。SWE-bench Verified 未掲載。",
     lastUpdated: "2026-11-25",
   },
   {
@@ -112,7 +112,7 @@ export const benchmarkRows: BenchmarkRow[] = [
     coding: { ...SWE, value: null, confidence: "low" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "10/23 公開、11/6 重み公開（独自ライセンス）。AA Intelligence Index 46.6 でオープンウェイト首位。1M・マルチモーダル入力。Verified 未掲載のため推定表示（K3 は 76.8%）。",
+    notes: "10/23 公開、11/6 重み公開（独自ライセンス）。AA Intelligence Index 47 でオープンウェイト首位。1M・マルチモーダル入力。Verified 未掲載のため推定表示（K3 は 76.8%）。",
     lastUpdated: "2026-11-25",
   },
   {
