@@ -13,6 +13,115 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-11-25",
+    title: "11月の再評価：首位は Claude のまま、ただし三つ巴へ。Google が 84→92 と最大の上方修正",
+    summary:
+      "9/27 以来2か月分の動きをまとめて反映した。Claude Fable 5.2（AA Intelligence Index 64.8）が首位を守ったが、GPT-6.2 Astra（62.2）と Gemini 4 Neon（61.5）が3.3ポイント以内に並び、独走はひとまず終わった。企業のモデル性能は Google DeepMind 84→92（Gemini 4 出荷）、OpenAI 93→94、Moonshot 83→86（確信度 High へ）、Mistral 80→83（Large 4）と上方修正し、Meta 91→87、DeepSeek 84→81、Zhipu 84→83、xAI 86→85 を下方修正した。Meta の修正は、9月に特定のコーディングベンチを重く見すぎたことへの是正を含む。なお AA の指数は版が改まり、9月以前の値（65.7・61.2・50 など）とはスケールが違うため、実測層では新旧の値を直接比べず、旧値は注記に残すだけにした。Alibaba の Qwen4 Max（42.8）、Tencent、Xiaomi など、追跡対象外の勢力が厚みを増していることも、現時点の限界として記録しておく。",
+    category: "research",
+    companySlugs: ["anthropic", "openai", "google-deepmind", "meta-ai", "moonshot-ai", "mistral", "deepseek", "zhipu-ai", "xai"],
+    source: "Artificial Analysis（ModelCap 集計、2026-11-24 時点）",
+  },
+  {
+    date: "2026-11-18",
+    title: "OpenAI が GPT-6.2 Astra／Sol を公開——首位との差を2.6ポイントに、価格は20%減",
+    summary:
+      "OpenAI が 11/18 に GPT-6.2 Astra と GPT-6.2 Sol を公開した。Astra の API 価格は GPT-6 Astra 比で20%引き下げられ、AA Intelligence Index は 62.2 で2位（首位 Fable 5.2 は 64.8）。前世代での 4.5 ポイント差を 2.6 ポイントまで詰めた。ARC-AGI-2 は 95.8% で首位。Sol は 57.3。これに先立ち、10/7 に ChatGPT 向けの GPT-6 Instant、10/26 に中位の GPT-6.1 Terra（AA 51.4、出力 $5/Mtok）を投入しており、2か月で用途別の層が一気に揃った。OpenAI のモデル性能を 93→94 に。",
+    category: "model",
+    companySlugs: ["openai", "anthropic"],
+    modelSlugs: ["gpt", "claude"],
+    source: "Wikipedia（GPT-6）／Artificial Analysis（ModelCap 集計）",
+  },
+  {
+    date: "2026-11-18",
+    title: "Google が Gemini 4 Neon を公開——3.5 Pro 破棄から2か月で先頭集団に復帰",
+    summary:
+      "9月に 3.5 Pro のベースモデル破棄を報じてから2か月、Google DeepMind は Gemini 4 ファミリーを立て続けに出荷した。Argon（9/30 先行提供、10/13 GA、出力上限を 64K→1M トークンへ）、Argon を土台にした Carbon（11/10 GA）、Carbon 派生の Hydrogen（11/12）と Neon（11/18）。Neon は AA Intelligence Index 61.5 で3位、首位との差は 3.3 ポイント。Carbon は 60.1 を出力 $10/Mtok で出し、Fable 5.2・GPT-6.2 Astra（いずれも $40）の4分の1の単価でほぼ並ぶ。ステータスを『破棄・作り直し』から『新リリース』に戻し、Google DeepMind のモデル性能を 84→92、Gemini の推論を 88→93、コスト効率を 82→91 に。コーディング・ツール利用は Gemini 4 の独立実測が乏しいため、確信度を Low に置いた。",
+    category: "model",
+    companySlugs: ["google-deepmind"],
+    modelSlugs: ["gemini"],
+    source: "Wikipedia（Gemini）／Artificial Analysis（ModelCap 集計）",
+  },
+  {
+    date: "2026-11-09",
+    title: "Anthropic が Claude Fable 5.2／Mythos 5.2 を公開——20%値下げと30%高速化で首位を維持",
+    summary:
+      "Anthropic が 11/9 に Fable 5.2 と Mythos 5.2 を公開した。Fable 5.2 は $8/$40 per Mtok（5.1 比20%減）で最大30%高速、ファストモードは $16/$80。AA Intelligence Index 64.8 で首位を維持し、ARC-AGI-3 81.2%・LMArena Agent 27.4% でも首位。Terminal-Bench 4.0 は Opus 5.5 が 64.9% で首位に立っている。Mythos 5.2 は同じ基盤でサイバー・生物の安全策を緩めた版で、Cyber／Life Sciences 検証プログラム経由の承認組織に限って提供される。Anthropic のモデル性能は 97 のまま据え置き、Claude の推論を 94→95、ツール利用を 96→97 に。",
+    category: "model",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "Anthropic 公表／Wikipedia（Claude）",
+  },
+  {
+    date: "2026-11-06",
+    title: "Kimi K3.1 Pro の重みが公開——オープンウェイト首位を維持し、クローズドの一角も上回る",
+    summary:
+      "Moonshot AI が 10/23 に公開した Kimi K3.1 Pro（K3 の追加学習版、1M コンテキスト、マルチモーダル入力、金融調査・3Dモデリング・コーディングを強化）の重みが、11/6 に独自ライセンスで Hugging Face に公開された。AA Intelligence Index は 46.6 でオープンウェイトの首位。xAI の Grok 4.7（報道値 46 前後）や Meta の Muse Wonder（43.7）といったクローズド勢も上回った。Moonshot のモデル性能を 83→86、確信度を Low から High へ引き上げた。",
+    category: "model",
+    companySlugs: ["moonshot-ai", "zhipu-ai", "deepseek"],
+    modelSlugs: ["kimi", "glm", "deepseek"],
+    source: "Moonshot AI 公表／Artificial Analysis（ModelCap 集計）",
+  },
+  {
+    date: "2026-11-05",
+    title: "OpenAI が GPT-6 Cyber を発表——脆弱性の発見・悪用能力を、境界内に留める設計で",
+    summary:
+      "OpenAI が 11/5 に GPT-6 Cyber を発表した。ソフトウェア脆弱性の発見と悪用の能力を高めつつ、定義された範囲の外に出ないよう設計された防御向けモデルとされる。GPT-6 Astra が評価中にゼロデイ2件を発見した経緯や、Anthropic が Mythos を審査付きで提供している流れと合わせ、サイバー能力を『一般提供しないが、検証済みの相手には渡す』という形が各社の標準になりつつある。価格・ベンチマークは未公表。",
+    category: "safety",
+    companySlugs: ["openai", "anthropic"],
+    modelSlugs: ["gpt", "claude"],
+    source: "The Register（Wikipedia 経由）",
+  },
+  {
+    date: "2026-10-29",
+    title: "Mistral Large 4 がオープンウェイトに——欧州初の1T級、Terminal-Bench 4.0 で GLM-5.3 と同点",
+    summary:
+      "Mistral が Large 4（通称 Le Chonk、総約1T・アクティブ約49B の MoE、1M コンテキスト、マルチモーダル入力）の重みを 10/29 に公開した。10/6 にプレビュー、11/5 に GA。同社はエージェント型コーディングとサイバー防御でオープン最高と主張し、Terminal-Bench 4.0 で GLM-5.3 と同点をタスクあたり47%少ないトークンで達成したとする。価格は $0.70/$2.10 per Mtok（第三者ガイド掲載値）。改変・商用利用は可能だが、MaaS 事業者には別途商用ライセンスが必要。独立系総合指数への掲載はまだのため、Mistral のモデル性能は 80→83 と控えめに上げ、確信度は Low 中心とした。",
+    category: "model",
+    companySlugs: ["mistral", "zhipu-ai"],
+    modelSlugs: ["mistral", "glm"],
+    source: "Fortune／Mistral 公表",
+  },
+  {
+    date: "2026-10-17",
+    title: "DeepSeek V4.1 Flash を更新（1017）——安さは健在、上位版と V5 は沈黙",
+    summary:
+      "DeepSeek が 9/10 公開の V4.1 Flash を 10/17 に更新した（V4.1-Flash-1017）。AA Intelligence Index 32.4 を出力 $0.60/Mtok で出し、価格性能は依然として市場の物差しになっている。一方で予告された V4.1 Pro は未公開のままで、V5 も公式発表はない（公式リポジトリのテストファイルに deepseek-v5 等の識別子が見えるのみ）。オープンの上位を Kimi K3.1 Pro と Mistral Large 4 に譲った状況を受け、DeepSeek のモデル性能を 84→81 に。",
+    category: "model",
+    companySlugs: ["deepseek"],
+    modelSlugs: ["deepseek"],
+    source: "DeepSeek API 変更履歴（各種トラッカー経由）",
+  },
+  {
+    date: "2026-10-15",
+    title: "Meta が Muse Wonder を公開、Muse Spark はオープンウェイトに——ただし独立集計は厳しい",
+    summary:
+      "Meta が 10/12 に新旗艦 Muse Wonder と上位の Muse Wonder Full（いずれもクローズド）を公開し、10/15 には Muse Spark を Muse Spark Open（総816B・アクティブ42B、1M、テキスト・画像・音声・動画入力、独自の Muse Model License）としてオープンウェイト化した。最上位はクローズド、一世代下をオープンに、という二段構えがはっきりした。Meta は AA Index v4.3 で Wonder 52／Wonder Full 56 と公表したが、11月時点の集計では Muse Wonder は 43.7 に留まり、先頭集団（61〜65）とは約20ポイント離れている。9月に Muse Spark 1.3 のコーディング実測を重く見て 85→91 とした評価はやや前のめりだったと判断し、87 に修正した。",
+    category: "company",
+    companySlugs: ["meta-ai"],
+    modelSlugs: ["llama"],
+    source: "Meta 公表／PyTorch・Hugging Face／Artificial Analysis（ModelCap 集計）",
+  },
+  {
+    date: "2026-10-07",
+    title: "Claude Haiku 5.5 公開で全ティアが刷新——Sonnet 5.5 は 9/28 に",
+    summary:
+      "Opus 5.5（9/22）に続き、9/28 に Sonnet 5.5、10/7 に Haiku 5.5 が公開された。11月時点の AA Intelligence Index は Opus 5.5 59.1、Sonnet 5.5 54.7（出力 $10/Mtok）、Haiku 5.5 36.5（同 $0.50）。予告どおり数週のうちに下位ティアが揃い、用途に応じて同じ世代の中で降ろしていける構成になった。",
+    category: "model",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "Wikipedia（Claude）／Artificial Analysis（ModelCap 集計）",
+  },
+  {
+    date: "2026-09-21",
+    title: "xAI が Grok 4.7 を公開——延期の末に。Cursor・GitHub Copilot でも利用可能に",
+    summary:
+      "度重なる延期の末、xAI が 9/21 に Grok 4.7 を公開した（前回の更新時点で反映が漏れていたため、遡って記録する）。500K コンテキストで、長いコーディング・知識労働タスクへの対応を強化。Grok アプリ・xAI API に加え、Cursor や GitHub Copilot からも使える。報道ベースの AA Index は 46 前後で、フロンティア三社とは差が開いた。Grok 5 は学習中で年内目標とされるが、日付・価格・ベンチマークはいずれも未公表。xAI のモデル性能を 86→85 に。",
+    category: "model",
+    companySlugs: ["xai"],
+    modelSlugs: ["grok"],
+    source: "Decrypt／各種報道",
+  },
+  {
     date: "2026-09-27",
     title: "Meta が Muse Spark 1.3 でフロンティア復帰——ただしクローズド。陣営図を書き換え",
     summary:
