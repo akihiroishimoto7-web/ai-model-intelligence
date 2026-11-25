@@ -33,7 +33,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(94, "high", "11/18 公開の GPT-6.2 Astra が AA Intelligence Index 62.2 で2位。首位 Fable 5.2（64.8）との差は 4.5→2.6 ポイントに縮小。ARC-AGI-2 95.8% で首位。API価格は前版比20%引き下げ。10/26 に中位の GPT-6.1 Terra（51.4）、11/5 にサイバー防御特化の GPT-6 Cyber を追加し、ラインアップが一気に厚くなった。", "2026-11-25", [{ label: "Artificial Analysis（ModelCap 集計）", url: "https://modelcap.ai/benchmarks/aa-intelligence-index" }]),
+      modelCapability: score(94, "high", "11/17 公開の GPT-6.2 Astra が AA Intelligence Index 62 で、Gemini 4 Neon と並ぶ2位グループ。首位 Fable 5.2（65）に3ポイント差。OpenAI 公表では Agents' Last Exam・Harvey LAB-AA・GDPval v2 で Fable 5.2 を上回るが、AA のコーディングエージェント指数は横ばいで、Epoch AI の ECI は Fable 5.2 と同点。価格は前版比20%減。10/26 に GPT-6.1 Terra、11/5 に GPT-6 Cyber も追加。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }, { label: "OpenAI 公表", url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/" }]),
       productDistribution: score(95, "high", "ChatGPTは単体AIプロダクトとして最大、APIも最普及。ただしSearch/OS等への既定組み込みによる構造的リーチではGoogleに劣る。", "2026-06-16", [{ label: "公開利用統計・各種報道" }]),
       enterpriseAdoption: score(90, "medium", "大規模な有償契約が報じられるが、内訳は非公開部分が多い。"),
       researchOutput: score(90, "medium", "影響力ある公開研究は多いが、近年は技術詳細の開示が縮小。"),
@@ -62,7 +62,7 @@ export const companies: Company[] = [
     modelSlugs: ["gpt"],
     latestComment: {
       date: "2026-11-25",
-      text: "GPT-6.2 Astra で首位との差を 2.6 ポイントまで詰めた。Terra・Cyber・Instant と用途別の層を一気に揃えた展開の速さは、配布力のリーダーらしい。ただ首位奪還にはまだ一歩届いていない。",
+      text: "GPT-6.2 Astra で首位との差を3ポイントまで詰めた。自社公表の比較では Fable 5.2 に勝つ項目も並ぶが、独立系の物差しではまだ一歩届かない。Terra・Cyber・Instant と用途別の層を一気に揃えた展開の速さは、配布力のリーダーらしい。",
     },
     scoreRationale:
       "性能・研究・AI開発者向けエコシステムで最上位級。配布力と広義のプラットフォーム・エコシステムでは、Search/OS/クラウド基盤を持つGoogleに次ぐ。安全性は、表明する方針と公のガバナンスの混乱との差を踏まえ、同業他社をやや下回る評価とした。",
@@ -91,7 +91,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(97, "high", "11/9 公開の Fable 5.2 が AA Intelligence Index 64.8 で首位を維持（2位 GPT-6.2 Astra 62.2、3位 Gemini 4 Neon 61.5）。ARC-AGI-3 81.2%・LMArena Agent でも首位、Opus 5.5 は Terminal-Bench 4.0 64.9% で首位。ただし2位との差は 4.5→2.6 ポイントに縮まり、独走から三つ巴の先頭へ。", "2026-11-25", [{ label: "Artificial Analysis（ModelCap 集計）", url: "https://modelcap.ai/benchmarks/aa-intelligence-index" }, { label: "Anthropic 公表" }]),
+      modelCapability: score(97, "high", "11/9 公開の Fable 5.2 が AA Intelligence Index 65 で首位を維持（GPT-6.2 Astra・Gemini 4 Neon は 62）。システムカードでは SWE-bench Pro 93.0%、Terminal-Bench 4.0 67.6%、HLE（ツール）74.2% など16項目中14項目で首位。ただし2位グループとの差は3ポイントで、独走から三つ巴の先頭へ。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }, { label: "Anthropic システムカード（llm-stats 経由）", url: "https://llm-stats.com/blog/research/claude-fable-5-2-launch" }]),
       productDistribution: score(82, "medium", "APIと開発者面は広いが、消費者リーチはトップ勢に劣る。"),
       enterpriseAdoption: score(93, "medium", "年換算売上は約$300億規模に急伸（2025末比で大幅拡大）、売上の約8割が法人。大口アカウントは前年比7倍との報道で、法人導入は最上位級。", "2026-06-16", [{ label: "各種報道（売上ランレート）" }]),
       researchOutput: score(91, "medium", "解釈可能性・安全性研究やスケーリング則の系譜など field-shaping な公開研究。人員規模比の影響力は最大級。"),
@@ -154,7 +154,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(92, "high", "3.5 Pro 破棄から2か月で Gemini 4 ファミリーを一気に出荷（Argon 10/13 GA、Carbon 11/10 GA、Hydrogen 11/12、Neon 11/18）。Neon は AA Intelligence Index 61.5 で3位、首位 Fable 5.2（64.8）と 3.3 ポイント差まで復帰。出力上限も 64K→1M トークンへ拡大。Carbon は 60.1 を出力 $10/Mtok で出す価格性能が際立つ。", "2026-11-25", [{ label: "Artificial Analysis（ModelCap 集計）", url: "https://modelcap.ai/benchmarks/aa-intelligence-index" }, { label: "Wikipedia（Gemini 4 リリース表）", url: "https://en.wikipedia.org/wiki/Gemini_(language_model)" }]),
+      modelCapability: score(92, "high", "3.5 Pro 破棄から2か月で Gemini 4 を4モデル出荷（Argon 10/13 GA、最上位 Carbon 11/10 GA、Hydrogen 11/12、中位 Neon 11/18）。AA Intelligence Index は Neon 62・Carbon 60 で、首位 Fable 5.2（65）に3ポイント差。Carbon は Terminal-Bench 4.0 65.2%、1M 文脈の GraphWalks 96.2% と長期タスクに強く、価格は $2/$10（12/1 から $4/$20）と先頭集団で最も安い。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }, { label: "Google モデルカード（AlphaCorp 経由）", url: "https://alphacorp.ai/blog/gemini-4-carbon-launch-benchmarks-pricing-and-everything-you-need-to-know" }]),
       productDistribution: score(97, "high", "Search・Android（数十億台）・Chrome・Workspaceへの既定組み込みで、到達可能ユーザーは実質最大級。配布の構造的優位を持つ。", "2026-06-16", [{ label: "公開プロダクト統合" }]),
       enterpriseAdoption: score(86, "medium", "Google Cloud経由で拡大。一部セグメントで認知が遅れ。"),
       researchOutput: score(96, "high", "査読論文・主要会議での発表数と影響力が観測可能。", "2026-06-15", [{ label: "公開論文・主要学会" }]),
@@ -183,7 +183,7 @@ export const companies: Company[] = [
     modelSlugs: ["gemini"],
     latestComment: {
       date: "2026-11-25",
-      text: "9月には破棄と作り直しを書いたばかりだったのに、11月には4つの Gemini 4 が並んでいる。立て直しの速さは、TPUという自前の計算資源があってこそだろう。首位まで 3.3 ポイント。価格を加味すれば、すでに最も合理的な選択肢になっている場面もある。",
+      text: "9月には破棄と作り直しを書いたばかりだったのに、11月には4つの Gemini 4 が並んでいる。立て直しの速さは、TPUという自前の計算資源があってこそだろう。首位まで3ポイント。価格を加味すれば、すでに最も合理的な選択肢になっている場面もある。",
     },
     scoreRationale:
       "計算資源・研究・配布力・プラットフォーム・エコシステムで首位級、性能もフロンティア寸前。安全性と企業導入は強いが、その各分野の専門リーダーには一歩譲る。",
@@ -218,7 +218,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(87, "medium", "10/12 に新旗艦 Muse Wonder／Wonder Full（クローズド）を公開。Meta 公表の AA Index v4.3 は 52／56 だが、11月時点の集計では Muse Wonder 43.7 で、Fable 5.2（64.8）とは約21ポイント差、オープンの Kimi K3.1 Pro（46.6）にも届かない。エージェント型コーディングの強さは残るが、9月の 91 は特定ベンチへの比重が大きすぎたと判断し修正。", "2026-11-25", [{ label: "Artificial Analysis（ModelCap 集計）", url: "https://modelcap.ai/benchmarks/aa-intelligence-index" }, { label: "Meta 公表" }]),
+      modelCapability: score(87, "medium", "10/12 に新旗艦 Muse Wonder／Wonder Full（クローズド）を公開。Meta 公表の AA Index v4.3 は 52／56 だが、11月時点の集計では Muse Wonder 44 で、Fable 5.2（65）とは約21ポイント差、オープンの Kimi K3.1 Pro（47）にも届かない。エージェント型コーディングの強さは残るが、9月の 91 は特定ベンチへの比重が大きすぎたと判断し修正。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }, { label: "Meta 公表" }]),
       productDistribution: score(88, "high", "Instagram/WhatsApp/Facebookへの組み込みは巨大で観測可能。"),
       enterpriseAdoption: score(72, "low", "オープンウェイト中心で、有償導入の把握が難しい。"),
       researchOutput: score(89, "high", "FAIRの公開研究は多産で、オープンリリースが下流を形作る。", "2026-06-15", [{ label: "公開論文・オープンリリース" }]),
@@ -330,7 +330,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(81, "medium", "9/10 の V4.1 Flash（10/17 に更新版 1017）は AA Index 32.4、出力 $0.60/Mtok と価格性能は依然突出。ただし上位版 V4.1 Pro は予告のまま未公開で、V5 も公式発表なし。Kimi K3.1 Pro・Mistral Large 4 にオープンの上位を譲った。", "2026-11-25", [{ label: "Artificial Analysis（ModelCap 集計）", url: "https://modelcap.ai/benchmarks/aa-intelligence-index" }]),
+      modelCapability: score(81, "medium", "9/10 の V4.1 Flash（10/17 に更新版 1017）は AA Index 32、出力 $0.60/Mtok と価格性能は依然突出。ただし上位版 V4.1 Pro は予告のまま未公開で、V5 も公式発表なし。Kimi K3.1 Pro・Mistral Large 4 にオープンの上位を譲った。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       productDistribution: score(66, "low", "自社プロダクト面は小さく、配布の把握が難しい。"),
       enterpriseAdoption: score(58, "low", "地政学・データガバナンスの懸念が導入を制限。"),
       researchOutput: score(80, "medium", "効率重視の論文が広く研究・再現され、影響力がある。", "2026-06-15", [{ label: "公開技術レポート" }]),
@@ -446,7 +446,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(83, "medium", "旗艦は 8/14 の GLM-5.3 のまま。軽量版 GLM 5.3 Flash（AA 27.7、出力 $0.38）は追加されたが、Kimi K3.1 Pro に差を広げられ、Mistral Large 4 にも Terminal-Bench 4.0 で並ばれた（Mistral 公表）。", "2026-11-25", [{ label: "Artificial Analysis（ModelCap 集計）", url: "https://modelcap.ai/benchmarks/aa-intelligence-index" }]),
+      modelCapability: score(83, "medium", "旗艦は 8/14 の GLM-5.3 のまま。軽量版 GLM 5.3 Flash（AA 28、出力 $0.38）は追加されたが、Kimi K3.1 Pro に差を広げられ、Mistral Large 4 にも Terminal-Bench 4.0 で並ばれた（Mistral 公表）。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       productDistribution: score(60, "low", "中国国内プロダクトが中心。国際配布はAPI・オープンウェイト経由。"),
       enterpriseAdoption: score(56, "low", "国内導入が中心。国際的には地政学の制約。"),
       researchOutput: score(78, "medium", "GLM系列・清華KEGの系譜。オープン公開による研究影響力。"),
@@ -488,7 +488,7 @@ export const companies: Company[] = [
     founded: 2023,
     tagline: "長期エージェントの無人稼働に賭ける、Kimi のオープンウェイト勢。",
     overview:
-      "Moonshot AI は Kimi 系列を展開する北京のラボ。消費者向けチャット「Kimi」で中国国内の知名度を築き、K2 系列からオープンウェイト路線を強化した。2026-06-12 公開の K2.7 Code で12時間超の無人稼働を実証したのち、夏の K3（総2.8T・アクティブ104B、史上最大のオープンウェイト）で独立検証つきのオープン首位に立った。10/23 には後継の K3.1 Pro（1M コンテキスト、マルチモーダル入力、金融調査・3Dモデリング・コーディングを強化）を公開し、11/6 に独自ライセンスで重みも公開。AA Intelligence Index 46.6 で、オープンウェイトの首位を守っている。",
+      "Moonshot AI は Kimi 系列を展開する北京のラボ。消費者向けチャット「Kimi」で中国国内の知名度を築き、K2 系列からオープンウェイト路線を強化した。2026-06-12 公開の K2.7 Code で12時間超の無人稼働を実証したのち、夏の K3（総2.8T・アクティブ104B、史上最大のオープンウェイト）で独立検証つきのオープン首位に立った。10/23 には後継の K3.1 Pro（1M コンテキスト、マルチモーダル入力、金融調査・3Dモデリング・コーディングを強化）を公開し、11/6 に独自ライセンスで重みも公開。AA Intelligence Index 47 で、オープンウェイトの首位を守っている。",
     leadership: [
       { name: "楊植麟（ヤン・ジーリン）", role: "CEO・共同創業者", note: "清華大→CMU博士。Transformer-XL/XLNet の共著者" },
     ],
@@ -500,7 +500,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(86, "high", "K3.1 Pro（10/23、重み 11/6）が AA Intelligence Index 46.6 でオープンウェイト首位。xAI の Grok 4.7（46 前後）や Meta の Muse Wonder（43.7）といったクローズド勢をも上回る。K3 で得た独立検証の裏付けを維持。", "2026-11-25", [{ label: "Artificial Analysis（ModelCap 集計）", url: "https://modelcap.ai/benchmarks/aa-intelligence-index" }]),
+      modelCapability: score(86, "high", "K3.1 Pro（10/23、重み 11/6）が AA Intelligence Index 47 でオープンウェイト首位。xAI の Grok 4.7（46 前後）や Meta の Muse Wonder（44）といったクローズド勢をも上回る。K3 で得た独立検証の裏付けを維持。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       productDistribution: score(62, "low", "消費者アプリ Kimi は中国国内で有力。国際配布はオープンウェイト経由。"),
       enterpriseAdoption: score(54, "low", "国内中心。国際的な企業導入は地政学の制約。"),
       researchOutput: score(76, "medium", "創業者は Transformer-XL/XLNet 共著者。長文脈研究の系譜。"),
@@ -510,7 +510,7 @@ export const companies: Company[] = [
     },
     strengths: [
       "12時間超の無人稼働を実証した、長期エージェント特化の設計力。",
-      "K3.1 Pro でオープンウェイト首位（AA 46.6）。一部のクローズド勢をも上回る。",
+      "K3.1 Pro でオープンウェイト首位（AA 47）。一部のクローズド勢をも上回る。",
       "消費者アプリで築いた国内基盤と、オープンウェイトの国際リーチの両輪。",
     ],
     risks: [
