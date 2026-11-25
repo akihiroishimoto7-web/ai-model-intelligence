@@ -11,18 +11,19 @@ export const HISTORY_DATES = [
   "2026-07-07",
   "2026-09-06",
   "2026-09-27",
+  "2026-11-25",
 ] as const;
 
 export const capabilityHistory: Record<string, (number | null)[]> = {
-  anthropic: [94, 96, 96, 97],
-  openai: [95, 95, 96, 93],
-  "google-deepmind": [93, 93, 87, 84],
-  "meta-ai": [85, 85, 85, 91],
-  xai: [86, 86, 86, 86],
-  deepseek: [84, 84, 84, 84],
-  mistral: [80, 80, 80, 80],
-  "zhipu-ai": [null, 84, 84, 84],
-  "moonshot-ai": [null, 83, 83, 83],
+  anthropic: [94, 96, 96, 97, 97],
+  openai: [95, 95, 96, 93, 94],
+  "google-deepmind": [93, 93, 87, 84, 92],
+  "meta-ai": [85, 85, 85, 91, 87],
+  xai: [86, 86, 86, 86, 85],
+  deepseek: [84, 84, 84, 84, 81],
+  mistral: [80, 80, 80, 80, 83],
+  "zhipu-ai": [null, 84, 84, 84, 83],
+  "moonshot-ai": [null, 83, 83, 83, 86],
 };
 
 /** 推移の節目。チャート上に注記として描く。 */
@@ -39,4 +40,8 @@ export const historyEvents: HistoryEvent[] = [
   { date: "2026-09-27", slug: "google-deepmind", label: "3.5 Pro 破棄" },
   { date: "2026-09-27", slug: "openai", label: "独立検証で修正" },
   { date: "2026-09-27", slug: "meta-ai", label: "Muse Spark 1.3" },
+  { date: "2026-11-25", slug: "google-deepmind", label: "Gemini 4 で復帰" },
+  { date: "2026-11-25", slug: "anthropic", label: "Fable 5.2 首位維持" },
+  { date: "2026-11-25", slug: "mistral", label: "Large 4 公開" },
+  { date: "2026-11-25", slug: "meta-ai", label: "独立検証で修正" },
 ];

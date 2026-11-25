@@ -206,7 +206,7 @@ export default function HomePage() {
           <div>
             <p className="label-eyebrow">勢力の推移</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
-              3か月で、何が動いたか
+              5か月で、何が動いたか
             </h2>
           </div>
           <p className="hidden max-w-xs text-right text-xs leading-relaxed text-ink-faint sm:block">
@@ -263,7 +263,7 @@ export default function HomePage() {
             </h2>
           </div>
           <p className="hidden max-w-xs text-right text-xs leading-relaxed text-ink-faint sm:block">
-            7つの企業指標を等加重平均した総合スコア。各社をクリックすると内訳を表示します。
+            7つの企業指標の重み付き平均（モデル性能を最重視）による総合スコア。各社をクリックすると内訳を表示します。
           </p>
         </Reveal>
         <div className="grid gap-4 lg:grid-cols-2">

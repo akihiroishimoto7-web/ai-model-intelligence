@@ -155,19 +155,22 @@ export function CapabilityTrend({ dates, series, events }: Props) {
   const lastIdx = dates.length - 1;
 
   // 見出しの数字（スタットタイル）
+  // 上昇・下落は「直近の更新区間」（最後の2時点）で測る。期間全体で測ると、
+  // 一度落ちて戻した企業（V字回復）の大きな動きが打ち消されて見えなくなるため。
   const tiles = useMemo(() => {
+    const prevIdx = lastIdx - 1;
     const rows = series
       .map((s) => {
-        const last = lastValue(s.values);
-        const first = firstValue(s.values);
-        return last === null || first === null ? null : { s, last, delta: last - first };
+        const last = s.values[lastIdx];
+        const prev = prevIdx >= 0 ? s.values[prevIdx] : null;
+        return last === null || prev === null ? null : { s, last, prev, delta: last - prev };
       })
-      .filter((r): r is { s: TrendSeries; last: number; delta: number } => r !== null);
+      .filter((r): r is { s: TrendSeries; last: number; prev: number; delta: number } => r !== null);
     const leader = [...rows].sort((a, b) => b.last - a.last)[0];
     const rise = [...rows].sort((a, b) => b.delta - a.delta)[0];
     const drop = [...rows].sort((a, b) => a.delta - b.delta)[0];
     return { leader, rise, drop };
-  }, [series]);
+  }, [series, lastIdx]);
 
   const dim = (slug: string) => (focus && focus !== slug ? 0.16 : 1);
 
@@ -205,16 +208,16 @@ export function CapabilityTrend({ dates, series, events }: Props) {
         {[
           { label: "首位", row: tiles.leader, big: String(tiles.leader.last), sub: "モデル性能" },
           {
-            label: "最大の上昇",
+            label: `直近の最大上昇（${md(dates[lastIdx - 1])}→${md(dates[lastIdx])}）`,
             row: tiles.rise,
             big: fmtDelta(tiles.rise.delta),
-            sub: `${firstValue(tiles.rise.s.values)} → ${tiles.rise.last}`,
+            sub: `${tiles.rise.prev} → ${tiles.rise.last}`,
           },
           {
-            label: "最大の下落",
+            label: `直近の最大下落（${md(dates[lastIdx - 1])}→${md(dates[lastIdx])}）`,
             row: tiles.drop,
             big: fmtDelta(tiles.drop.delta),
-            sub: `${firstValue(tiles.drop.s.values)} → ${tiles.drop.last}`,
+            sub: `${tiles.drop.prev} → ${tiles.drop.last}`,
           },
         ].map((t) => (
           <div key={t.label} className="panel px-5 py-4">
