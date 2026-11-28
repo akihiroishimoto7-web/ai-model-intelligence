@@ -18,7 +18,7 @@ export const capabilityHistory: Record<string, (number | null)[]> = {
   anthropic: [94, 96, 96, 97, 97],
   openai: [95, 95, 96, 93, 94],
   "google-deepmind": [93, 93, 87, 84, 92],
-  "meta-ai": [85, 85, 85, 91, 87],
+  "meta-ai": [85, 85, 85, 91, 89],
   xai: [86, 86, 86, 86, 85],
   deepseek: [84, 84, 84, 84, 81],
   mistral: [80, 80, 80, 80, 83],
@@ -43,5 +43,5 @@ export const historyEvents: HistoryEvent[] = [
   { date: "2026-11-25", slug: "google-deepmind", label: "Gemini 4 で復帰" },
   { date: "2026-11-25", slug: "anthropic", label: "Fable 5.2 首位維持" },
   { date: "2026-11-25", slug: "mistral", label: "Large 4 公開" },
-  { date: "2026-11-25", slug: "meta-ai", label: "独立検証で修正" },
+  { date: "2026-11-25", slug: "meta-ai", label: "Muse Wonder" },
 ];

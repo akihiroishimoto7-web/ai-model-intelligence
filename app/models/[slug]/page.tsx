@@ -10,6 +10,7 @@ import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { StatusBadge } from "@/components/StatusBadge";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
 import { Reveal } from "@/components/Reveal";
+import { CapabilityShowcase } from "@/components/CapabilityShowcase";
 import { newsForModel } from "@/data/news";
 import { researchModels } from "@/data/research";
 
@@ -133,6 +134,13 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
           <ConfidenceBadge confidence={overallConfidence} prefix="Confidence" />
         </div>
       </header>
+
+      {/* 系列の際立った強み（任意） */}
+      {model.showcase && (
+        <Reveal as="section">
+          <CapabilityShowcase showcase={model.showcase} />
+        </Reveal>
+      )}
 
       {/* scores + radar */}
       <Reveal as="section" className="grid gap-6 lg:grid-cols-[1fr_360px]">

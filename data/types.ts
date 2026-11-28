@@ -206,6 +206,31 @@ export interface NewsItem {
   source?: string;
 }
 
+/** 能力ハイライト（特定の強みを競合と横棒で比べるパネル）の1指標。 */
+export interface ShowcaseMetric {
+  name: string;
+  /** 何を測っているかの一文。 */
+  what: string;
+  /** 出典の性質。independent＝第三者の独立評価、vendor＝開発元の公表値。 */
+  kind: "independent" | "vendor";
+  source: string;
+  url?: string;
+  unit?: string;
+  /** 棒の描画範囲（Elo のように0始まりでない指標用）。省略時は [0, 100]。 */
+  domain?: [number, number];
+  rows: { label: string; value: number; companySlug: string; self?: boolean }[];
+  note?: string;
+}
+
+export interface CapabilityShowcase {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  metrics: ShowcaseMetric[];
+  /** 公平のために併記する弱点・留保。 */
+  caveat: string;
+}
+
 export interface Model {
   slug: string;
   /** Series name, e.g. "Claude". */
@@ -226,4 +251,6 @@ export interface Model {
   competitors: string[];
   benchmarks: BenchmarkRef[];
   practitionerNote: string;
+  /** 系列の際立った強みを示すパネル（任意）。 */
+  showcase?: CapabilityShowcase;
 }
