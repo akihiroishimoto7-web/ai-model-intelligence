@@ -81,7 +81,7 @@ export const benchmarkRows: BenchmarkRow[] = [
   },
   {
     model: "Muse Wonder",
-    seriesSlug: "llama",
+    seriesSlug: "muse",
     companySlug: "meta-ai",
     scores: { reasoning: 84, coding: 89, multimodal: 87, longContext: 92, toolUse: 89, costEfficiency: 88 },
     coding: { ...SWE, value: null, confidence: "low" },
@@ -89,6 +89,17 @@ export const benchmarkRows: BenchmarkRow[] = [
     confidence: "low",
     notes: "10/12 公開のクローズド旗艦（$4/$20・1M）。集計上の AA Index 44（Meta 公表 v4.3 は 52）。オープン版は Muse Spark Open（816B MoE）。SWE-bench Verified 未掲載。",
     lastUpdated: "2026-11-25",
+  },
+  {
+    model: "Muse Spark Open",
+    seriesSlug: "muse",
+    companySlug: "meta-ai",
+    scores: { reasoning: 82, coding: 88, multimodal: 86, longContext: 92, toolUse: 88, costEfficiency: 84 },
+    coding: { ...SWE, value: null, confidence: "low" },
+    source: "編集部推定",
+    confidence: "low",
+    notes: "10/15 公開のオープンウェイト版（Muse Spark 1.3 と同じ基盤）。総816B・アクティブ42B の MoE、1M、テキスト・画像・音声・動画入力。独自ライセンス、VRAM 700GB 以上が目安。Meta 公表の Spark 1.3 は AA v4.3 で 48。SWE-bench Verified 未掲載。",
+    lastUpdated: "2026-11-28",
   },
   {
     model: "GLM-5.3",
