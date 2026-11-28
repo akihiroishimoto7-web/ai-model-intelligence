@@ -196,7 +196,7 @@ export const companies: Company[] = [
     founded: 2013,
     tagline: "オープンの盟主から、クローズド・フロンティアへの転換。",
     overview:
-      "Meta AI（FAIRとGenAI組織）は長らくLlamaシリーズでオープンウェイトのエコシステムを支えてきたが、2026年に戦略を大きく転換した。9/2 公開のクローズドモデル Muse Spark 1.3 でフロンティアに復帰し、エージェント型コーディングでは GPT-6 Astra を上回る水準（DeepSWE 1.1 75.4%、Terminal-Bench 2.1 88.8%）に到達。10/12 には新旗艦 Muse Wonder／Wonder Full（クローズド）を出し、10/15 には Muse Spark を「Muse Spark Open」（総816B・アクティブ42B、1M、独自ライセンス）としてオープンウェイト化した。最上位はクローズド、一つ下の世代をオープンに降ろすという二段構えが、はっきりした形になった。Instagram/WhatsApp/Facebook への巨大な配布力は引き続き固有の強み。",
+      "Meta AI（FAIRとGenAI組織）は長らくLlamaシリーズでオープンウェイトのエコシステムを支えてきたが、2026年に戦略を大きく転換した。9/2 公開のクローズドモデル Muse Spark 1.3 でフロンティアに復帰し、エージェント型コーディングでは GPT-6 Astra を上回る水準（DeepSWE 1.1 75.4%、Terminal-Bench 2.1 88.8%）に到達。10/12 には、エージェント能力で Claude の上位モデルと並ぶ新旗艦 Muse Wonder／Wonder Full（クローズド）を出し、10/15 には Muse Spark を「Muse Spark Open」（総816B・アクティブ42B、1M、独自ライセンス）としてオープンウェイト化した。最上位はクローズド、一つ下の世代をオープンに降ろすという二段構えが、はっきりした形になった。Instagram/WhatsApp/Facebook への巨大な配布力は引き続き固有の強み。",
     leadership: [
       { name: "マーク・ザッカーバーグ", role: "Meta CEO（AI戦略を主導）" },
       {
@@ -218,7 +218,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(87, "medium", "10/12 に新旗艦 Muse Wonder／Wonder Full（クローズド）を公開。Meta 公表の AA Index v4.3 は 52／56 だが、11月時点の集計では Muse Wonder 44 で、Fable 5.2（65）とは約21ポイント差、オープンの Kimi K3.1 Pro（47）にも届かない。エージェント型コーディングの強さは残るが、9月の 91 は特定ベンチへの比重が大きすぎたと判断し修正。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }, { label: "Meta 公表" }]),
+      modelCapability: score(89, "medium", "10/12 の Muse Wonder／Wonder Full はエージェント能力でトップ級。AA の独立評価で、コーディングエージェント指数 68（Claude Code＋Sonnet 5.5 と同点、Opus 5.5 の 66 超え）、GDPval-AA 1857（Opus 5.5 と誤差の範囲の2位）。総合の AA Index v4.3 は Wonder Full 56 で公開時点の3位相当だったが、その後の Fable 5.2・GPT-6.2・Gemini 4 には総合で劣後する。", "2026-11-28", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/articles/muse-wonder" }]),
       productDistribution: score(88, "high", "Instagram/WhatsApp/Facebookへの組み込みは巨大で観測可能。"),
       enterpriseAdoption: score(72, "low", "オープンウェイト中心で、有償導入の把握が難しい。"),
       researchOutput: score(89, "high", "FAIRの公開研究は多産で、オープンリリースが下流を形作る。", "2026-06-15", [{ label: "公開論文・オープンリリース" }]),
@@ -247,7 +247,7 @@ export const companies: Company[] = [
     modelSlugs: ["muse"],
     latestComment: {
       date: "2026-11-25",
-      text: "Muse Spark Open で、オープンの盟主の顔が少し戻ってきた。一方で新旗艦の Muse Wonder は、独立集計で見るとフロンティアの先頭集団から20ポイント近く離れている。9月の評価はやや前のめりだったと、ここに記しておく。",
+      text: "Muse Wonder は、総合点の順位表だけ見ていると見落とすモデルだ。エージェントとして仕事を任せたときの成績は Claude の上位モデルと肩を並べ、長丁場ではむしろ上を行く場面もある。Muse Spark Open でオープンの盟主の顔も少し戻ってきた。11月に一度 87 まで下げたのは、集計サイトの総合値を重く見すぎた判断で、ここで 89 に戻しておく。",
     },
     scoreRationale:
       "エコシステムと計算資源は最上位。性能と企業導入は、オープンウェイト戦略と整合してクローズドなフロンティア勢を下回る評価とした。",
@@ -500,7 +500,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(86, "high", "K3.1 Pro（10/23、重み 11/6）が AA Intelligence Index 47 でオープンウェイト首位。xAI の Grok 4.7（46 前後）や Meta の Muse Wonder（44）といったクローズド勢をも上回る。K3 で得た独立検証の裏付けを維持。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }]),
+      modelCapability: score(86, "high", "K3.1 Pro（10/23、重み 11/6）が AA Intelligence Index 47 でオープンウェイト首位。xAI の Grok 4.7（46 前後）を上回る（集計サイトの v5 値では Muse Wonder の 44 も上回るが、AA 本体では未確認）。K3 で得た独立検証の裏付けを維持。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       productDistribution: score(62, "low", "消費者アプリ Kimi は中国国内で有力。国際配布はオープンウェイト経由。"),
       enterpriseAdoption: score(54, "low", "国内中心。国際的な企業導入は地政学の制約。"),
       researchOutput: score(76, "medium", "創業者は Transformer-XL/XLNet 共著者。長文脈研究の系譜。"),

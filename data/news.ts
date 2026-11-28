@@ -14,18 +14,19 @@ import type { NewsItem, NewsCategory } from "./types";
 export const news: NewsItem[] = [
   {
     date: "2026-11-28",
-    title: "Meta の Muse を独立した比較対象に——「Muse / Llama」から「Muse」へ",
+    title: "Meta の Muse を独立した比較対象に——エージェント能力は Claude 上位と肩を並べる",
     summary:
-      "Meta のフロンティアの本命が Llama から Muse 系列に移ったことを受け、系列名を『Muse / Llama』から『Muse』に改め、Claude・GPT・Gemini の比較相手にも Muse を加えた。ベンチマーク表には、クローズドの Muse Wonder に加えて、オープンウェイトの Muse Spark Open（総816B・アクティブ42B）の行を新設した。独立集計の総合指数は Muse Wonder 44、軽量の Muse Ember 36 で、先頭集団（62〜65）とはまだ距離があるが、オープンとクローズドの両方に大型モデルを持つ唯一の米国勢として並べて見る価値はあると考えた。旧アドレス /models/llama は /models/muse に転送される。",
+      "Meta のフロンティアの本命が Llama から Muse 系列に移ったことを受け、系列名を『Muse / Llama』から『Muse』に改め、Claude・GPT・Gemini の比較相手にも Muse を加えた。ベンチマーク表には、クローズドの Muse Wonder に加えて、オープンウェイトの Muse Spark Open（総816B・アクティブ42B）の行を新設した。あわせて Muse のページに『エージェント能力』の比較パネルを新設し、総合点の順位表では見えにくい強みを競合と横棒で並べた。Artificial Analysis の独立評価では、Muse Wonder Full のコーディングエージェント指数が 68 で Claude Code＋Sonnet 5.5 と同点（Claude Code＋Opus 5.5 は 66）、知識労働エージェントの GDPval-AA は 1857 で Opus 5.5（1866）と誤差の範囲の2位、前世代から6週間で Terminal-Bench 4.0 を 33%→57% に伸ばした。Meta の公表値では長期コーディングの SWE-Marathon（57.5、Opus 5.5 は 46.3）と長い対話の記憶保持で首位。一方で画面操作（OSWorld）とゼロからの実装（ProgramBench）は Opus に明確に劣るため、その留保もパネルに併記した。これを受け、11/25 に 87 としていた Meta のモデル性能を 89 に、Muse のツール利用を 90→94 に改めた。87 への引き下げは、AA 本体では確認できない集計サイトの総合値（44）を重く見すぎた判断だった。旧アドレス /models/llama は /models/muse に転送される。",
     category: "research",
     companySlugs: ["meta-ai"],
     modelSlugs: ["muse", "claude", "gpt", "gemini"],
+    source: "Artificial Analysis／Meta モデルカード",
   },
   {
     date: "2026-11-25",
     title: "11月の再評価：首位は Claude のまま、ただし三つ巴へ。Google が 84→92 と最大の上方修正",
     summary:
-      "9/27 以来2か月分の動きをまとめて反映した。Claude Fable 5.2（AA Intelligence Index 65）が首位を守ったが、GPT-6.2 Astra と Gemini 4 Neon が 62 で3ポイント差に並び、独走はひとまず終わった。企業のモデル性能は Google DeepMind 84→92（Gemini 4 出荷）、OpenAI 93→94、Moonshot 83→86（確信度 High へ）、Mistral 80→83（Large 4）と上方修正し、Meta 91→87、DeepSeek 84→81、Zhipu 84→83、xAI 86→85 を下方修正した。Meta の修正は、9月に特定のコーディングベンチを重く見すぎたことへの是正を含む。なお AA の指数は版が改まり、9月以前の値（65.7・61.2・50 など）とはスケールが違うため、実測層では新旧の値を直接比べず、旧値は注記に残すだけにした。Alibaba の Qwen4 Max（11/16、AA 43）、Tencent の Hy4、Xiaomi など、追跡対象外の勢力が厚みを増していることも、現時点の限界として記録しておく。",
+      "9/27 以来2か月分の動きをまとめて反映した。Claude Fable 5.2（AA Intelligence Index 65）が首位を守ったが、GPT-6.2 Astra と Gemini 4 Neon が 62 で3ポイント差に並び、独走はひとまず終わった。企業のモデル性能は Google DeepMind 84→92（Gemini 4 出荷）、OpenAI 93→94、Moonshot 83→86（確信度 High へ）、Mistral 80→83（Large 4）と上方修正し、Meta 91→89（11/28 に再修正、当初は 87）、DeepSeek 84→81、Zhipu 84→83、xAI 86→85 を下方修正した。Meta は総合指数で後発の三社に届かない一方、エージェント能力ではトップ級という二面性がある（11/28 の更新を参照）。なお AA の指数は版が改まり、9月以前の値（65.7・61.2・50 など）とはスケールが違うため、実測層では新旧の値を直接比べず、旧値は注記に残すだけにした。Alibaba の Qwen4 Max（11/16、AA 43）、Tencent の Hy4、Xiaomi など、追跡対象外の勢力が厚みを増していることも、現時点の限界として記録しておく。",
     category: "research",
     companySlugs: ["anthropic", "openai", "google-deepmind", "meta-ai", "moonshot-ai", "mistral", "deepseek", "zhipu-ai", "xai"],
     source: "Artificial Analysis（ModelCap 集計、2026-11-24 時点）",
@@ -64,7 +65,7 @@ export const news: NewsItem[] = [
     date: "2026-11-06",
     title: "Kimi K3.1 Pro の重みが公開——オープンウェイト首位を維持し、クローズドの一角も上回る",
     summary:
-      "Moonshot AI が 10/23 に公開した Kimi K3.1 Pro（K3 の追加学習版、1M コンテキスト、マルチモーダル入力、金融調査・3Dモデリング・コーディングを強化）の重みが、11/6 に独自ライセンスで Hugging Face に公開された。AA Intelligence Index は 47 でオープンウェイトの首位。xAI の Grok 4.7（報道値 46 前後）や Meta の Muse Wonder（44）といったクローズド勢も上回った。Moonshot のモデル性能を 83→86、確信度を Low から High へ引き上げた。",
+      "Moonshot AI が 10/23 に公開した Kimi K3.1 Pro（K3 の追加学習版、1M コンテキスト、マルチモーダル入力、金融調査・3Dモデリング・コーディングを強化）の重みが、11/6 に独自ライセンスで Hugging Face に公開された。AA Intelligence Index は 47 でオープンウェイトの首位。xAI の Grok 4.7（報道値 46 前後）を上回った（集計サイトの v5 値では Muse Wonder の 44 も上回るが、AA 本体では未確認）。Moonshot のモデル性能を 83→86、確信度を Low から High へ引き上げた。",
     category: "model",
     companySlugs: ["moonshot-ai", "zhipu-ai", "deepseek"],
     modelSlugs: ["kimi", "glm", "deepseek"],
@@ -102,9 +103,9 @@ export const news: NewsItem[] = [
   },
   {
     date: "2026-10-15",
-    title: "Meta が Muse Wonder を公開、Muse Spark はオープンウェイトに——ただし独立集計は厳しい",
+    title: "Meta が Muse Wonder を公開、Muse Spark はオープンウェイトに——エージェントとして働かせると Claude 級",
     summary:
-      "Meta が 10/12 に新旗艦 Muse Wonder と上位の Muse Wonder Full（いずれもクローズド）を公開し、10/15 には Muse Spark を Muse Spark Open（総816B・アクティブ42B、1M、テキスト・画像・音声・動画入力、独自の Muse Model License）としてオープンウェイト化した。最上位はクローズド、一世代下をオープンに、という二段構えがはっきりした。Meta は AA Index v4.3 で Wonder 52／Wonder Full 56 と公表したが、11月時点の集計では Muse Wonder は 44 に留まり、先頭集団（61〜65）とは約20ポイント離れている。9月に Muse Spark 1.3 のコーディング実測を重く見て 85→91 とした評価はやや前のめりだったと判断し、87 に修正した。",
+      "Meta が 10/12 に新旗艦 Muse Wonder と上位の Muse Wonder Full（いずれもクローズド）を公開し、10/15 には Muse Spark を Muse Spark Open（総816B・アクティブ42B、1M、テキスト・画像・音声・動画入力、独自の Muse Model License）としてオープンウェイト化した。最上位はクローズド、一世代下をオープンに、という二段構えがはっきりした。Artificial Analysis の独立評価（v4.3）では、総合指数が Wonder Full 56・Wonder 52 で、公開時点では Opus 5.5（58）に次ぐ水準だった。際立つのはエージェント系で、コーディングエージェント指数は Wonder Full 68 と Claude Code＋Sonnet 5.5 に並び、知識労働の GDPval-AA は 1857 で Opus 5.5 と誤差の範囲の2位。1タスクあたりのコストは $4.52 と、同じ単価の Opus 5.5（$5.98）より約25%安い。",
     category: "company",
     companySlugs: ["meta-ai"],
     modelSlugs: ["muse"],
