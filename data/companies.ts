@@ -244,7 +244,7 @@ export const companies: Company[] = [
       ecosystem:
         "比類なきオープンウェイトの重力——ローカル・オンプレ・ファインチューニングの大半はLlamaから始まる。",
     },
-    modelSlugs: ["llama"],
+    modelSlugs: ["muse"],
     latestComment: {
       date: "2026-11-25",
       text: "Muse Spark Open で、オープンの盟主の顔が少し戻ってきた。一方で新旗艦の Muse Wonder は、独立集計で見るとフロンティアの先頭集団から20ポイント近く離れている。9月の評価はやや前のめりだったと、ここに記しておく。",

@@ -238,7 +238,7 @@ export const researchModels: ResearchModel[] = [
     specSource: SPEC,
   },
   {
-    seriesSlug: "llama",
+    seriesSlug: "muse",
     flagship: "Muse Wonder ／ Muse Spark Open",
     companySlug: "meta-ai",
     weights: "hybrid",

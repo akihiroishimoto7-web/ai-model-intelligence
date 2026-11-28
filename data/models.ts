@@ -47,7 +47,7 @@ export const models: Model[] = [
       "視覚と音声にまたがるマルチモーダルアプリ",
       "成熟したツールを要する広範な開発者プラットフォーム",
     ],
-    competitors: ["claude", "gemini"],
+    competitors: ["claude", "gemini", "muse"],
     benchmarks: [
       { name: "抽象推論・数学（OpenAI公表）", detail: "ARC-AGI-3 99.9%、FrontierMath Tier 4 97.6%、BenchCAD 95.9%。" },
       { name: "エージェント操作", detail: "OSWorld 2.0 72.6% を、前世代 Sol 比で約47%短い所要時間で達成。" },
@@ -99,7 +99,7 @@ export const models: Model[] = [
       "信頼性が要求される高難度の企業タスク",
       "長文ドキュメントの分析と構造化された推論",
     ],
-    competitors: ["gpt", "gemini"],
+    competitors: ["gpt", "gemini", "muse"],
     benchmarks: [
       { name: "AA Intelligence Index（Fable 5.2）", detail: "65 で首位。GPT-6.2 Astra・Gemini 4 Neon が 62、Gemini 4 Carbon 60、Opus 5.5 59。" },
       { name: "Fable 5.2（システムカード）", detail: "SWE-bench Pro 93.0%、Terminal-Bench 4.0 67.6%、HLE（ツール）74.2%、OSWorld 2.1 89.3%、Remote Labor Index 41.3%。16項目中14項目で首位。弱点は HealthBench 58.8%（5.1 より低下）。" },
@@ -152,7 +152,7 @@ export const models: Model[] = [
       "超長文のドキュメント・コードベース分析",
       "Googleエコシステムに組み込むワークロード",
     ],
-    competitors: ["gpt", "claude"],
+    competitors: ["gpt", "claude", "muse"],
     benchmarks: [
       { name: "AA Intelligence Index（Gemini 4）", detail: "Neon 62（xhigh）、Carbon 60（high）、Hydrogen 54、Argon 51。" },
       { name: "Gemini 4 の4モデル", detail: "Carbon＝最上位（11/10 GA）、Argon＝安定運用向け（10/13 GA）、Neon＝中位（11/18）、Hydrogen＝高速・低価格（11/12、3.8 Flash の後継）。3.5 Pro は公開されず破棄。" },
@@ -165,11 +165,11 @@ export const models: Model[] = [
       "マルチモーダルと超長文で最有力なのは変わらず、Gemini 4 で総合力も先頭集団に戻った。重い長期タスクなら Carbon、日常のコーディングや分析なら Neon、量をさばくなら Hydrogen、と役割ははっきりしている。Carbon の導入価格は 11/30 までなので、試すなら今月のうちに。ただ思考が長く応答が遅いので、対話的な用途では体感の確認を。",
   },
   {
-    slug: "llama",
-    series: "Muse / Llama",
+    slug: "muse",
+    series: "Muse",
     flagship: "Muse Wonder（クローズド、2026-10-12）／Muse Spark Open（オープン）",
     companySlug: "meta-ai",
-    modality: "テキスト・画像・動画・PDF入力（Muse Spark はクローズド、Llama はオープン）",
+    modality: "テキスト・画像・音声・動画入力（Muse Wonder はクローズド、Muse Spark Open はオープンウェイト）",
     releasedAround: "最新世代（Muse Wonder 10/12、Muse Spark Open 10/15）",
     status: {
       kind: "new",
@@ -191,7 +191,7 @@ export const models: Model[] = [
     strengths: [
       "エージェント型コーディングでフロンティア級（DeepSWE 1.1 75.4%、Terminal-Bench 2.1 88.8%）。",
       "1Mコンテキストで長文脈想起 98.5% と、実効的な長文脈性能が高い。",
-      "Llama のオープンウェイト基盤とエコシステムを併せ持つ二段構え。",
+      "クローズドの Muse Wonder と、オープンウェイトの Muse Spark Open（816B）を併せ持つ二段構え。Llama の土台とエコシステムも健在。",
     ],
     weaknesses: [
       "新旗艦 Muse Wonder は独立集計の総合指数 44 で、先頭集団と約20ポイント差。オープンの Kimi K3.1 Pro（47）にも届かない。",
@@ -202,14 +202,15 @@ export const models: Model[] = [
       "ファインチューニングとドメイン特化",
       "コスト重視の大量推論",
     ],
-    competitors: ["gpt", "claude"],
+    competitors: ["claude", "gpt", "gemini"],
     benchmarks: [
       { name: "エージェント型コーディング", detail: "DeepSWE 1.1 75.4%、Terminal-Bench 2.1 88.8%。AA 観測では GPT-6 Astra を上回る。" },
       { name: "ロングコンテキスト", detail: "1Mコンテキストで想起 98.5%（MRCR）。SWEAtlas CodeBase QnA 59.4%。" },
       { name: "効率", detail: "前版 1.2 比でツール呼び出し 約20%減・トークン 約25%減。" },
       { name: "Muse Wonder（2026-10-12）", detail: "集計上の AA Index 44（Meta 公表 v4.3 は 52／Wonder Full 56）。$4/$20・1M。" },
       { name: "Muse Spark Open（2026-10-15）", detail: "総816B・アクティブ42B の MoE、1M、テキスト・画像・音声・動画入力。BF16／NVFP4 で公開、独自ライセンス。" },
-      { name: "Llama（オープン）", detail: "オープンウェイトの土台として継続。自前ホスティングのコスト効率は引き続き高い。" },
+      { name: "Muse Ember（軽量）", detail: "AA Intelligence Index 36、出力 $0.50/Mtok。Haiku 5.5（37）と同じ価格帯。" },
+      { name: "Llama（オープン）", detail: "旧来のオープンウェイト系列として継続。自前ホスティングのコスト効率は引き続き高い。" },
     ],
     practitionerNote:
       "自前で動かせる大型モデルが欲しいなら、Muse Spark Open はいまいちばん現実的な候補の一つになった。ただ 700GB 級の VRAM が前提なので、多くのチームにとってはまだ遠い。クローズドの Muse Wonder は、総合力では Claude・GPT・Gemini に一段譲ると考えておくほうがよさそうだ。",
@@ -290,7 +291,7 @@ export const models: Model[] = [
       "自前ホスティングの推論ワークロード",
       "効率的なアーキテクチャの研究・実験",
     ],
-    competitors: ["llama", "mistral"],
+    competitors: ["muse", "mistral"],
     benchmarks: [
       { name: "V4.1 Flash 1017（2026-10-17）", detail: "AA Intelligence Index 32、出力 $0.60/Mtok、1M コンテキスト。" },
       { name: "V4.1 Pro／V5", detail: "V4.1 Pro は予告のみで未公開。V5 は公式発表なし。" },
@@ -338,7 +339,7 @@ export const models: Model[] = [
       "コスト効率のよい汎用アシスタント",
       "商用フォールバックを備えたオープンウェイトのカスタマイズ",
     ],
-    competitors: ["llama", "deepseek"],
+    competitors: ["muse", "deepseek"],
     benchmarks: [
       { name: "Mistral Large 4", detail: "総約1T・アクティブ約49B の MoE、1M、マルチモーダル入力。10/29 オープンウェイト公開、11/5 GA。" },
       { name: "Terminal-Bench 4.0（Mistral 公表）", detail: "GLM-5.3 と同点、タスクあたりトークン 47%減。" },
@@ -386,7 +387,7 @@ export const models: Model[] = [
       "オンプレ・自前ホスティングの開発ワークロード",
       "長大なコードベースの解析・リファクタリング",
     ],
-    competitors: ["deepseek", "llama", "gpt"],
+    competitors: ["deepseek", "muse", "gpt"],
     benchmarks: [
       { name: "SWE-bench Pro", detail: "62.1%（GPT-5.5 58.6%・前世代 GLM-5.1 58.4% を上回る）。Verified は未掲載。" },
       { name: "FrontierSWE / MCP-Atlas", detail: "74.4 / 77.0 でいずれも GPT-5.5 超え。" },
@@ -434,7 +435,7 @@ export const models: Model[] = [
       "コスト重視の自前ホスティング開発ワークロード",
       "画像・動画を含む開発タスク（UI検証など）",
     ],
-    competitors: ["glm", "deepseek", "llama"],
+    competitors: ["glm", "deepseek", "muse"],
     benchmarks: [
       { name: "AA Intelligence Index（K3.1 Pro）", detail: "47 でオープンウェイト首位（11月集計）。K3 は v4.2 で 50。" },
       { name: "K3.1 Pro（2026-10-23）", detail: "K3 の追加学習版。1M コンテキスト、マルチモーダル入力。11/6 に独自ライセンスで重み公開。" },

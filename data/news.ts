@@ -13,6 +13,15 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-11-28",
+    title: "Meta の Muse を独立した比較対象に——「Muse / Llama」から「Muse」へ",
+    summary:
+      "Meta のフロンティアの本命が Llama から Muse 系列に移ったことを受け、系列名を『Muse / Llama』から『Muse』に改め、Claude・GPT・Gemini の比較相手にも Muse を加えた。ベンチマーク表には、クローズドの Muse Wonder に加えて、オープンウェイトの Muse Spark Open（総816B・アクティブ42B）の行を新設した。独立集計の総合指数は Muse Wonder 44、軽量の Muse Ember 36 で、先頭集団（62〜65）とはまだ距離があるが、オープンとクローズドの両方に大型モデルを持つ唯一の米国勢として並べて見る価値はあると考えた。旧アドレス /models/llama は /models/muse に転送される。",
+    category: "research",
+    companySlugs: ["meta-ai"],
+    modelSlugs: ["muse", "claude", "gpt", "gemini"],
+  },
+  {
     date: "2026-11-25",
     title: "11月の再評価：首位は Claude のまま、ただし三つ巴へ。Google が 84→92 と最大の上方修正",
     summary:
@@ -98,7 +107,7 @@ export const news: NewsItem[] = [
       "Meta が 10/12 に新旗艦 Muse Wonder と上位の Muse Wonder Full（いずれもクローズド）を公開し、10/15 には Muse Spark を Muse Spark Open（総816B・アクティブ42B、1M、テキスト・画像・音声・動画入力、独自の Muse Model License）としてオープンウェイト化した。最上位はクローズド、一世代下をオープンに、という二段構えがはっきりした。Meta は AA Index v4.3 で Wonder 52／Wonder Full 56 と公表したが、11月時点の集計では Muse Wonder は 44 に留まり、先頭集団（61〜65）とは約20ポイント離れている。9月に Muse Spark 1.3 のコーディング実測を重く見て 85→91 とした評価はやや前のめりだったと判断し、87 に修正した。",
     category: "company",
     companySlugs: ["meta-ai"],
-    modelSlugs: ["llama"],
+    modelSlugs: ["muse"],
     source: "Meta 公表／PyTorch・Hugging Face／Artificial Analysis",
   },
   {
@@ -128,7 +137,7 @@ export const news: NewsItem[] = [
       "Meta が 9/2 に公開した Muse Spark 1.3 は、DeepSWE 1.1 75.4%・Terminal-Bench 2.1 88.8%・長文脈想起 98.5%（1Mコンテキスト）を記録し、Artificial Analysis の観測ではエージェント型コーディングで GPT-6 Astra を上回った。前版比でツール呼び出し 約20%減・トークン 約25%減と効率も改善。注目すべきはこれが「クローズド」である点で、オープンウェイト版は『ロードマップ上』とされるが日付もライセンスも未公表。オープンの盟主だった Meta がフロンティアの本命を非公開にしたことを受け、当サイトの陣営分類で Meta を『欧米オープン』から『クローズド・フロンティア』へ移し、残る『欧州オープン』は Mistral のみとした。Meta のモデル性能は 85→91 に上方修正。",
     category: "company",
     companySlugs: ["meta-ai", "openai", "mistral"],
-    modelSlugs: ["llama", "gpt"],
+    modelSlugs: ["muse", "gpt"],
     source: "Meta AI Research／Artificial Analysis／MarkTechPost",
   },
   {
@@ -385,7 +394,7 @@ export const news: NewsItem[] = [
       "ローカル・オンプレ・ファインチューニングの起点としてLlamaの存在感が一段と拡大。クローズドとの性能差は残るが、エコシステムの重力は増している。",
     category: "model",
     companySlugs: ["meta-ai"],
-    modelSlugs: ["llama"],
+    modelSlugs: ["muse"],
   },
   {
     date: "2026-05-18",

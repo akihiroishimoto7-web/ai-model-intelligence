@@ -202,7 +202,7 @@ export default function BenchmarksPage() {
           >
             llm-stats.com
           </a>
-          、一致セルは公式LBと突き合わせ済み）。SWE-bench Verified 未掲載のモデル（GPT-6.2 Astra・Gemini 4 Neon・Muse Wonder・Mistral Large 4・GLM-5.3・Kimi K3.1 Pro・Grok 4.7）は「推定」と表示し、編集部推定にフォールバックしています。新世代の Verified 掲載が追いついていないため、行のモデル名と別モデルの値が混ざらないよう、前世代の値は注記にだけ残しています。例外は Claude 行で、比較の基準点として Fable 5 の 95.0% を残しています。これは
+          、一致セルは公式LBと突き合わせ済み）。SWE-bench Verified 未掲載のモデル（GPT-6.2 Astra・Gemini 4 Neon・Muse Wonder・Muse Spark Open・Mistral Large 4・GLM-5.3・Kimi K3.1 Pro・Grok 4.7）は「推定」と表示し、編集部推定にフォールバックしています。新世代の Verified 掲載が追いついていないため、行のモデル名と別モデルの値が混ざらないよう、前世代の値は注記にだけ残しています。例外は Claude 行で、比較の基準点として Fable 5 の 95.0% を残しています。これは
           <span className="text-ink">第三者リーダーボード値</span>
           で、Anthropic 自身は Fable 系の Verified を公表していません（出典:{" "}
           <a
