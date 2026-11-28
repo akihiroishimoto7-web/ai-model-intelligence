@@ -115,6 +115,10 @@ rework:
 Planned future integrations (see `/methodology`): public-benchmark feeds, API
 pricing, latency telemetry, adoption signals, and ecosystem metrics.
 
+## Vercel の Hobby プランについて（運用メモ）
+
+Vercel の Hobby プランでは、**非公開リポジトリの場合、アカウント所有者以外（Claude などの GitHub App を含む）が `main` に入れた変更は本番デプロイが「Blocked」になります**。画面の Redeploy でも解除できません。このリポジトリは 2026-11-28 に公開へ切り替え、この制限を外しています。再び非公開に戻す場合は、所有者自身が `main` に push するか、Pro プランが必要です。
+
 ## Deploy to Vercel
 
 Import the repository in Vercel; the framework preset (Next.js) requires no extra
@@ -123,5 +127,3 @@ configuration. The site is fully static and has no environment variables.
 ---
 
 Independent project. Scores are estimates and subject to revision.
-
-
