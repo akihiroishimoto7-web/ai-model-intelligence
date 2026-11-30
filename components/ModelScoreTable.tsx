@@ -24,10 +24,10 @@ export function ModelScoreTable({ models, columns }: Props) {
   return (
     <div className="panel overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px] text-sm">
+        <table className="w-full min-w-[760px] text-sm [&_th]:whitespace-nowrap">
           <thead>
             <tr className="border-b border-line bg-canvas-mist/60 text-left">
-              <th className="px-5 py-3.5 font-medium text-ink-muted">モデル系列</th>
+              <th className="sticky left-0 z-10 bg-canvas-mist px-4 py-3.5 font-medium text-ink-muted sm:px-5">モデル系列</th>
               <th className="px-3 py-3.5 text-right font-medium text-ink-muted">
                 スコア
               </th>
@@ -49,9 +49,9 @@ export function ModelScoreTable({ models, columns }: Props) {
               return (
                 <tr
                   key={model.slug}
-                  className="border-b border-line/70 transition-colors last:border-0 hover:bg-canvas-mist/50"
+                  className="border-b border-line/70 transition-colors last:border-0 hover:bg-canvas-mist/50 [&:hover>td:first-child]:bg-canvas-mist"
                 >
-                  <td className="px-5 py-3.5">
+                  <td className="sticky left-0 z-10 min-w-[9.5rem] bg-paper px-4 py-3.5 sm:px-5">
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         href={`/models/${model.slug}`}

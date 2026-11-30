@@ -30,14 +30,9 @@ export function CompanyScoreCard({ company, rank }: Props) {
           <span className="mono-num mt-0.5 w-6 text-sm font-semibold text-ink-faint">
             {String(rank).padStart(2, "0")}
           </span>
-          <div>
-            <h3 className="text-[17px] font-semibold tracking-tightish text-ink group-hover:text-accent">
-              {company.name}
-            </h3>
-            <p className="mt-1 max-w-md text-[13px] leading-relaxed text-ink-muted">
-              {company.tagline}
-            </p>
-          </div>
+          <h3 className="text-[17px] font-semibold tracking-tightish text-ink group-hover:text-accent">
+            {company.name}
+          </h3>
         </div>
         <div className="flex flex-col items-end gap-1.5">
           <div
@@ -51,8 +46,13 @@ export function CompanyScoreCard({ company, rank }: Props) {
         </div>
       </div>
 
+      {/* 説明文はバッジと横に並べず全幅に置く（スマホで押し縮められないように） */}
+      <p className="mt-2 max-w-md pl-[38px] text-[13px] leading-relaxed text-ink-muted">
+        {company.tagline}
+      </p>
+
       {/* score chips */}
-      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-ink-faint">
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 pl-[38px] text-xs text-ink-faint sm:mt-5 sm:pl-0">
         <span>
           性能{" "}
           <span className="mono-num text-ink-muted">
@@ -85,8 +85,8 @@ export function CompanyScoreCard({ company, rank }: Props) {
         </span>
       </div>
 
-      {/* evidence */}
-      <div className="mt-4 border-t border-line pt-3.5">
+      {/* evidence（詳細は企業ページにもあるため、スマホでは省く） */}
+      <div className="mt-4 hidden border-t border-line pt-3.5 sm:block">
         <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
           Evidence
         </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { ChartScroller } from "./ChartScroller";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 export interface TrendSeries {
@@ -264,10 +265,11 @@ export function CapabilityTrend({ dates, series, events }: Props) {
           </span>
         </div>
 
+        <ChartScroller minWidth={720}>
         <svg
           viewBox={`0 0 ${W} ${H}`}
           width="100%"
-          className="block touch-pan-y select-none"
+          className="block select-none"
           role="img"
           aria-label={`モデル性能の推移（${md(dates[0])}〜${md(dates[lastIdx])}）。${highlight
             .map((s) => `${s.name} ${firstValue(s.values)}→${lastValue(s.values)}`)
@@ -468,7 +470,7 @@ export function CapabilityTrend({ dates, series, events }: Props) {
             className="pointer-events-none absolute z-10 min-w-[170px] rounded-lg border border-line bg-paper/95 px-3 py-2 text-xs shadow-card-hover backdrop-blur"
             style={{
               left: `calc(${(x(hoverIdx) / W) * 100}% + ${hoverIdx === lastIdx ? "-12px" : "12px"})`,
-              top: "56px",
+              top: "8px",
               transform: hoverIdx === lastIdx ? "translateX(-100%)" : "none",
             }}
           >
@@ -490,6 +492,7 @@ export function CapabilityTrend({ dates, series, events }: Props) {
             ))}
           </div>
         )}
+        </ChartScroller>
 
         {/* 出来事の脚注 */}
         <ol className="mt-3 grid gap-x-6 gap-y-1.5 border-t border-line pt-3 text-xs text-ink-muted sm:grid-cols-2">
@@ -519,7 +522,7 @@ export function CapabilityTrend({ dates, series, events }: Props) {
             数値を表で見る
           </summary>
           <div className="mt-2 overflow-x-auto">
-            <table className="w-full min-w-[480px]">
+            <table className="w-full min-w-[480px] [&_th]:whitespace-nowrap">
               <thead>
                 <tr className="border-b border-line text-left text-ink-faint">
                   <th className="py-1.5 pr-3 font-medium">企業</th>

@@ -1,5 +1,6 @@
 import type { NewsItem, NewsCategory } from "@/data/types";
 import { NEWS_CATEGORY_LABEL } from "@/data/news";
+import Link from "next/link";
 import { formatDate } from "@/lib/site";
 
 function categoryTone(c: NewsCategory): string {
@@ -27,10 +28,12 @@ interface Props {
   limit?: number;
   /** true で日付・カテゴリーのみのコンパクト表示。 */
   compact?: boolean;
+  /** 本文を数行で切り、更新ページへの「全文」リンクを付ける（トップ・各社/モデルページ用）。 */
+  clamp?: boolean;
 }
 
 /** 更新履歴のタイムライン。トップ・更新ページ・各社/モデルページで共用。 */
-export function UpdatesTimeline({ items, limit, compact }: Props) {
+export function UpdatesTimeline({ items, limit, compact, clamp }: Props) {
   const shown = limit ? items.slice(0, limit) : items;
 
   if (shown.length === 0) {
@@ -73,9 +76,18 @@ export function UpdatesTimeline({ items, limit, compact }: Props) {
               {item.title}
             </h3>
             {!compact && (
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+              <p
+                className={`mt-1.5 text-sm leading-relaxed text-ink-muted ${
+                  clamp ? "line-clamp-4" : ""
+                }`}
+              >
                 {item.summary}
               </p>
+            )}
+            {!compact && clamp && (
+              <Link href="/updates" className="mt-1 inline-block text-xs text-accent hover:underline">
+                全文を読む →
+              </Link>
             )}
             {item.source && (
               <p className="mt-1 text-[11px] text-ink-faint">出典: {item.source}</p>

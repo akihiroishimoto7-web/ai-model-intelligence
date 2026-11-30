@@ -145,7 +145,7 @@ export function ResearchPanel() {
     <div className="space-y-3">
       <div className="panel overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1100px] text-sm">
+          <table className="w-full min-w-[1100px] text-sm [&_th]:whitespace-nowrap">
             <thead>
               <tr className="border-b border-line bg-canvas-mist/60 text-left">
                 <th className="px-5 py-3.5">
@@ -187,7 +187,7 @@ export function ResearchPanel() {
                       </Link>
                       <div className="text-xs text-ink-faint">{company?.name}</div>
                     </td>
-                    <td className="px-3 py-3.5 text-xs text-ink-muted">
+                    <td className="whitespace-nowrap px-3 py-3.5 text-xs text-ink-muted">
                       {WEIGHTS_LABEL[m.weights]}
                     </td>
                     <td className="mono-num px-3 py-3.5 text-right text-ink-muted">

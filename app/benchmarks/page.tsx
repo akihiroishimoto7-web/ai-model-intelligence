@@ -166,7 +166,7 @@ export default function BenchmarksPage() {
 
       {/* heatmap: all series × 8 model metrics */}
       <Reveal as="section">
-        <div className="mb-5 flex items-end justify-between">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
             <p className="label-eyebrow">指標ヒートマップ</p>
             <h2 className="mt-2 text-xl font-semibold tracking-tightish text-ink sm:text-2xl">
