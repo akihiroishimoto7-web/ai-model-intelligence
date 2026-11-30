@@ -145,7 +145,7 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
       <div className="panel overflow-hidden">
         <div className="overflow-x-auto">
           {view === "series" ? (
-            <table className="w-full min-w-[860px] text-sm">
+            <table className="w-full min-w-[860px] text-sm [&_th]:whitespace-nowrap">
               <thead>
                 <tr className="border-b border-line bg-canvas-mist/60 text-left">
                   <th className="px-5 py-3.5 font-medium text-ink-muted">
@@ -202,7 +202,7 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
               </tbody>
             </table>
           ) : (
-            <table className="w-full min-w-[1040px] text-sm">
+            <table className="w-full min-w-[1040px] text-sm [&_th]:whitespace-nowrap">
               <thead>
                 <tr className="border-b border-line bg-canvas-mist/60 text-left">
                   <th className="px-5 py-3.5 font-medium text-ink-muted">モデル</th>

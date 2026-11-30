@@ -440,7 +440,7 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
         <Reveal as="section">
           <p className="label-eyebrow mb-5">関連する更新</p>
           <div className="panel p-7">
-            <UpdatesTimeline items={relatedNews} limit={6} />
+            <UpdatesTimeline items={relatedNews} limit={6} clamp />
           </div>
         </Reveal>
       )}

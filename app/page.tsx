@@ -186,10 +186,10 @@ export default function HomePage() {
 
       {/* Frontier map — the signature graphic */}
       <Reveal as="section">
-        <div className="mb-7 flex items-end justify-between">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
             <p className="label-eyebrow">勢力図</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+            <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
               フロンティアまでの距離
             </h2>
           </div>
@@ -202,10 +202,10 @@ export default function HomePage() {
 
       {/* Capability trend — how the map moved */}
       <Reveal as="section">
-        <div className="mb-7 flex items-end justify-between">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
             <p className="label-eyebrow">勢力の推移</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+            <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
               5か月で、何が動いたか
             </h2>
           </div>
@@ -218,10 +218,10 @@ export default function HomePage() {
 
       {/* Positioning map (featured) */}
       <Reveal as="section">
-        <div className="mb-7 flex items-end justify-between">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
             <p className="label-eyebrow">ポジショニングマップ</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+            <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
               性能 × コスト効率
             </h2>
           </div>
@@ -234,31 +234,31 @@ export default function HomePage() {
 
       {/* Latest updates */}
       <Reveal as="section">
-        <div className="mb-7 flex items-end justify-between">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
             <p className="label-eyebrow">更新履歴</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+            <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
               最近の動向
             </h2>
           </div>
           <Link
             href="/updates"
-            className="text-sm font-medium text-accent hover:underline"
+            className="whitespace-nowrap text-sm font-medium text-accent hover:underline"
           >
             すべての更新を見る →
           </Link>
         </div>
         <div className="panel p-7 sm:p-9">
-          <UpdatesTimeline items={latestNews} />
+          <UpdatesTimeline items={latestNews} clamp />
         </div>
       </Reveal>
 
       {/* Company ranking */}
       <section>
-        <Reveal className="mb-7 flex items-end justify-between">
+        <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
             <p className="label-eyebrow">企業スコア</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+            <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
               企業 総合ランキング
             </h2>
           </div>
@@ -277,10 +277,10 @@ export default function HomePage() {
 
       {/* Heatmap */}
       <Reveal as="section">
-        <div className="mb-7 flex items-end justify-between">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
             <p className="label-eyebrow">指標ヒートマップ</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+            <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
               全企業 × 7指標
             </h2>
           </div>
@@ -299,16 +299,16 @@ export default function HomePage() {
 
       {/* Model comparison */}
       <Reveal as="section">
-        <div className="mb-7 flex items-end justify-between">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
             <p className="label-eyebrow">モデルスコア</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+            <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
               フラッグシップ モデル比較
             </h2>
           </div>
           <Link
             href="/benchmarks"
-            className="text-sm font-medium text-accent hover:underline"
+            className="whitespace-nowrap text-sm font-medium text-accent hover:underline"
           >
             ベンチマーク全体を見る →
           </Link>

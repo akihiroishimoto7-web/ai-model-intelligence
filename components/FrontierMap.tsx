@@ -1,5 +1,6 @@
 "use client";
 
+import { ChartScroller } from "./ChartScroller";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { campArcs, companyColor, type Camp } from "@/lib/colors";
@@ -159,10 +160,11 @@ export function FrontierMap({ nodes, axes }: Props) {
         </p>
       </div>
 
+      <ChartScroller minWidth={640} center>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         width="100%"
-        className="block touch-pan-y"
+        className="block"
         role="img"
         aria-label="勢力図: 中心に近いほど総合スコアが高い。角度は陣営を示す。"
       >
@@ -401,6 +403,7 @@ export function FrontierMap({ nodes, axes }: Props) {
           <div className="text-ink-muted">{hovered.node.modelLabel}</div>
         </div>
       )}
+      </ChartScroller>
 
       <p className="mt-2 text-[11px] leading-relaxed text-ink-faint">
         中心＝フロンティア。

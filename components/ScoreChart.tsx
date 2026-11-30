@@ -10,6 +10,8 @@ interface ScoreChartProps {
   max?: number;
 }
 
+const PAD_X = 52;
+
 // Pure-SVG radar chart. No external dependencies, no animation —
 // deterministic server-rendered output suitable for a research dashboard.
 export function ScoreChart({ axes, size = 320, max = 100 }: ScoreChartProps) {
@@ -35,7 +37,8 @@ export function ScoreChart({ axes, size = 320, max = 100 }: ScoreChartProps) {
 
   return (
     <svg
-      viewBox={`0 0 ${size} ${size}`}
+      // 左右の項目名（「コスト効率」など）が端で切れないよう、横に余白を足す。
+      viewBox={`${-PAD_X} 0 ${size + PAD_X * 2} ${size}`}
       width="100%"
       className="mx-auto block max-w-[360px]"
       role="img"

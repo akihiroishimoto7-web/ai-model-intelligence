@@ -1,5 +1,6 @@
 "use client";
 
+import { ChartScroller } from "./ChartScroller";
 import { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { MODEL_METRICS } from "@/data/metrics";
@@ -186,11 +187,11 @@ export function PositioningMap({
         </p>
       </div>
 
-      <div className="relative">
+      <ChartScroller minWidth={640} center>
         <svg
           viewBox={`0 0 ${W} ${H}`}
           width="100%"
-          className="block touch-pan-y"
+          className="block"
           role="img"
           aria-label={`ポジショニングマップ: ${axisLabel(yKey)} 対 ${axisLabel(xKey)}`}
         >
@@ -336,7 +337,7 @@ export function PositioningMap({
             </div>
           </div>
         )}
-      </div>
+      </ChartScroller>
 
       {/* legend */}
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line pt-3.5">
