@@ -204,6 +204,8 @@ export interface NewsItem {
   modelSlugs?: string[];
   /** 出典ラベル（任意）。 */
   source?: string;
+  /** 出典の個別URL（任意）。指定すると更新履歴で一次情報へのリンクとして表示する。 */
+  sourceLinks?: Source[];
 }
 
 /** 能力ハイライト（特定の強みを競合と横棒で比べるパネル）の1指標。 */

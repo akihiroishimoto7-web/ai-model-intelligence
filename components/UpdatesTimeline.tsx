@@ -92,6 +92,27 @@ export function UpdatesTimeline({ items, limit, compact, clamp }: Props) {
             {item.source && (
               <p className="mt-1 text-[11px] text-ink-faint">出典: {item.source}</p>
             )}
+            {item.sourceLinks && item.sourceLinks.length > 0 && (
+              <p className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px]">
+                {item.sourceLinks.map((l) =>
+                  l.url ? (
+                    <a
+                      key={l.url}
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:underline"
+                    >
+                      {l.label} ↗
+                    </a>
+                  ) : (
+                    <span key={l.label} className="text-ink-faint">
+                      {l.label}
+                    </span>
+                  )
+                )}
+              </p>
+            )}
           </div>
         </li>
       ))}
