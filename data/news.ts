@@ -13,6 +13,55 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-12-07",
+    title: "リーマン予想の証明が発表され、形式検証が進んでいる——スコアは据え置き",
+    summary:
+      "11/20 に Anthropic の数学者 Levent Alpöge 氏が、Claude とともに見つけたリーマン予想と一般化リーマン予想の証明を発表した。Lean で形式化された証明（17万5千ファイル余り）が公開され、11/25 には、より短い Lean 証明も出ている。Michael Rubinstein 氏は元の証明のコンパイル・公理の確認・独立カーネルでの検査が問題なく完了したと報告し（11/21）、短縮版も 11/26 の検査に合格した。ただし確認されたのは Lean の証明が通り、定理の文が一致するところまでで、解説文は作業中、数学者による内容の審査も続いている。同じ日に、人間だけで書かれた別の証明の主張も出ている。Anthropic 自身の成果であり、確定した事実としては扱わず、本サイトのスコアには反映しない。11/25 の再評価には入っていなかったため、今回あらためて記録する。",
+    category: "research",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "Alpöge 氏の発表／Rubinstein 氏の検証整理／Nature",
+    sourceLinks: [
+      { label: "発表（Alpöge 氏）", url: "https://alpo.ge/remark.pdf" },
+      { label: "検証状況の整理（Rubinstein 氏）", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" },
+      { label: "短縮版の Lean 証明", url: "https://github.com/lsernau/grh-lean" },
+      { label: "Nature の報道", url: "https://www.nature.com/articles/d41586-026-03812-7" },
+    ],
+  },
+  {
+    date: "2026-12-07",
+    title: "エルデシュ問題が、AI の数学力を測る定番の試験場に——OpenAI の成果と FrontierMath Erdős",
+    summary:
+      "OpenAI は 5/20、未公開の社内モデルがエルデシュの単位距離予想の反例を見つけたと発表し、8/1 にも、未公開の Astra による10件の数学・計算理論の進展（エルデシュ問題の解決を含む）を公表した。Epoch AI は 9/1、2026年8月時点で未解決の68問を Lean で検証する FrontierMath Erdős を公開している。いずれも一般公開前のモデルの成果、または測定の枠組みの公開で、公開モデルの点数とは別に記録した。モデル別の結果を確認できていないため、スコアは変更しない。",
+    category: "research",
+    companySlugs: ["openai"],
+    modelSlugs: ["gpt"],
+    source: "OpenAI 公表／Quanta Magazine／Epoch AI",
+    sourceLinks: [
+      { label: "OpenAI: Ten advances", url: "https://openai.com/index/ten-advances-in-mathematics/" },
+      { label: "Quanta Magazine", url: "https://www.quantamagazine.org/how-ai-tore-through-a-mathematical-community-20260803/" },
+      { label: "Epoch AI: FrontierMath Erdős", url: "https://epoch.ai/latest/announcing-frontiermath-erdos" },
+    ],
+  },
+  {
+    date: "2026-12-07",
+    title: "サイバー能力：AISI が GPT-6.2 Astra の全試行完遂を公表。Anthropic・OpenAI の公表値も併記",
+    summary:
+      "英国 AI Security Institute は 12/1、最難関の模擬サイバー環境 Zero Energy で、GPT-6.2 Astra が12回すべて、GPT-6 Astra が完了した11回すべてで完遂したと公表した（GPT-5.6 Sol は完遂なし、安全対策を外した状態での試験）。試験対象に Claude は含まれていない。開発元の公表では、Anthropic が Project Glasswing で Mythos Preview により1万件超の高・重大度の脆弱性を発見し（5/22）、OpenAI は Linux カーネルでの発見から修正案生成までの自動化を報告している（11/4、948件の権限昇格で検証と修正案生成まで）。独立評価の対象が片方の社に偏っているため、企業間の優劣はつけず、スコアも変更しない。能力の水準と提供上の制限だけを記録し、手法の詳細は扱わない。",
+    category: "safety",
+    companySlugs: ["openai", "anthropic"],
+    modelSlugs: ["gpt", "claude"],
+    source: "英国 AISI／Anthropic 公表／OpenAI 公表",
+    sourceLinks: [
+      {
+        label: "AISI の報告",
+        url: "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+      },
+      { label: "Anthropic: Glasswing 初期報告", url: "https://www.anthropic.com/news/glasswing-initial-update" },
+      { label: "OpenAI: A thousand fewer paths to root", url: "https://openai.com/index/a-thousand-fewer-paths-to-root/" },
+    ],
+  },
+  {
     date: "2026-11-28",
     title: "Meta の Muse を独立した比較対象に——エージェント能力は Claude 上位と肩を並べる",
     summary:

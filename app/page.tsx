@@ -31,6 +31,7 @@ import { companyColor } from "@/lib/colors";
 import { CountUp } from "@/components/CountUp";
 import { getCompany } from "@/data/companies";
 import { UpdatesTimeline } from "@/components/UpdatesTimeline";
+import { FrontierRecords } from "@/components/FrontierRecords";
 import { sortedNews } from "@/data/news";
 import { SITE, formatDate } from "@/lib/site";
 
@@ -251,6 +252,20 @@ export default function HomePage() {
         <div className="panel p-7 sm:p-9">
           <UpdatesTimeline items={latestNews} clamp />
         </div>
+      </Reveal>
+
+      {/* Frontier records — unsolved math and cybersecurity */}
+      <Reveal as="section">
+        <div id="frontiers" className="mb-7 scroll-mt-24">
+          <p className="label-eyebrow">到達点の記録</p>
+          <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+            未解決問題とサイバー
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">
+            点数では見えにくい到達点を、誰が確かめたかと一緒に記録します。ここに載せた内容は、企業スコアには反映していません。
+          </p>
+        </div>
+        <FrontierRecords />
       </Reveal>
 
       {/* Company ranking */}
