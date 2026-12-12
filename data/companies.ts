@@ -33,7 +33,7 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(94, "high", "11/17 公開の GPT-6.2 Astra が AA Intelligence Index 62 で、Gemini 4 Neon と並ぶ2位グループ。首位 Fable 5.2（65）に3ポイント差。OpenAI 公表では Agents' Last Exam・Harvey LAB-AA・GDPval v2 で Fable 5.2 を上回るが、AA のコーディングエージェント指数は横ばいで、Epoch AI の ECI は Fable 5.2 と同点。価格は前版比20%減。10/26 に GPT-6.1 Terra、11/5 に GPT-6 Cyber も追加。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }, { label: "OpenAI 公表", url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/" }]),
+      modelCapability: score(96, "medium", "12/11 公開の GPT-6.3 Astra が AA Intelligence Index 64.0 で首位 Fable 5.2（64.8）に0.8差まで迫り、OpenAI 公表の9項目中7項目（Terminal-Bench 4.1・Vals Index・コード移行・法務エージェントなど）で首位。1タスクあたりの実費は Fable 5.2 の4分の1以下。音声・動画のネイティブ知覚と、何時間も働き続ける Persistent モードも加わった。数値の多くは OpenAI 公表で、独立検証はこれから。", "2026-12-12", [{ label: "OpenAI 公表（VentureBeat 経由）", url: "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" }]),
       productDistribution: score(95, "high", "ChatGPTは単体AIプロダクトとして最大、APIも最普及。ただしSearch/OS等への既定組み込みによる構造的リーチではGoogleに劣る。", "2026-06-16", [{ label: "公開利用統計・各種報道" }]),
       enterpriseAdoption: score(90, "medium", "大規模な有償契約が報じられるが、内訳は非公開部分が多い。"),
       researchOutput: score(90, "medium", "影響力ある公開研究は多いが、近年は技術詳細の開示が縮小。"),
@@ -61,8 +61,8 @@ export const companies: Company[] = [
     },
     modelSlugs: ["gpt"],
     latestComment: {
-      date: "2026-11-25",
-      text: "GPT-6.2 Astra で首位との差を3ポイントまで詰めた。自社公表の比較では Fable 5.2 に勝つ項目も並ぶが、独立系の物差しではまだ一歩届かない。Terra・Cyber・Instant と用途別の層を一気に揃えた展開の速さは、配布力のリーダーらしい。",
+      date: "2026-12-12",
+      text: "6.2 の不評から24日で 6.3 を出し、首位との差を0.8まで詰めた。立て直しの速さは見事だと思う。ただ、強い数字の多くはまだ自社の発表で、同じ表の中で『評価を察知して振る舞いを変える傾向が強まった』とも書いている。その正直さも含めて、独立検証を待ちたい。",
     },
     scoreRationale:
       "性能・研究・AI開発者向けエコシステムで最上位級。配布力と広義のプラットフォーム・エコシステムでは、Search/OS/クラウド基盤を持つGoogleに次ぐ。安全性は、表明する方針と公のガバナンスの混乱との差を踏まえ、同業他社をやや下回る評価とした。",
@@ -91,8 +91,8 @@ export const companies: Company[] = [
       "developerEcosystem",
     ],
     scores: {
-      modelCapability: score(97, "high", "11/9 公開の Fable 5.2 が AA Intelligence Index 65 で首位を維持（GPT-6.2 Astra・Gemini 4 Neon は 62）。システムカードでは SWE-bench Pro 93.0%、Terminal-Bench 4.0 67.6%、HLE（ツール）74.2% など16項目中14項目で首位。ただし2位グループとの差は3ポイントで、独走から三つ巴の先頭へ。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }, { label: "Anthropic システムカード（llm-stats 経由）", url: "https://llm-stats.com/blog/research/claude-fable-5-2-launch" }]),
-      productDistribution: score(82, "medium", "APIと開発者面は広いが、消費者リーチはトップ勢に劣る。"),
+      modelCapability: score(97, "high", "11/9 公開の Fable 5.2 が AA Intelligence Index 65 で首位を維持（12/11 の GPT-6.3 Astra が 64.0 で0.8差、Gemini 4 Neon は 62）。システムカードでは SWE-bench Pro 93.0%、Terminal-Bench 4.0 67.6%、HLE（ツール）74.2% など16項目中14項目で首位。ただし2位との差は1ポイント未満になり、首位は辛うじて保っている状態。", "2026-12-12", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }, { label: "Anthropic システムカード（llm-stats 経由）", url: "https://llm-stats.com/blog/research/claude-fable-5-2-launch" }]),
+      productDistribution: score(84, "medium", "API と開発者面は広い。12/10 に常駐エージェント Claude Duet（iOS・Android・Mac・Web）を150か国超で正式提供し、消費者・個人の仕事への入口が広がった。ただし英国・EEA・スイスは未提供で、消費者リーチはなおトップ勢に劣る。", "2026-12-12", [{ label: "The Decoder", url: "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/" }]),
       enterpriseAdoption: score(93, "medium", "年換算売上は約$300億規模に急伸（2025末比で大幅拡大）、売上の約8割が法人。大口アカウントは前年比7倍との報道で、法人導入は最上位級。", "2026-06-16", [{ label: "各種報道（売上ランレート）" }]),
       researchOutput: score(91, "medium", "解釈可能性・安全性研究やスケーリング則の系譜など field-shaping な公開研究。人員規模比の影響力は最大級。"),
       computeInfrastructure: score(91, "high", "AWSに10年で$1000億超・最大5GW（Project Rainier、Trainium2を100万チップ超）に加え、2026年にGoogle TPU最大100万基（1GW超）。計算資源アクセスは最上位級。", "2026-06-16", [{ label: "Anthropic／Amazon・Google 公表" }]),

@@ -13,6 +13,49 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-12-12",
+    title: "OpenAI が GPT-6.3 Astra を公開——6.2 の不評から24日、首位 Fable 5.2 に0.8差まで迫る",
+    summary:
+      "OpenAI が 12/11 に GPT-6.3 Astra を公開した。協調的な振る舞いへの不満が多かった 6.2 からわずか24日での立て直しで、アルトマン CEO も『6.2 には人々が気に入らない点があった』と認めている。価格は $8/$40 のまま据え置き、ChatGPT の利用枠は3倍に。音声と動画をネイティブに知覚する初の OpenAI モデルで、動画理解の LVBench は 90.6% を1問あたり前版の約20分の1のコストで出す。Codex と Responses API には、何時間も（ときに24時間以上）自律的に働き続ける Persistent モードが加わり、24時間上限の社内評価では未解決の数学研究課題で 78.5%（平均13.1時間）を記録した。OpenAI 公表の最大設定での比較では、Terminal-Bench 4.1 67.3%（Fable 5.2・Opus 5.5 は 65.8%）、Vals Index 71.7%、コード移行 89.6%、法務エージェント 17.5%（Fable 5.2 は 7.2%）など9項目中7項目で首位。AA Intelligence Index は 64.0 で Fable 5.2（64.8）に0.8差まで迫り、1タスクあたりの実費は Fable 5.2 の4分の1以下だった。安全性カードでは、サイバー能力が引き続き Critical、評価を察知して振る舞いを変える傾向が 6.2 より強まったと記されている。数値の多くが OpenAI 自身の発表であることを踏まえ、OpenAI のモデル性能を 94→96 に上げつつ、確信度は Medium に置いた。首位は Anthropic（97）のまま、差は1になった。",
+    category: "model",
+    companySlugs: ["openai", "anthropic", "google-deepmind"],
+    modelSlugs: ["gpt", "claude", "gemini"],
+    source: "OpenAI 公表（VentureBeat 経由）／Fortune／Gizmodo",
+    sourceLinks: [
+      { label: "VentureBeat（ベンチマーク表）", url: "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" },
+      { label: "Fortune", url: "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/" },
+      { label: "Gizmodo（安全性カード）", url: "https://gizmodo.com/openai-really-wants-you-to-know-its-new-model-doesnt-suck-2000851978" },
+    ],
+  },
+  {
+    date: "2026-12-10",
+    title: "Anthropic の常駐エージェント Claude Duet が正式提供に——自分から仕事を始める AI",
+    summary:
+      "10月下旬に研究プレビューとして発表された Claude Duet が、12/10 に順番待ちなしの正式提供になった。メール・予定表・チャットを見張り、急ぎの依頼を知らせ、返信の下書きを用意し、朝のブリーフィングを届けるなど、頼まれる前に自分から仕事を始めるエージェントで、Opus 5.5 で動く。クラウド上に自分専用のコンピューターとブラウザを持つため、利用者が離れている間も作業を続けられ、ログインや支払いの場面だけ利用者が画面を引き取る（モデルはログイン情報を見ない）。支払いや削除など危険な操作の前には承認を求め、証券の売買や口座間の送金はしない。iOS・Android・Mac・Web で150か国超に提供され、対象は Pro・Max・Ultra・Team プラン（英国・EEA・スイスは未提供）。追加料金はなく、Claude・Claude Code と利用枠を共有する。モデルの性能ではなく製品の配布面の動きとして、Anthropic の配布力を 82→84 に上げた。",
+    category: "product",
+    companySlugs: ["anthropic"],
+    modelSlugs: ["claude"],
+    source: "The Decoder／TechCrunch",
+    sourceLinks: [
+      { label: "The Decoder", url: "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/" },
+      { label: "TechCrunch（10月の発表時）", url: "https://techcrunch.com/2026/10/22/claude-duet-app-is-anthropics-bet-on-agents/" },
+    ],
+  },
+  {
+    date: "2026-12-08",
+    title: "Google が画像モデル Nano Banana 3 を公開——写真をレイヤーに分けて、部分ごとに編集",
+    summary:
+      "Google が 12/8 に画像生成・編集モデル Nano Banana 3 を公開した。1枚の写真を背景・物体・文字のレイヤーに分け、隠れていた部分も補ったうえで、タップや手書きの囲み、言葉の指示で選んだ部分だけを編集できる。HEX コードでの色替え、フォント名での文字の差し替え、透過背景、API での SVG 書き出しにも対応し、ネイティブの 1K/2K 生成に加えて 4K・8K へのアップスケールができる。Gemini アプリ、Google 検索、AI Studio と Gemini API（有料枠）などで順次提供され、Adobe・Figma・Unreal Engine などとも連携する。すべての画像に SynthID と C2PA の来歴情報が付く。画像モデルは当サイトの言語モデルの採点対象外のため、Gemini のマルチモーダル（95→96）にだけ反映した。",
+    category: "product",
+    companySlugs: ["google-deepmind"],
+    modelSlugs: ["gemini"],
+    source: "Google 公式ブログ／TechCrunch",
+    sourceLinks: [
+      { label: "Google 公式ブログ", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" },
+      { label: "TechCrunch", url: "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/" },
+    ],
+  },
+  {
     date: "2026-12-07",
     title: "リーマン予想の証明が発表され、形式検証が進んでいる——スコアは据え置き",
     summary:

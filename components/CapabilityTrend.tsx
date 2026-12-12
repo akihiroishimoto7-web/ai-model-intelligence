@@ -168,8 +168,11 @@ export function CapabilityTrend({ dates, series, events }: Props) {
       })
       .filter((r): r is { s: TrendSeries; last: number; prev: number; delta: number } => r !== null);
     const leader = [...rows].sort((a, b) => b.last - a.last)[0];
-    const rise = [...rows].sort((a, b) => b.delta - a.delta)[0];
-    const drop = [...rows].sort((a, b) => a.delta - b.delta)[0];
+    // 動きのない区間では「±0 の企業」を出さず、該当なしとして扱う。
+    const riseTop = [...rows].sort((a, b) => b.delta - a.delta)[0];
+    const dropTop = [...rows].sort((a, b) => a.delta - b.delta)[0];
+    const rise = riseTop && riseTop.delta > 0 ? riseTop : null;
+    const drop = dropTop && dropTop.delta < 0 ? dropTop : null;
     return { leader, rise, drop };
   }, [series, lastIdx]);
 
@@ -211,14 +214,14 @@ export function CapabilityTrend({ dates, series, events }: Props) {
           {
             label: `直近の最大上昇（${md(dates[lastIdx - 1])}→${md(dates[lastIdx])}）`,
             row: tiles.rise,
-            big: fmtDelta(tiles.rise.delta),
-            sub: `${tiles.rise.prev} → ${tiles.rise.last}`,
+            big: tiles.rise ? fmtDelta(tiles.rise.delta) : "—",
+            sub: tiles.rise ? `${tiles.rise.prev} → ${tiles.rise.last}` : "上昇した企業はなし",
           },
           {
             label: `直近の最大下落（${md(dates[lastIdx - 1])}→${md(dates[lastIdx])}）`,
             row: tiles.drop,
-            big: fmtDelta(tiles.drop.delta),
-            sub: `${tiles.drop.prev} → ${tiles.drop.last}`,
+            big: tiles.drop ? fmtDelta(tiles.drop.delta) : "—",
+            sub: tiles.drop ? `${tiles.drop.prev} → ${tiles.drop.last}` : "下落した企業はなし",
           },
         ].map((t) => (
           <div key={t.label} className="panel px-5 py-4">
@@ -227,12 +230,18 @@ export function CapabilityTrend({ dates, series, events }: Props) {
             </p>
             <div className="mt-2 flex items-baseline justify-between gap-3">
               <span className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: t.row.s.color ?? CONTEXT }}
-                  aria-hidden
-                />
-                {t.row.s.name}
+                {t.row ? (
+                  <>
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: t.row.s.color ?? CONTEXT }}
+                      aria-hidden
+                    />
+                    {t.row.s.name}
+                  </>
+                ) : (
+                  <span className="font-normal text-ink-faint">変動なし</span>
+                )}
               </span>
               <span className="font-display text-3xl text-ink">{t.big}</span>
             </div>
