@@ -45,16 +45,16 @@ export const benchmarkRows: BenchmarkRow[] = [
     lastUpdated: "2026-11-25",
   },
   {
-    model: "GPT-6.2 Astra",
+    model: "GPT-6.3 Astra",
     seriesSlug: "gpt",
     companySlug: "openai",
-    scores: { reasoning: 94, coding: 93, multimodal: 94, longContext: 92, toolUse: 94, costEfficiency: 79 },
+    scores: { reasoning: 95, coding: 94, multimodal: 96, longContext: 92, toolUse: 95, costEfficiency: 86 },
     // GPT-6 系は SWE-bench Verified 未掲載。前世代 GPT-5.5 の 82.6% は掲載済み。
     coding: { ...SWE, value: null, confidence: "low" },
     source: "編集部推定（コーディング除く）",
     confidence: "medium",
-    notes: "11/17 公開。AA Intelligence Index 62 で2位グループ。$8/$40（前版比20%減）。コーディングエージェント指数は前版から横ばい。Verified 未掲載のため推定表示（前世代 GPT-5.5 は 82.6%）。",
-    lastUpdated: "2026-11-25",
+    notes: "12/11 公開。OpenAI 公表で AA Index 64.0（Fable 5.2 64.8）、Terminal-Bench 4.1 67.3%（首位）、Vals Index 71.7%。音声・動画をネイティブ知覚、Persistent モード。$8/$40 据え置き。Verified 未掲載のため推定表示。",
+    lastUpdated: "2026-12-12",
   },
   {
     model: "DeepSeek V4 Pro Max",
