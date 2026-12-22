@@ -24,23 +24,16 @@ interface Props {
   rowHeader?: string;
 }
 
-// 値(0–100)を青の逐次スケールに写す。研究ダッシュボード調で、煽らない。
-function cellStyle(value: number): React.CSSProperties {
-  const t = Math.max(0, Math.min(1, (value - 50) / 50)); // 50→0, 100→1
-  const alpha = 0.06 + t * 0.85;
-  return { backgroundColor: `rgba(188,90,56,${alpha.toFixed(3)})` }; // clay
+// 値(0–100)を藍の濃淡に写す。研究ダッシュボード調で、煽らない。
+export function cellStyle(value: number): React.CSSProperties {
+  const t = Math.max(0, Math.min(1, (value - 55) / 45));
+  return { backgroundColor: `color-mix(in oklab, #1D2B85 ${Math.round(4 + Math.pow(t, 1.7) * 92)}%, #FFFFFF)` };
 }
 
 function cellText(value: number): string {
   // 濃いセルは反転テキスト、薄いセルは通常テキスト。
-  return value >= 84 ? "text-paper" : "text-ink";
+  return value >= 82 ? "text-paper" : "text-ink";
 }
-
-const confDot: Record<Confidence, string> = {
-  high: "bg-emerald-500",
-  medium: "bg-amber-500",
-  low: "bg-ink-faint/50",
-};
 
 /**
  * スコア行列を1枚で俯瞰するヒートマップ。
@@ -82,7 +75,7 @@ export function ScoreHeatmap({ columns, columnTitles, rows, rowHeader = "" }: Pr
                     <span className="text-ink">{row.label}</span>
                   )}
                   {row.sublabel && (
-                    <span className="block text-[11px] font-normal text-ink-faint">
+                    <span className="block text-[12px] font-normal text-ink-faint">
                       {row.sublabel}
                     </span>
                   )}
@@ -99,19 +92,12 @@ export function ScoreHeatmap({ columns, columnTitles, rows, rowHeader = "" }: Pr
                     className="px-2.5 py-2.5 text-center"
                   >
                     <span
-                      className={`mono-num text-[13px] font-semibold ${cellText(
+                      className={`mono-num text-[16px] font-semibold ${cellText(
                         cell.value
                       )}`}
                     >
                       {cell.value}
                     </span>
-                    {cell.confidence && (
-                      <span
-                        className={`mx-auto mt-1 block h-1 w-1 rounded-full ${
-                          confDot[cell.confidence]
-                        }`}
-                      />
-                    )}
                   </td>
                 ))}
               </tr>

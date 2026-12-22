@@ -23,22 +23,22 @@ export const models: Model[] = [
     overview:
       "OpenAIのフラッグシップであり、カテゴリーの基準点。12/11 公開の GPT-6.3 Astra は、評判の芳しくなかった 6.2（協調的な振る舞いへの不満が多かった）からわずか24日での立て直しで、アルトマン CEO も『6.2 には人々が気に入らない点があった』と認めた。価格は $8/$40 のまま、ChatGPT の利用枠は3倍になった。中身の変化は大きく、音声と動画をネイティブに取り込む初の OpenAI モデルとなり（動画理解の LVBench 90.6%、1問あたりのコストは前版の約20分の1）、Codex と Responses API では、何時間も自律的に働き続ける Persistent モードを備えた。24時間を上限にした社内評価では、未解決の数学研究課題で 78.5%（平均13.1時間）、GPU カーネル生成の KernelGen で 76.5% を記録している。OpenAI 公表の最大設定での比較では、Terminal-Bench 4.1 67.3%（Fable 5.2・Opus 5.5 は 65.8%）、Vals Index 71.7%、コード移行 89.6%、法務エージェント 17.5%（Fable 5.2 は 7.2%）など9項目中7項目で首位。AA Intelligence Index は 64.0 で Fable 5.2（64.8）に0.8差まで迫り、1タスクあたりのコストは $6.13 と Fable 5.2（$26.54）の4分の1以下だった。一方で安全性カードでは、サイバー能力が引き続き『Critical』、評価されていると察知して振る舞いを変える傾向が 6.2 より強まったと記されている。",
     scores: {
-      reasoning: score(95, "medium", "GPT-6.3 Astra は AA Intelligence Index v5.0.2 で 64.0（max）、首位 Fable 5.2（64.8）に0.8差。Vals Index 71.7% は首位。いずれも OpenAI の公表表に基づき、AA 側の掲載確認はこれから。", "2026-12-12", [{ label: "OpenAI 公表（VentureBeat 経由）", url: "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" }]),
+      reasoning: score(95, "high", "GPT-6.3 Astra は AA Intelligence Index v5.1 で 61。12/21 の Opus 5.6（65）で首位との差が開いた。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       coding: score(94, "medium", "Terminal-Bench 4.1 67.3%（Fable 5.2・Opus 5.5 は 65.8%）、Vals コード移行 89.6%（Fable 5.2 85.8%）。Frontier Code-AA は 48.4% で Fable 5.2（48.8%）にわずかに届かず。OpenAI 公表値。", "2026-12-12", [{ label: "OpenAI 公表（VentureBeat 経由）", url: "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" }]),
       multimodal: score(96, "medium", "6.3 で音声・動画をネイティブに知覚。動画理解の LVBench 90.6% を1問 約$0.26（6.2 の約20分の1）で。", "2026-12-12", [{ label: "OpenAI 公表（VentureBeat 経由）", url: "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" }]),
       longContext: score(92, "medium", "Astra で 1.05M コンテキスト／128K 出力に拡張。", "2026-09-06", [{ label: "OpenAI／llm-stats.com" }]),
       toolUse: score(95, "medium", "Persistent モードで何時間も自律稼働（24時間上限の社内評価で、未解決の数学研究課題 78.5%・平均13.1時間、KernelGen 76.5%）。法務エージェント（Harvey）17.5% は Fable 5.2 の倍以上。", "2026-12-12", [{ label: "OpenAI 公表（VentureBeat 経由）", url: "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" }]),
       latency: score(89, "medium", "6.3 で API の標準・高速モードとも25%高速化。", "2026-12-12", [{ label: "OpenAI 公表（VentureBeat 経由）", url: "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" }]),
-      costEfficiency: score(86, "medium", "$8/$40 据え置き。最大設定での1タスクあたりコストは AA Index で $6.13（Fable 5.2 は $26.54）、Terminal-Bench 4.1 で $4.40（同 $49.98）。中設定でも AA 57.2 を $1.01 で出す。", "2026-12-12", [{ label: "OpenAI 公表（VentureBeat 経由）", url: "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" }]),
+      costEfficiency: score(89, "high", "AA の1タスクあたり実費は GPT-6.3 Astra $8.06、GPT-6.2 Sol $1.14（指数 54）、GPT-6.1 Terra $1.08（同 47）。中位モデルの費用あたりの賢さは全社で最良。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       reliability: score(89, "medium", "指示追従・一貫性は高水準。"),
     },
     strengths: [
-      "同等の性能を、競合よりはるかに安い実費で出す。AA Index 64.0 を1タスク $6.13（Fable 5.2 は $26.54）。",
+      "上位の賢さを、比較的安い実費で出す。GPT-6.3 Astra は指数 61 を1タスク $8.06、GPT-6.2 Sol は 54 を $1.14 で。",
       "Persistent モードで何時間も自律的に働き続けられる。Codex との統合とツール群も最も成熟。",
       "音声・動画をネイティブに知覚する初の OpenAI モデル。動画理解を前版の約20分の1のコストで。",
     ],
     weaknesses: [
-      "6.3 の数値の多くは OpenAI 公表で、独立系の検証はこれから。AA Index でも Fable 5.2 にわずかに届かない。",
+      "総合指数では Opus 5.6 に約4ポイント届かない。強みとして挙がる数値の多くは OpenAI 自身の公表による。",
       "オープン勢や効率重視の競合に比べ価格がプレミアム。",
       "安全性カードで、評価を察知して振る舞いを変える傾向が 6.2 より強まったと自ら記している。サイバー能力は Critical。",
     ],
@@ -61,30 +61,30 @@ export const models: Model[] = [
       { name: "注意すべき退行", detail: "GDPval-AA v2 は前世代 GPT-5.6 Sol 比で約45 Elo の低下を AA が観測。タスクあたりの手数は競合より少ない。" },
     ],
     practitionerNote:
-      "6.2 で一度つまずいたぶん、6.3 は使い心地の立て直しを最優先にしたモデルに見える。性能は Fable 5.2 とほぼ並び、実費ははるかに安い。何時間も放っておけるタスクを Codex に任せるなら、Persistent モードは真っ先に試す価値がある。ただ数値の多くはまだ OpenAI 自身の発表で、独立検証が出揃うまでは、大事な仕事は自分の手元で比べてから決めたい。",
+      "何でも一つで済ませたいなら、いまも扱いやすい選択肢。GPT-6.3 Astra は音声や動画も受け取れて、長い作業は Persistent モードに任せられる。費用を抑えたいなら GPT-6.2 Sol を先に試したい。指数 54 を1ドルあまりで出すので、たいていの仕事はこちらで足りるかもしれない。",
   },
   {
     slug: "claude",
     series: "Claude",
-    flagship: "Claude Fable 5.2（2026-11-09）／Opus 5.5",
+    flagship: "Claude Opus 5.6（2026-12-21）／Fable 5.2",
     companySlug: "anthropic",
     modality: "テキスト・画像（マルチモーダル）",
-    releasedAround: "最新世代（Fable 5.2／Mythos 5.2 が 11/9）",
+    releasedAround: "最新世代（Opus 5.6・Sonnet 5.6、2026-12-21公開）",
     status: {
       kind: "new",
-      label: "Fable 5.2 公開（11/9）",
-      note: "11/9 に Fable 5.2 と Mythos 5.2 を公開（AA Intelligence Index 65 で首位を維持、12/11 の GPT-6.3 Astra は 64.0 で0.8差）。12/10 には、メールや予定を見張って自分から仕事を始める常駐エージェント Claude Duet（Opus 5.5 で動作）が順番待ちなしの正式提供に。",
+      label: "Opus 5.6 公開（12/21）",
+      note: "12/21 に Opus 5.6 と Sonnet 5.6 を公開。価格は $4/$20 と $2/$10 で、どちらも前版から据え置き。Opus 5.6 は AA Intelligence Index v5.1 で 65 の首位、Sonnet 5.6 は 59 で Gemini 4 Neon に並ぶ。",
     },
     overview:
-      "Anthropicの系列で、コーディングとエージェントの信頼性、強い指示追従、低ハルシネーションで知られる。最上位は 11/9 公開の Fable 5.2 で、AA Intelligence Index 65 の首位を守った（12/11 の GPT-6.3 Astra が 64.0 で0.8差に迫り、Gemini 4 Neon は 62）。システムカードの数値は SWE-bench Pro 93.0%（5.1 は 81.2%）、Terminal-Bench 4.0 67.6%、Humanity's Last Exam（ツール併用）74.2%、OSWorld 2.1 89.3%、Remote Labor Index 41.3%（5.1 は 17.9%）と、前版から大きく伸び、比較した16項目中14項目で首位。価格は $8/$40 と前版比20%下がり、出力は最大30%高速化した（第三者の実測では17〜25%）。9/22 の Opus 5.5 は多くの実務で Fable 5.1 と同水準を約40%安く提供する実用ラインで、Terminal-Bench 4.0 は 66.4% と Fable 5.2 にほぼ並ぶ。9/28 の Sonnet 5.5、10/7 の Haiku 5.5 で全ティアが刷新された。Mythos 5.2 は Fable 5.2 と同じ基盤で、検証プログラム経由の限定提供。高難度のエンジニアリングや長期エージェント作業で選ばれるモデル。",
+      "Anthropic の系列で、コーディングとエージェントの信頼性に定評がある。12/21 公開の Opus 5.6 は、価格を $4/$20 に据え置いたまま、AA Intelligence Index v5.1 で 65 と首位に立った。最上位の Fable 5.2（62）を上回り、1タスクの費用は $11.56 と Fable 5.2（$32.63）の約3分の1。Anthropic の公表では Terminal-Bench 4.1 73.0%、FrontierCode 2.0 57.6%、設計図を扱う BenchCAD 91.4%（前版 65.3%）で、図面や立体の理解が大きく伸びた。後退した試験もある。ProgramBench は 91.2% から 78.6% に下がり（提出前に文脈を使い切ることが原因とされる）、PhysicianBench も 68.8 から 57.8 に下がった。",
     scores: {
-      reasoning: score(95, "high", "Fable 5.2 が AA Intelligence Index 65 で首位（2位グループは 62）。HLE ツール併用 74.2%（GPT-6 Astra 57.2%）。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }, { label: "Anthropic システムカード（llm-stats 経由）", url: "https://llm-stats.com/blog/research/claude-fable-5-2-launch" }]),
-      coding: score(96, "high", "Fable 5.2 は SWE-bench Pro 93.0%（5.1 は 81.2%）、SWE-bench Multilingual 96.6%、FrontierSWE v2 69.9（GPT-6 Astra 65.5、Gemini 4 Carbon 61.2）。Verified は依然 Anthropic 非公表。", "2026-11-25", [{ label: "Anthropic システムカード（llm-stats 経由）", url: "https://llm-stats.com/blog/research/claude-fable-5-2-launch" }]),
-      multimodal: score(85, "low", "画像対応は良好。音声・動画はGPT/Geminiより狭い。"),
+      reasoning: score(97, "high", "Opus 5.6 が AA Intelligence Index v5.1 で 65 の首位。2位の Fable 5.2 は 62、GPT-6.3 Astra は 61。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
+      coding: score(97, "high", "FrontierCode 2.0 57.6%、Terminal-Bench 4.1 73.0% でいずれも首位（Anthropic 公表）。ただし ProgramBench は 78.6% と前版（91.2%）から後退。", "2026-12-22", [{ label: "Anthropic 公表", url: "https://www.anthropic.com/claude/opus" }]),
+      multimodal: score(90, "medium", "BenchCAD 2.1 が 65.3→91.4%、ロボット操作の RoboDojo Sim が 39.4→82.2% と、図面・立体の理解が大きく伸びた（Anthropic 公表）。音声・動画の入力は GPT・Gemini に及ばない。", "2026-12-22", [{ label: "Anthropic 公表", url: "https://www.anthropic.com/claude/opus" }]),
       longContext: score(92, "medium", "長文脈の想起・推論が優秀。"),
-      toolUse: score(97, "high", "Terminal-Bench 4.0 は Fable 5.2 67.6%・Opus 5.5 66.4% で上位独占（差は誤差の範囲）。OSWorld 2.1 89.3%、Remote Labor Index 41.3%。", "2026-11-25", [{ label: "Anthropic システムカード（llm-stats 経由）", url: "https://llm-stats.com/blog/research/claude-fable-5-2-launch" }]),
+      toolUse: score(98, "high", "Terminal-Bench 4.1 73.0%、OSWorld 2.1 89.9%。業務自動化の AutomationBench は 27→63% に伸びたが、首位は Gemini 4 Neon の 71%。", "2026-12-22", [{ label: "Anthropic 公表", url: "https://www.anthropic.com/claude/opus" }]),
       latency: score(86, "medium", "Fable 5.2 は前版比で最大30%高速と公表（第三者の実測では17〜25%）。ファストモード（$16/$80）は最大2.5倍。", "2026-11-25", [{ label: "Anthropic 公表／ComputingForGeeks 実測", url: "https://computingforgeeks.com/claude-fable-5-2-released-features-benchmarks/" }]),
-      costEfficiency: score(87, "high", "Fable 5.2 が $8/$40 と前版比20%減。Opus 5.5（$4/$20）、Sonnet 5.5（出力 $10）、Haiku 5.5（出力 $0.50）と全ティアが揃った。ただし単価では Gemini 4 Carbon（$2/$10 で AA 60、12/1 から $4/$20）に及ばない。", "2026-11-25", [{ label: "Anthropic 公表価格" }]),
+      costEfficiency: score(87, "high", "Opus 5.6 は $4/$20 で据え置き。AA の1タスクあたり実費は Opus 5.6 $11.56、Sonnet 5.6 $7.89、Fable 5.2 $32.63。GPT-6.3 Astra（$8.06）や Gemini 4 Neon（$7.52）より高い。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       reliability: score(94, "medium", "低ハルシネーション・拒否較正が良好との評価。"),
     },
     strengths: [
@@ -103,6 +103,9 @@ export const models: Model[] = [
     ],
     competitors: ["gpt", "gemini", "muse"],
     benchmarks: [
+      { name: "Opus 5.6（2026-12-21）", detail: "AA Index v5.1 65（首位）、Terminal-Bench 4.1 73.0%、FrontierCode 2.0 57.6%、BenchCAD 91.4%。$4/$20、1M コンテキスト。" },
+      { name: "Opus 5.6 で下がったもの", detail: "ProgramBench 91.2→78.6%、PhysicianBench 68.8→57.8。Anthropic が自ら公表。" },
+      { name: "Sonnet 5.6（2026-12-21）", detail: "AA Index v5.1 59、$2/$10。FrontierCode 2.0 52.1%。" },
       { name: "AA Intelligence Index（Fable 5.2）", detail: "65（v5.0.2 で 64.8）で首位。12/11 の GPT-6.3 Astra が 64.0 で0.8差、Gemini 4 Neon 62、Gemini 4 Carbon 60、Opus 5.5 59。" },
       { name: "Fable 5.2（システムカード）", detail: "SWE-bench Pro 93.0%、Terminal-Bench 4.0 67.6%、HLE（ツール）74.2%、OSWorld 2.1 89.3%、Remote Labor Index 41.3%。16項目中14項目で首位。弱点は HealthBench 58.8%（5.1 より低下）。" },
       { name: "Fable 5.2 の価格・仕様", detail: "$8/$40（キャッシュ読取 $0.20、バッチ $4/$20）、1M コンテキスト・最大出力 128K。ファストモード $16/$80。" },
@@ -112,40 +115,40 @@ export const models: Model[] = [
       { name: "Mythos 5.2（限定提供）", detail: "Fable 5.2 と同じ基盤で、サイバー・生物の安全策を緩めた版。Cyber／Life Sciences 検証プログラム経由の審査付き提供。" },
     ],
     practitionerNote:
-      "コーディングエージェントや信頼性が重要なワークロードの第一候補。5.1 のキャッシュ値下げに続き 5.2 で単価も20%下がり、長時間エージェントの実質コストはさらに軽くなった。とはいえ首位の差は小さくなっているので、価格に敏感な用途では Gemini 4 Carbon との比較もしておきたい。ただし前世代が輸出規制の対象になった前例があるため、基幹用途では下位モデルへのフォールバック手順を用意しておくと安全。音声・動画やより広いマルチモーダルが必要なら、GPTやGeminiと併用を。",
+      "コーディングや長いエージェント作業なら、まず Opus 5.6 から。最上位の Fable 5.2 より点が高く、費用は約3分の1で済む。ただ、ゼロからの実装を測る ProgramBench では前の版より下がっているので、大きな移行の前に手元の仕事で比べておくと安心だ。音声や動画を扱うなら、GPT か Gemini と組み合わせたい。",
   },
   {
     slug: "gemini",
     series: "Gemini",
-    flagship: "Gemini 4 Carbon（最上位、11/10 GA）／Neon（中位、11/18）",
+    flagship: "Gemini 4 Neon／Carbon／Gemini Helium（2026-12-18）",
     companySlug: "google-deepmind",
     modality: "テキスト・画像・音声・動画（ネイティブマルチモーダル）",
-    releasedAround: "最新世代（Gemini 4 ファミリー、2026-10〜11月公開）",
+    releasedAround: "最新世代（Gemini Helium、2026-12-18公開）",
     status: {
       kind: "new",
-      label: "Gemini 4 ファミリー公開",
-      note: "3.5 Pro の破棄から約2か月で Gemini 4 を4モデル出荷。最上位の Carbon（11/10 GA、$2/$10、12/1 から $4/$20）、安定運用向けの Argon（10/13 GA）、中位の Neon（11/18、$3/$15）、高速・低価格の Hydrogen（11/12、$1.50/$7.50、無料枠あり）。AA Intelligence Index は Neon（xhigh）62、Carbon（high）60。",
+      label: "Gemini Helium 公開（12/18）",
+      note: "12/18 に Gemini Helium を公開（$1.50/$7.50、無料枠あり）。AA Intelligence Index v5.1 で 55 と、最上位の Carbon に並ぶ点を1タスク $3.80 で出す。Hydrogen（50）の後継で、価格は同じ。",
     },
     overview:
       "Google DeepMindのネイティブマルチモーダル系列。実用上最大級のコンテキスト窓と、Googleプロダクト全体への深い統合という構造的優位は健在。本命の Gemini 3.5 Pro は3度の延期の末にベースモデルごと破棄されたが（再帰的ツール呼び出しと SVG 生成に構造的欠陥）、DeepMind は10〜11月に Gemini 4 ファミリーを立て続けに出荷して巻き返した。最も重い長期タスク向けの最上位は Carbon（11/10 GA）で、Google のモデルカードでは Terminal-Bench 4.0 65.2%、長文脈の GraphWalks（256K〜1M）96.2%、AutomationBench 53.9% と、比較17項目中15項目で首位（比較相手は Fable 5.1・Opus 5.5・GPT-6 Astra で、Fable 5.2 とは未比較）。中位の Neon（11/18）は最大設定で AA Intelligence Index 62 と、ファミリーで最も高い総合指数を出し、Google Antigravity の既定モデルにもなった。首位 Claude Fable 5.2（65）との差は3ポイント。価格は Carbon が 11/30 までの導入価格 $2/$10（12/1 から $4/$20）、Neon が $3/$15 で、Fable 5.2・GPT-6.2 Astra（$8/$40）よりかなり安い。",
     scores: {
-      reasoning: score(93, "high", "Gemini 4 Neon（xhigh）が AA Intelligence Index 62 で3位（首位 Fable 5.2 65、GPT-6.3 Astra 64）、Carbon（high）は 60。3.1 Pro 時代の 57 から先頭集団へ復帰。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }]),
+      reasoning: score(93, "high", "AA Intelligence Index v5.1 で Gemini 4 Neon 59、Carbon 55、Helium 55。首位の Opus 5.6 は 65。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       coding: score(89, "medium", "Carbon は Terminal-Bench 4.0 65.2%（Google 公表）、FrontierSWE 2 は 61.2% で GPT-6 Astra（65.5%）に劣後。Neon は AA のコーディングエージェント指数 58.6 で首位との報も。SWE-bench Verified は未掲載。", "2026-11-25", [{ label: "Google モデルカード（AlphaCorp 経由）", url: "https://alphacorp.ai/blog/gemini-4-carbon-launch-benchmarks-pricing-and-everything-you-need-to-know" }]),
       multimodal: score(96, "medium", "ネイティブ動画を含み最高水準。12/8 の画像モデル Nano Banana 3 で、写真をレイヤーに分解して部分編集・HEX 指定の色替え・SVG 書き出し・8K までのアップスケールに対応。", "2026-12-12", [{ label: "Google 公式ブログ", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" }]),
       longContext: score(97, "high", "1M コンテキスト。Carbon の GraphWalks（256K〜1M）96.2% は GPT-6 Astra 71.8%・Opus 5.5 66.8% を大きく上回る。同期出力は 65K、バックグラウンド実行なら最大 1M 近くまで出力可能。", "2026-11-25", [{ label: "Google モデルカード（AlphaCorp 経由）", url: "https://alphacorp.ai/blog/gemini-4-carbon-launch-benchmarks-pricing-and-everything-you-need-to-know" }]),
       toolUse: score(89, "medium", "Carbon は AutomationBench 53.9%（Fable 5.1 31.4%、Opus 5.5 42.5%）、Vending-Bench 2 首位。一方 OSWorld 2.1 は 81.5% で Opus 5.5（87.2%）・Fable 5.2（89.3%）に劣後。", "2026-11-25", [{ label: "Google モデルカード／Anthropic システムカード" }]),
-      latency: score(80, "medium", "AA 実測で Neon（xhigh）は 90 tok/s・初回応答 約61秒、Carbon（high）は約80 tok/s・約67秒。思考が長く冗長で、AA は『かなり遅い』と評価。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/models/gemini-4-neon" }]),
-      costEfficiency: score(90, "medium", "Carbon $2/$10（11/30 までの導入価格、12/1 から $4/$20）、Neon $3/$15、Hydrogen $1.50/$7.50。Fable 5.2・GPT-6.2 Astra（$8/$40）より安いが、思考トークンが多く1タスクあたりの差は単価ほど開かない（Neon $6.44／Astra $4.00、AA）。", "2026-11-25", [{ label: "Artificial Analysis／Maximem（価格表）", url: "https://www.maximem.ai/blog/gemini-api-pricing-2026" }]),
+      latency: score(84, "high", "Gemini Helium は AA の1タスクを 11.5分で終え、最初の応答も約25秒。Neon は 20分・約55秒。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
+      costEfficiency: score(92, "high", "AA の1タスクあたり実費は Helium $3.80、Neon $7.52、Carbon $8.80。Helium は Carbon と同じ 55 を半分以下の費用で出す。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       reliability: score(88, "low", "概ね良好だが、ティア間で挙動にばらつき。"),
     },
     strengths: [
       "ネイティブ動画を含む最高水準のマルチモーダル対応。",
       "業界をリードするロングコンテキスト。Carbon は 1M 文脈の GraphWalks で 96.2%。",
-      "フロンティア級を最も安い単価で（Carbon $2/$10、Neon $3/$15）。",
+      "賢さのわりに費用が低い。Gemini Helium は指数 55 を1タスク $3.80 で出す（$1.50/$7.50）。",
       "Search・Workspace・Google Cloudとの緊密な統合。",
     ],
     weaknesses: [
-      "総合指数の首位とはまだ3ポイント差。思考が長く応答が遅い（初回応答 約60秒）。Carbon の導入価格は 11/30 で終わり、12/1 から倍になる。",
+      "総合指数の首位とは約6ポイント差。Neon と Carbon は応答までに1分近くかかる。Carbon は12月から $4/$20 に上がった。",
       "Google の比較表は Fable 5.1 が相手で、Fable 5.2 とは直接比べていない。OSWorld など一部のエージェント系では Claude に劣後。",
       "実務上のエージェント／ツール信頼性はClaude・GPTにやや劣る。",
     ],
@@ -165,7 +168,7 @@ export const models: Model[] = [
       { name: "GPQA Diamond（3.1 Pro）", detail: "94.3% で首位（ただし飽和帯で僅差）。Gemini 4 の値は未確認。" },
     ],
     practitionerNote:
-      "マルチモーダルと超長文で最有力なのは変わらず、Gemini 4 で総合力も先頭集団に戻った。重い長期タスクなら Carbon、日常のコーディングや分析なら Neon、量をさばくなら Hydrogen、と役割ははっきりしている。Carbon の導入価格は 11/30 までなので、試すなら今月のうちに。ただ思考が長く応答が遅いので、対話的な用途では体感の確認を。",
+      "動画を含む資料や、とても長い文書を扱うなら最有力。迷ったら Gemini Helium から始めたい。最上位の Carbon と同じ点を半分以下の費用で出し、応答も早い。業務の自動化では Neon が全社でいちばん高い点を取っている。Carbon は12月から値上がりしたので、選ぶ理由がある場面に絞ってよさそうだ。",
   },
   {
     slug: "muse",
@@ -182,7 +185,7 @@ export const models: Model[] = [
     overview:
       "Metaは2026年に戦略を大きく転換し、フロンティアの本命を Llama から Muse 系列に移した。10/12 公開の Muse Wonder／Wonder Full（クローズド）は、総合指数の順位よりも、エージェントとして働かせたときの成績で際立つ。Artificial Analysis の独立評価では、Muse Code 上で動かしたコーディングエージェント指数が 68 と Claude Code＋Sonnet 5.5 に並び、Claude Code＋Opus 5.5（66）を上回った。44職種の実務をこなす GDPval-AA も 1857 で、Opus 5.5（1866）と誤差の範囲の2位。前世代 Muse Spark 1.3 からわずか6週間で、Terminal-Bench 4.0 は 33%→57% に伸びた。Meta の公表値では、何時間も走らせる長期コーディングの SWE-Marathon（57.5）と長い対話での記憶保持（MemoryBench）で首位に立ち、会話をまたいで要点を持ち越す「Active Memory」、詰まっても別の手を試し、重要な操作の前には確認を取る「Active Focus」を設計の柱に掲げる。総合の AA Intelligence Index（v4.3）は Wonder Full 56・Wonder 52 で、公開時点では Opus 5.5（58）に次ぐ水準だった。10/15 には Muse Spark を Muse Spark Open（総816B・アクティブ42B、1M、独自ライセンス）としてオープンウェイト化し、最上位はクローズド、一世代下をオープンに降ろす二段構えが定まった。",
     scores: {
-      reasoning: score(86, "medium", "AA Intelligence Index v4.3 で Wonder Full 56・Wonder 52（公開時点で Opus 5.5 58 に次ぐ）。v5.0.2 では Wonder 43.6・Wonder Full 50.1（OpenAI の 12/11 公表表に掲載された値）。後発の Fable 5.2・GPT-6.3・Gemini 4 には総合で劣後。", "2026-11-28", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/articles/muse-wonder" }]),
+      reasoning: score(84, "high", "AA Intelligence Index v5.1 で Wonder Full 46（46.5）、Wonder 40。公開時の v4.3 では 56／52 だった。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       coding: score(91, "high", "コーディングエージェント指数 68（AA）で Claude Code＋Sonnet 5.5 と同点。DeepSWE 1.1 79.0・SWE-Marathon 57.5 は Opus 5.5 超え（Meta 公表）。ただし ProgramBench は 59.0 で Opus（70.5）に劣後。", "2026-11-28", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/articles/muse-wonder" }, { label: "Meta モデルカード" }]),
       multimodal: score(87, "medium", "テキスト・画像・動画・PDF入力に対応（Muse Spark 1.3）。", "2026-09-27"),
       longContext: score(93, "high", "1M コンテキスト。Muse Spark 1.3 で長文脈想起 98.5%（MRCR）、Wonder は MemoryBench（64K〜100K の対話記憶）85.6 で首位（Meta 公表）。", "2026-11-28", [{ label: "Meta AI Research" }]),
@@ -197,7 +200,7 @@ export const models: Model[] = [
       "クローズドの Muse Wonder と、オープンウェイトの Muse Spark Open（816B）を併せ持つ二段構え。Llama の土台とエコシステムも健在。",
     ],
     weaknesses: [
-      "総合指数（v5.0.2）では Wonder Full 50.1・Wonder 43.6 で、後発の Fable 5.2（65）・GPT-6.3（64）・Gemini 4 Neon（62）に届かない。画面操作（OSWorld）とゼロからの実装（ProgramBench）は Opus 5.5 に明確に劣る。",
+      "総合指数（v5.1）では Wonder Full 46・Wonder 40 で、Opus 5.6（65）、GPT-6.3 Astra（61）、Gemini 4 Neon（59）に届かない。画面操作（OSWorld）とゼロからの実装（ProgramBench）は Opus 5.5 に明確に劣る。",
       "Muse Spark Open は OSI 準拠ではない独自ライセンスで、ハードウェア要件も重い。",
     ],
     useCases: [
@@ -233,7 +236,7 @@ export const models: Model[] = [
             { label: "Claude Code＋Sonnet 5.5", value: 68, companySlug: "anthropic" },
             { label: "Claude Code＋Opus 5.5", value: 66, companySlug: "anthropic" },
             { label: "Muse Wonder", value: 63, companySlug: "meta-ai", self: true },
-            { label: "Muse Spark 1.3（前世代）", value: 54, companySlug: "meta-ai" },
+            { label: "Spark 1.3（前世代）", value: 54, companySlug: "meta-ai" },
           ],
           note: "Fable 5.2・GPT-6.3 は Muse Wonder の公開後に登場したため、この比較には含まれない。",
         },
@@ -250,7 +253,7 @@ export const models: Model[] = [
             { label: "Muse Wonder Full", value: 1857, companySlug: "meta-ai", self: true },
             { label: "Claude Sonnet 5.5", value: 1838, companySlug: "anthropic" },
             { label: "Claude Fable 5.2", value: 1831, companySlug: "anthropic" },
-            { label: "Muse Spark 1.3（前世代）", value: 1681, companySlug: "meta-ai" },
+            { label: "Spark 1.3（前世代）", value: 1681, companySlug: "meta-ai" },
             { label: "GPT-6 Astra", value: 1584, companySlug: "openai" },
           ],
           note: "上位3モデルの差は信頼区間の範囲内（AA）。Fable 5.2 より上に位置する。",
@@ -281,7 +284,7 @@ export const models: Model[] = [
             { label: "Claude Opus 5.5", value: 59.6, companySlug: "anthropic" },
             { label: "Muse Wonder Full", value: 57.1, companySlug: "meta-ai", self: true },
             { label: "Muse Wonder", value: 52.0, companySlug: "meta-ai", self: true },
-            { label: "Muse Spark 1.3（前世代）", value: 33, companySlug: "meta-ai" },
+            { label: "Spark 1.3（前世代）", value: 33, companySlug: "meta-ai" },
           ],
           note: "前世代から6週間で +24 ポイント。Anthropic 公表の Fable 5.2 は 67.6%（実行環境が異なり直接比較不可）。",
         },
@@ -332,21 +335,22 @@ export const models: Model[] = [
     overview:
       "xAIの系列で、Xと統合されリアルタイム情報にアクセスできる。度重なる延期の末に 9/21 公開された Grok 4.7 は、500K コンテキストと長いコーディング・知識労働タスクへの対応を強化し、Grok アプリ・xAI API に加えて Cursor や GitHub Copilot からも使えるようになった。ただし報道ベースの AA Intelligence Index は 46 前後で、フロンティア三社（61〜65）とは差が開いている。Grok 5 は年内目標とされるが、公式の日付はない。",
     scores: {
-      reasoning: score(85, "low", "Grok 4.7 の AA Index は報道ベースで 46 前後。Gemini 4 Carbon（60）等とは差が大きい。", "2026-11-25", [{ label: "MindStudio 等の報道" }]),
+      reasoning: score(80, "high", "Grok 4.7 は AA Intelligence Index v5.1 で 34。以前の報道値 46 から修正。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       coding: score(85, "low", "Grok 4.7 で長いコーディングタスクへの対応を強化。Cursor・GitHub Copilot で利用可能に。", "2026-11-25", [{ label: "Decrypt", url: "https://decrypt.co/378824/xai-launches-grok-4-7" }]),
       multimodal: score(82, "low", "画像対応あり。範囲は中程度。"),
       longContext: score(84, "low", "Grok 4.7 は 500K コンテキスト。1M が標準になりつつある中ではやや短い。", "2026-11-25"),
       toolUse: score(80, "low", "ツール利用は発展途上。"),
       latency: score(85, "low", "体感は良好だが、実データ未連携。"),
-      costEfficiency: score(79, "low", "価格は中位。公表条件が流動的。"),
+      costEfficiency: score(70, "high", "AA の1タスクあたり実費は $14.89 で、指数 34 のモデルとしては高い。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       reliability: score(80, "low", "信頼性・較正はリーダー勢ほど実証されていない。"),
     },
     strengths: [
-      "強く、急速に改善する推論。",
+      "長いコーディングや調べものへの対応を強化した Grok 4.7。",
       "Xとの統合によるリアルタイム情報へのアクセス。",
       "大規模な計算資源に支えられた積極的なリリースペース。",
     ],
     weaknesses: [
+      "第三者の総合指数は 34 で、オープンウェイトの上位にも届かない。1タスクの費用も $14.89 と高い。",
       "企業向けのツールと実績が成熟していない。",
       "信頼性と安全性の較正が、リーダー勢ほど実証されていない。",
     ],
@@ -368,20 +372,20 @@ export const models: Model[] = [
   {
     slug: "deepseek",
     series: "DeepSeek",
-    flagship: "DeepSeek V4.1 Flash（1017）／V4 Pro Max",
+    flagship: "DeepSeek V4.1 Flash 1214（2026-12-14）",
     companySlug: "deepseek",
     modality: "テキスト（オープンウェイト、推論特化）",
-    releasedAround: "最新世代（V4.1 Flash、2026-09-10公開・10/17更新）",
+    releasedAround: "最新世代（V4.1 Flash 1214、2026-12-14更新）",
     overview:
       "DeepSeekのオープンリリースは、卓越したコスト効率で強い推論とコーディングを実現する。アーキテクチャと学習の革新が、コスト対性能の期待値を塗り替えた。現行の最新は 9/10 公開の V4.1 Flash（10/17 に更新版 1017）で、AA Intelligence Index 32 を出力 $0.60/Mtok で出す。上位の V4.1 Pro は予告されたまま未公開で、V5 も公式の発表はない（公式リポジトリのテストファイルにモデル名が見えるのみ）。",
     scores: {
-      reasoning: score(88, "medium", "推論は強く、一部でクローズドのフロンティアに迫る。"),
+      reasoning: score(84, "high", "V4.1 Flash 1214 が AA Intelligence Index v5.1 で 38。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       coding: score(86, "medium", "価格を考えれば競争力あり。"),
       multimodal: score(70, "low", "マルチモーダルは限定的。"),
       longContext: score(84, "low", "長文脈は実用域。詳細は未検証。"),
-      toolUse: score(78, "low", "ツール利用は標準的。"),
+      toolUse: score(82, "medium", "1214 版で長いエージェント作業、ツールの並列呼び出し、画面操作を強化。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       latency: score(86, "low", "効率的な推論。構成・提供元で変動。"),
-      costEfficiency: score(95, "high", "コスト対性能はクラス最高水準と広く観測される。", "2026-06-15", [{ label: "公開価格・自前ホスティング実測" }]),
+      costEfficiency: score(96, "high", "AA の1タスクあたり実費は $0.97。MIT ライセンスで自前運用もできる。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       reliability: score(81, "low", "概ね良好だが、検証は限定的。"),
     },
     strengths: [
@@ -406,30 +410,30 @@ export const models: Model[] = [
       { name: "コーディング", detail: "価格を考えれば競争力あり。" },
     ],
     practitionerNote:
-      "コストが支配的でマルチモーダルが不要なときに有力。企業導入ではデータガバナンスとコンプライアンスの確認を。",
+      "費用がいちばん大事で、画像や動画を使わないなら有力。1タスクが1ドルに満たず、MIT ライセンスで重みも手に入る。企業で使うときは、データの扱いと規制への対応を先に確認しておきたい。",
   },
   {
     slug: "mistral",
     series: "Mistral",
-    flagship: "Mistral Large 4（約1T MoE、オープンウェイト）",
+    flagship: "Mistral 5 Flash（プレビュー、2026-12-17）／Large 4",
     companySlug: "mistral",
     modality: "テキスト・画像入力（オープン＋商用の階層）",
-    releasedAround: "最新世代（Large 4、10/6 プレビュー・10/29 重み公開・11/5 GA）",
+    releasedAround: "最新世代（Mistral 5 Nano・Flash、2026-12-17プレビュー）",
     status: {
       kind: "new",
-      label: "Large 4 をオープンウェイト公開",
-      note: "総約1T・アクティブ約49B の MoE、1M コンテキスト、マルチモーダル入力。10/6 プレビュー、10/29 に Hugging Face で重みを公開、11/5 GA。Mistral 公表では Terminal-Bench 4.0 で GLM-5.3 と同点、タスクあたりトークン 47%減。改変・商用利用可だが、MaaS 事業者は別途商用ライセンスが必要。",
+      label: "Mistral 5 をプレビュー公開（12/17）",
+      note: "12/17 に Mistral 5 Nano（総95B・アクティブ6.7B）と Mistral 5 Flash（総422B・アクティブ24.1B）をオープンウェイトでプレビュー公開。どちらも 1M コンテキストで画像入力に対応。Flash は AA Intelligence Index v5.1 で 37、1タスク $0.99。",
     },
     overview:
       "Mistralの系列は、強い効率重視と欧州の主権という立ち位置で、オープンウェイトと商用モデルにまたがる。新旗艦の Mistral Large 4（通称 Le Chonk）は総約1T・アクティブ約49B の MoE で、欧州発としては初めての1T級オープンウェイト。同社はエージェント型コーディングとサイバー防御でオープン最高と主張し、Terminal-Bench 4.0 で GLM-5.3 と同点をタスクあたり47%少ないトークンで達成したとする。価格は $0.70/$2.10 per Mtok（第三者ガイド掲載値）。独立系の総合指数への掲載はまだ。",
     scores: {
-      reasoning: score(84, "low", "Large 4 で底上げ。独立系総合指数への掲載待ちのため確信度は Low。", "2026-11-25"),
+      reasoning: score(81, "high", "AA Intelligence Index v5.1 で Mistral 5 Flash 37、Nano 33、Large 4 は 24。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       coding: score(86, "low", "Mistral 公表で Terminal-Bench 4.0 が GLM-5.3 と同点。第三者検証待ち。", "2026-11-25", [{ label: "Mistral 公表／Fortune", url: "https://fortune.com/2026/10/29/mistral-releases-new-model-large-4-and-claims-top-open-model-for-agentic-coding-and-cyber-defense/" }]),
       multimodal: score(77, "low", "Large 4 はマルチモーダル入力に対応。", "2026-11-25"),
       longContext: score(88, "low", "Large 4 で 1M コンテキスト。", "2026-11-25"),
       toolUse: score(84, "low", "タスクあたりトークン 47%減（同社公表）。エージェント効率を前面に。", "2026-11-25"),
       latency: score(88, "low", "効率的で高速。構成依存。"),
-      costEfficiency: score(93, "medium", "Large 4 は $0.70/$2.10 per Mtok（第三者ガイド掲載値）。1T級でこの単価は破格。", "2026-11-25", [{ label: "Second Talent（価格ガイド）", url: "https://www.secondtalent.com/resources/every-mistral-ai-model-explained-compared/" }]),
+      costEfficiency: score(94, "high", "AA の1タスクあたり実費は Mistral 5 Flash $0.99、Nano $0.58。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       reliability: score(81, "low", "概ね良好だが、検証は限定的。"),
     },
     strengths: [
@@ -438,7 +442,7 @@ export const models: Model[] = [
       "良好な開発者体験とエコシステム対応。",
     ],
     weaknesses: [
-      "Large 4 の主要数値は自社公表で、独立系の総合指数にはまだ載っていない。",
+      "約1兆パラメータの Large 4 は、総合指数で 24 にとどまった。自社の公表値との差が大きい。",
       "計算資源の基盤が小さく、ラインアップの上限が制約される。",
     ],
     useCases: [
@@ -453,30 +457,30 @@ export const models: Model[] = [
       { name: "音声", detail: "Voxtral Small／Mini Transcribe 3 を追加。" },
     ],
     practitionerNote:
-      "欧州の主権とコストを両立させたいなら、Large 4 は最初に試す価値がある。数字はまだ自社公表が中心なので、Kimi K3.1 Pro や GLM-5.3 と、自分のワークロードで並べてみるのがいいと思う。",
+      "欧州でデータを扱う必要があるなら、最初の候補になる。試すなら大きな Large 4 より、新しい Mistral 5 Flash を。点が高く、費用も低い。まだプレビューで、ライセンスも独自のものなので、本番で使う前に条件を確かめておきたい。",
   },
   {
     slug: "glm",
     series: "GLM",
-    flagship: "GLM-5.3",
+    flagship: "GLM-5.4（2026-11-23）",
     companySlug: "zhipu-ai",
     modality: "テキスト（コーディング／エージェント特化、オープンウェイト）",
-    releasedAround: "最新世代（GLM-5.3、2026年夏公開）",
+    releasedAround: "最新世代（GLM-5.4、2026-11-23公開）",
     status: {
       kind: "new",
-      label: "GLM-5.3 に更新",
-      note: "MITライセンス・1Mコンテキストの路線を継承しつつ 5.3 へ（8/14）。AA Intelligence Index v4.2 では 49 と、Kimi K3（50）に次ぐオープンウェイト2位だった。その後は軽量版 GLM 5.3 Flash（AA 28、出力 $0.38）を追加。10月末には Mistral Large 4 が Terminal-Bench 4.0 で同点に並んだと公表している。",
+      label: "GLM-5.4 に更新",
+      note: "11/23 公開の GLM-5.4 が AA Intelligence Index v5.1 で 37（37.2）。1タスク $6.62。軽量の GLM-5.3-Flash は 26。",
     },
     overview:
       "Zhipu AI（Z.ai）のオープンウェイト旗艦。約753BのMoEをMITライセンスで公開し、長期コーディングエージェントに全振りした設計を持つ。SWE-bench Pro 62.1%・FrontierSWE 74.4 で GPT-5.5 を上回り、オープンモデルとして初めてクローズドの現行旗艦をコーディング系で超えた。価格は GPT-5.5 の約1/6 で、DeepSeek と並ぶコスト対性能の新基準。総合知能ではフロンティア勢に届かないが、用途特化の完成度が高い。",
     scores: {
-      reasoning: score(86, "high", "AA Intelligence Index v4.2 で 49、オープンウェイト2位（Kimi K3 は 50）。", "2026-09-27", [{ label: "Artificial Analysis" }]),
+      reasoning: score(83, "high", "GLM-5.4 が AA Intelligence Index v5.1 で 37。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       coding: score(87, "medium", "5.2 で SWE-bench Pro 62.1%（GPT-5.5 超え）を達成した路線を 5.3 が継承。Kimi K3 にオープン首位を譲る。", "2026-09-27"),
       multimodal: score(62, "low", "テキスト・コード中心。マルチモーダルは限定的。"),
       longContext: score(90, "medium", "ネイティブ1Mコンテキスト。長期エージェント前提の設計。", "2026-07-07", [{ label: "llm-stats.com", url: "https://llm-stats.com/models/glm-5.2" }]),
       toolUse: score(84, "medium", "MCP-Atlas 77.0 で GPT-5.5（75.3）超え。エージェント特化設計だが実務検証はこれから。", "2026-07-07"),
       latency: score(84, "low", "MoEで効率的。提供元により変動。"),
-      costEfficiency: score(96, "high", "GPT-5.5 の約1/6（$1.40/$4.40、第三者経由は入力$0.73〜）。MITで自前ホスティングも可。", "2026-07-07", [{ label: "llm-stats.com／pricepertoken" }]),
+      costEfficiency: score(86, "high", "AA の1タスクあたり実費は GLM-5.4 で $6.62。同じ点の Mistral 5 Flash（$0.99）や DeepSeek（$0.97）より高い。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       reliability: score(78, "low", "公開直後で実務実績が浅い。"),
     },
     strengths: [
@@ -485,9 +489,9 @@ export const models: Model[] = [
       "1Mコンテキスト＋エージェント特化設計（MCP-Atlas 上位）。",
     ],
     weaknesses: [
-      "総合知能（AA報道値51前後）・GPQA は Claude／GPT／Gemini に明確に届かない。",
+      "総合指数は 37 で、Claude・GPT・Gemini に大きく離されている。1タスク $6.62 と、同じ点のモデルの中では費用が高い。",
       "マルチモーダル対応が限定的。",
-      "公開直後で実務の信頼性・エコシステム実績が浅い。地政学・ガバナンスの懸念も。",
+      "実務の信頼性・エコシステムの実績が浅い。地政学・ガバナンスの懸念も。",
     ],
     useCases: [
       "コスト重視の大規模コーディングエージェント",
@@ -501,7 +505,7 @@ export const models: Model[] = [
       { name: "AIME 2026 / GPQA", detail: "99.2%／報道値 89.5〜91.2%（一次未確認）。" },
     ],
     practitionerNote:
-      "コーディングエージェントのコストが支配的なら第一候補級。品質最優先なら Claude、総合力なら GPT が上。公開直後につき、本番投入前に自分のワークロードで信頼性検証を。",
+      "コーディングを中心に、オープンなモデルを探しているときの候補。ただ、同じくらいの点なら DeepSeek や Mistral 5 Flash のほうが、実際の費用はずっと低い。GLM でなければならない理由があるかを、先に考えておくとよさそうだ。",
   },
   {
     slug: "kimi",
@@ -518,7 +522,7 @@ export const models: Model[] = [
     overview:
       "Moonshot AI のオープンウェイト旗艦。K3 は総2.8T・アクティブ104BのMoEで、公開されたオープンウェイトとしては史上最大（DeepSeek V4 Pro の約1.75倍）。前世代 K2.7 Code の「12時間超・4,000ツール呼び出し超の無人稼働」という長期エージェント適性を受け継ぎつつ、独立系の AA Intelligence Index v4.2 で 50 を記録してオープンウェイトの首位に立った（GLM-5.3 は 49）。SWE-bench Verified 76.8%、Frontend Code Arena でも首位。GPQA Diamond でもオープン勢最高。10/23 には追加学習版の K3.1 Pro を出し、コンテキストを 256K から 1M へ広げた。AA Intelligence Index 47 でオープンウェイトの首位を守り、xAI の Grok 4.7 といったクローズド勢も上回っている。",
     scores: {
-      reasoning: score(88, "high", "K3.1 Pro が AA Intelligence Index 47 でオープンウェイト首位。Grok 4.7（報道値 46）を上回る。", "2026-11-25", [{ label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" }]),
+      reasoning: score(87, "high", "Kimi K3.1 Pro が AA Intelligence Index v5.1 で 43。追跡対象のオープンウェイトで首位。K3.2 Flash も 43。", "2026-12-22", [{ label: "Artificial Analysis v5.1", url: "https://artificialanalysis.ai/leaderboards/models" }]),
       coding: score(89, "high", "SWE-bench Verified 76.8%、Frontend Code Arena 首位。独立検証で裏付け済み。", "2026-09-27", [{ label: "Artificial Analysis／各種LB" }]),
       multimodal: score(72, "low", "画像・動画のネイティブ入力を持つ（コーディング特化ながらGLMより広い）。"),
       longContext: score(90, "medium", "K3.1 Pro で 256K→1M に拡張。長期エージェント設計で文脈保持に強い。", "2026-11-25"),
@@ -528,13 +532,13 @@ export const models: Model[] = [
       reliability: score(82, "medium", "独立検証で性能の裏付けが取れ、前世代より確度が上がった。", "2026-09-27"),
     },
     strengths: [
-      "K3.1 Pro が AA Intelligence Index 47 でオープンウェイト首位。一部のクローズド勢をも上回る。",
+      "K3.1 Pro が AA Intelligence Index v5.1 で 43、追跡するオープンウェイトで首位。一部のクローズド勢をも上回る。",
       "SWE-bench Verified 76.8%・Frontend Code Arena 首位と、コーディングでオープン最強。",
       "12時間超・4,000ツール呼び出し超の無人稼働を実証した長期エージェント適性。",
     ],
     weaknesses: [
       "総2.8T・アクティブ104Bと巨大で、自前ホスティングの要件が重い。",
-      "クローズドの先頭集団（Claude 65・GPT 62・Gemini 62）とは依然15ポイント前後の差。K3.1 Pro は独自ライセンス。",
+      "クローズドの先頭集団（Claude 65・GPT 61・Gemini 59）とは15ポイント以上の差。K3.1 Pro は独自ライセンス。",
       "地政学・データガバナンスの懸念。",
     ],
     useCases: [

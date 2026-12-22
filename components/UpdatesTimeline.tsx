@@ -1,121 +1,63 @@
-import type { NewsItem, NewsCategory } from "@/data/types";
-import { NEWS_CATEGORY_LABEL } from "@/data/news";
 import Link from "next/link";
-import { formatDate } from "@/lib/site";
-
-function categoryTone(c: NewsCategory): string {
-  switch (c) {
-    case "model":
-      return "bg-accent-soft text-accent";
-    case "product":
-      return "bg-emerald-50 text-signal-pos";
-    case "research":
-      return "bg-violet-50 text-violet-700";
-    case "safety":
-      return "bg-amber-50 text-signal-warn";
-    case "market":
-      return "bg-canvas-mist text-ink-muted";
-    case "company":
-      return "bg-slate2-soft text-slate2";
-    default:
-      return "bg-canvas-mist text-ink-muted";
-  }
-}
+import type { NewsItem } from "@/data/types";
+import { NEWS_CATEGORY_LABEL } from "@/data/news";
 
 interface Props {
   items: NewsItem[];
-  /** 件数の上限（省略時は全件）。 */
   limit?: number;
-  /** true で日付・カテゴリーのみのコンパクト表示。 */
-  compact?: boolean;
-  /** 本文を数行で切り、更新ページへの「全文」リンクを付ける（トップ・各社/モデルページ用）。 */
+  /** 本文を数行で切り、更新ページへのリンクを付ける（企業・モデルページ用）。 */
   clamp?: boolean;
+  /** 見出しだけを並べ、押すと本文が開く（過去の月用）。 */
+  fold?: boolean;
 }
 
-/** 更新履歴のタイムライン。トップ・更新ページ・各社/モデルページで共用。 */
-export function UpdatesTimeline({ items, limit, compact, clamp }: Props) {
-  const shown = limit ? items.slice(0, limit) : items;
-
-  if (shown.length === 0) {
-    return (
-      <p className="text-sm text-ink-faint">
-        この項目に紐づく更新履歴はまだありません。
-      </p>
-    );
-  }
-
+function Body({ item, clamp }: { item: NewsItem; clamp?: boolean }) {
   return (
-    <ol className="relative space-y-0">
-      {shown.map((item, i) => (
-        <li
-          key={`${item.date}-${i}`}
-          className="relative grid grid-cols-[auto_1fr] gap-x-5 pb-7 last:pb-0"
-        >
-          {/* timeline rail */}
-          <div className="relative flex flex-col items-center">
-            <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full border-2 border-accent bg-white" />
-            {i < shown.length - 1 && (
-              <span className="absolute top-4 h-full w-px bg-line" />
-            )}
-          </div>
+    <>
+      <p className={`mt-2 text-[15px] leading-[1.95] text-ink-muted ${clamp ? "line-clamp-3" : ""}`}>{item.summary}</p>
+      {!clamp && (item.sourceLinks?.length ? (
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13.5px] text-ink-muted">
+          {item.sourceLinks.map((l) => l.url
+            ? <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="link">{l.label}</a>
+            : <span key={l.label}>{l.label}</span>)}
+        </p>
+      ) : item.source && <p className="mt-3 text-[13.5px] text-ink-faint">出典：{item.source}</p>)}
+    </>
+  );
+}
 
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <time className="mono-num text-xs text-ink-faint">
-                {formatDate(item.date)}
-              </time>
-              <span
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${categoryTone(
-                  item.category
-                )}`}
-              >
-                {NEWS_CATEGORY_LABEL[item.category]}
-              </span>
-            </div>
-            <h3 className="mt-1.5 text-[15px] font-semibold leading-snug text-ink">
-              {item.title}
-            </h3>
-            {!compact && (
-              <p
-                className={`mt-1.5 text-sm leading-relaxed text-ink-muted ${
-                  clamp ? "line-clamp-4" : ""
-                }`}
-              >
-                {item.summary}
-              </p>
-            )}
-            {!compact && clamp && (
-              <Link href="/updates" className="mt-1 inline-block text-xs text-accent hover:underline">
-                全文を読む →
-              </Link>
-            )}
-            {item.source && (
-              <p className="mt-1 text-[11px] text-ink-faint">出典: {item.source}</p>
-            )}
-            {item.sourceLinks && item.sourceLinks.length > 0 && (
-              <p className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px]">
-                {item.sourceLinks.map((l) =>
-                  l.url ? (
-                    <a
-                      key={l.url}
-                      href={l.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-accent hover:underline"
-                    >
-                      {l.label} ↗
-                    </a>
-                  ) : (
-                    <span key={l.label} className="text-ink-faint">
-                      {l.label}
-                    </span>
-                  )
-                )}
-              </p>
+/** 動向の記録。左に日付、右に見出しと本文。 */
+export function UpdatesTimeline({ items, limit, clamp, fold }: Props) {
+  const shown = limit ? items.slice(0, limit) : items;
+  if (shown.length === 0) return <p className="text-[15px] text-ink-faint">まだ記録がありません。</p>;
+  const title = "text-[17px] font-bold leading-relaxed sm:text-[18px]";
+  return (
+    <ol>
+      {shown.map((item, i) => (
+        <li key={`${item.date}-${i}`} className={`grid gap-x-6 gap-y-1 border-t border-line-strong first:border-0 first:pt-0 sm:grid-cols-[6.5rem_1fr] ${fold ? "py-4" : "py-6"}`}>
+          <p className="flex items-baseline gap-3 leading-snug sm:block">
+            <time dateTime={item.date} className="mono-num text-[21px] font-semibold">{+item.date.slice(5, 7)}/{+item.date.slice(8)}</time>
+            <span className="text-[13px] text-ink-faint sm:mt-1 sm:block">{NEWS_CATEGORY_LABEL[item.category]}</span>
+          </p>
+          <div className="min-w-0 max-w-[46em]">
+            {fold ? (
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 className={`${title} underline-offset-4 group-hover:underline`}>{item.title}</h3>
+                  <span aria-hidden className="mt-1 text-[22px] leading-none text-ink-faint transition-transform group-open:rotate-45">＋</span>
+                </summary>
+                <Body item={item} />
+              </details>
+            ) : (
+              <>
+                <h3 className={title}>{item.title}</h3>
+                <Body item={item} clamp={clamp} />
+              </>
             )}
           </div>
         </li>
       ))}
+      {clamp && <li className="border-t border-line-strong pt-5"><Link href="/updates" className="link text-[15px]">全文と、ほかの記録を読む</Link></li>}
     </ol>
   );
 }

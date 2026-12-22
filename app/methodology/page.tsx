@@ -36,18 +36,15 @@ const futureSources = [
 
 export default function MethodologyPage() {
   return (
-    <div className="space-y-10">
-      <header>
-        <p className="label-eyebrow">評価手法 ・ 基準日 {formatDate(SITE.asOf)}</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight2 text-ink sm:text-4xl">
-          スコアの算出方法
-        </h1>
-        <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-muted">
-          AI Model Intelligence は、リーダーボードではなく定点観測のダッシュボードです。目的は、単一のベンチマーク順位ではなく、モデルや企業が実務でどう機能するかを反映する形で、フロンティアAIの競争状況を捉えることにあります。
+    <div className="wrap space-y-14 pt-14 sm:pt-20">
+      <header className="pb-4">
+        <h1 className="text-[clamp(2rem,6vw,3.75rem)] font-black leading-tight tracking-tight">採点のしかた</h1>
+        <p className="mt-5 max-w-[42em] text-[16px] leading-[2] text-ink-muted">
+          ここは順位表ではなく、同じ場所から見つづけるための記録です。ひとつの試験の順位ではなく、モデルや企業が実際の仕事でどう働くかを映すように点をつけています。
         </p>
       </header>
 
-      <MethodologySection eyebrow="思想" title="ベンチマーク順位の先へ">
+      <MethodologySection title="ベンチマーク順位の先へ">
         <p>
           生のベンチマークスコアは、モデルや企業の実世界での立ち位置を決める要素の、狭い一断面を測るに過ぎません。推論のリーダーボードで首位でも、高価で、遅く、エージェントループで信頼できず、配布が弱いモデルは——安価で、速く、頼れて、どこにでもある、わずかに性能の劣るモデルに負けます。
         </p>
@@ -56,7 +53,7 @@ export default function MethodologyPage() {
         </p>
       </MethodologySection>
 
-      <MethodologySection eyebrow="位置づけ" title="暫定的な編集部の推定値">
+      <MethodologySection title="暫定的な編集部の推定値">
         <p>
           すべてのスコアは現時点で、公開情報と実務経験を総合した
           <span className="text-ink">暫定的な編集部の推定値</span>
@@ -70,9 +67,9 @@ export default function MethodologyPage() {
       </MethodologySection>
 
       {/* company metric weights */}
-      <Reveal as="section" className="panel p-7">
+      <Reveal as="section" className="border-t border-ink pt-5">
         <p className="label-eyebrow mb-3">企業スコアの重み配分</p>
-        <p className="mb-5 text-sm leading-relaxed text-ink-muted">
+        <p className="mb-5 text-[15px] leading-[1.95] text-ink-muted">
           かつては7指標の等加重平均でしたが、それでは
           <span className="text-ink">
             計算資源や配布力といった「潜在能力」が、実際に出荷されたモデルの強さと同じ重みを持ってしまいます
@@ -105,7 +102,7 @@ export default function MethodologyPage() {
                       <td className="mono-num px-3 py-3 text-right text-ink-muted">
                         {Math.round((w / COMPANY_WEIGHT_TOTAL) * 100)}%
                       </td>
-                      <td className="px-4 py-3 text-xs leading-relaxed text-ink-faint">
+                      <td className="px-4 py-3 text-[13.5px] leading-relaxed text-ink-faint">
                         {m.weightNote}
                       </td>
                     </tr>
@@ -114,7 +111,7 @@ export default function MethodologyPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4 border-t border-line pt-3.5 text-xs leading-relaxed text-ink-faint">
+        <p className="mt-4 border-t border-line pt-3.5 text-[13.5px] leading-relaxed text-ink-faint">
           重みの合計は {COMPANY_WEIGHT_TOTAL} で、総合スコアはこの重み付き平均です。
           並べ替えは丸める前の値で行うため、表示上は同点でも順位が付くことがあります。
         </p>
@@ -122,13 +119,13 @@ export default function MethodologyPage() {
 
       {/* score structure */}
       <MethodologySection
-        eyebrow="データ構造"
+       
         title="1つのスコアが持つ情報"
       >
         <p>
           各スコアは単なる数値ではなく、根拠・信頼度・出典・更新日を伴うオブジェクトとして保持しています。これにより、どのスコアが実データに裏付けられ、どれが編集部の判断かを利用者が区別できます。実データが入った際は、同じ構造のまま値を差し替えるだけで反映されます。
         </p>
-        <pre className="mt-2 overflow-x-auto rounded-xl border border-line bg-canvas-mist p-4 font-mono text-[11px] leading-relaxed text-ink-muted">
+        <pre className="mt-2 overflow-x-auto  border border-line bg-canvas-mist p-4 font-mono text-[12px] leading-relaxed text-ink-muted">
 {`{
   value: 92,                       // 0–100
   confidence: "medium",            // high | medium | low
@@ -140,15 +137,15 @@ export default function MethodologyPage() {
       </MethodologySection>
 
       {/* confidence definitions */}
-      <Reveal as="section" className="panel p-7">
-        <p className="label-eyebrow mb-5">信頼度（Confidence）の定義</p>
+      <Reveal as="section" className="border-t border-ink pt-5">
+        <p className="label-eyebrow mb-4">信頼度（Confidence）の定義</p>
         <dl className="space-y-4">
           {CONFIDENCE_ORDER.map((c) => (
             <div key={c} className="flex flex-col gap-1.5 sm:flex-row sm:gap-4">
               <dt className="sm:w-28 sm:shrink-0">
                 <ConfidenceBadge confidence={c} size="sm" />
               </dt>
-              <dd className="text-sm leading-relaxed text-ink-muted">
+              <dd className="text-[15px] leading-[1.95] text-ink-muted">
                 <span className="font-medium text-ink">{CONFIDENCE_LABEL[c]}</span>
                 {" — "}
                 {CONFIDENCE_DEFINITION[c]}
@@ -159,16 +156,16 @@ export default function MethodologyPage() {
       </Reveal>
 
       {/* evidence taxonomy */}
-      <Reveal as="section" className="panel p-7">
+      <Reveal as="section" className="border-t border-ink pt-5">
         <p className="label-eyebrow mb-3">根拠カテゴリー（Evidence）</p>
-        <p className="mb-4 text-sm leading-relaxed text-ink-muted">
+        <p className="mb-4 text-[15px] leading-[1.95] text-ink-muted">
           企業評価は、次の根拠カテゴリーに依拠します。各企業ページのカードに、その企業の評価が現在どのカテゴリーに基づくかをバッジで示しています。
         </p>
         <div className="flex flex-wrap gap-2">
           {EVIDENCE_TYPES.map((e) => (
             <span
               key={e.key}
-              className="rounded-md border border-line bg-canvas-mist px-2.5 py-1 text-xs font-medium text-ink-muted"
+              className="rounded-md border border-line bg-canvas-mist px-2.5 py-1 text-[13.5px] font-medium text-ink-muted"
             >
               {e.label}
             </span>
@@ -177,26 +174,26 @@ export default function MethodologyPage() {
       </Reveal>
 
       <Reveal as="section" className="grid gap-6 lg:grid-cols-2">
-        <div className="panel p-7">
-          <p className="label-eyebrow mb-5">企業の評価指標（7項目）</p>
+        <div className="border-t border-ink pt-5">
+          <p className="label-eyebrow mb-4">企業の評価指標（7項目）</p>
           <dl className="space-y-4">
             {COMPANY_METRICS.map((m) => (
               <div key={m.key}>
                 <dt className="text-sm font-semibold text-ink">{m.label}</dt>
-                <dd className="mt-1 text-xs leading-relaxed text-ink-faint">
+                <dd className="mt-1 text-[13.5px] leading-relaxed text-ink-faint">
                   {m.description}
                 </dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="panel p-7">
-          <p className="label-eyebrow mb-5">モデルの評価指標（8項目）</p>
+        <div className="border-t border-ink pt-5">
+          <p className="label-eyebrow mb-4">モデルの評価指標（8項目）</p>
           <dl className="space-y-4">
             {MODEL_METRICS.map((m) => (
               <div key={m.key}>
                 <dt className="text-sm font-semibold text-ink">{m.label}</dt>
-                <dd className="mt-1 text-xs leading-relaxed text-ink-faint">
+                <dd className="mt-1 text-[13.5px] leading-relaxed text-ink-faint">
                   {m.description}
                 </dd>
               </div>
@@ -206,7 +203,7 @@ export default function MethodologyPage() {
       </Reveal>
 
       <MethodologySection
-        eyebrow="ベンチマーク"
+       
         title="指標の選定と三角測量"
       >
         <p>
@@ -238,7 +235,7 @@ export default function MethodologyPage() {
         </p>
       </MethodologySection>
 
-      <Reveal as="section" className="panel p-7">
+      <Reveal as="section" className="border-t border-ink pt-5">
         <p className="label-eyebrow mb-4">主要データソース</p>
         <ul className="space-y-2.5">
           {RESEARCH_SOURCES.map((s) => (
@@ -251,7 +248,7 @@ export default function MethodologyPage() {
               >
                 {s.source}
               </a>
-              <span className="text-xs text-ink-faint">
+              <span className="text-[13.5px] text-ink-faint">
                 {s.label}（{s.date}）
               </span>
             </li>
@@ -259,7 +256,7 @@ export default function MethodologyPage() {
         </ul>
       </Reveal>
 
-      <MethodologySection eyebrow="ロードマップ" title="将来統合予定のデータソース">
+      <MethodologySection title="将来統合予定のデータソース">
         <p>
           現在の静的データセットは、指標ごとに、構造化されたフィードへ段階的に置き換えられる設計です。統合を予定しているソースは次のとおりです。
         </p>
@@ -273,18 +270,18 @@ export default function MethodologyPage() {
         </ul>
         <p className="pt-2">
           データ層（
-          <code className="rounded bg-canvas-mist px-1.5 py-0.5 font-mono text-xs text-ink-muted">
+          <code className="rounded bg-canvas-mist px-1.5 py-0.5 font-mono text-[13.5px] text-ink-muted">
             data/companies.ts
           </code>
           ・
-          <code className="rounded bg-canvas-mist px-1.5 py-0.5 font-mono text-xs text-ink-muted">
+          <code className="rounded bg-canvas-mist px-1.5 py-0.5 font-mono text-[13.5px] text-ink-muted">
             data/models.ts
           </code>
           ）は、UIを作り直さずにこれらのフィードを接続できるよう、型付けと正規化を行っています。
         </p>
       </MethodologySection>
 
-      <MethodologySection eyebrow="限界" title="このスコアの限界（Limitations）">
+      <MethodologySection title="このスコアの限界（Limitations）">
         <ul className="space-y-2.5">
           {[
             "現時点のスコアは暫定であり、定量的な公開ベンチマークや価格・レイテンシの実測データに直接ひも付いていない項目が多く含まれます。",
@@ -303,7 +300,7 @@ export default function MethodologyPage() {
         </ul>
       </MethodologySection>
 
-      <div className="panel bg-canvas-mist p-6 text-xs leading-relaxed text-ink-faint">
+      <div className="panel bg-canvas-mist p-6 text-[13.5px] leading-relaxed text-ink-faint">
         スコアや訂正に関するご意見はありますか。これは独立したプロジェクトであり、評価手法はデータセットの成熟に合わせてバージョン管理していきます。
         <Link href="/" className="text-accent hover:underline">
           概要

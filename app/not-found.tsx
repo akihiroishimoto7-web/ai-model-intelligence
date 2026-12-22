@@ -2,20 +2,10 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
-      <p className="label-eyebrow">404</p>
-      <h1 className="mt-3 text-2xl font-semibold tracking-tightish text-ink">
-        ページが見つかりません
-      </h1>
-      <p className="mt-3 max-w-sm text-sm text-ink-muted">
-        お探しの企業またはモデルは、現在のデータセットに含まれていません。
-      </p>
-      <Link
-        href="/"
-        className="mt-7 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-dim"
-      >
-        概要に戻る
-      </Link>
+    <div className="wrap py-28">
+      <h1 className="text-[clamp(1.9rem,5vw,3rem)] font-black">このページは見つかりませんでした</h1>
+      <p className="mt-4 text-[16px] text-ink-muted">住所が変わったか、まだ追いかけていない企業かもしれません。</p>
+      <p className="mt-8"><Link href="/" className="link text-[16px] font-bold">9社の現在地へ</Link></p>
     </div>
   );
 }
