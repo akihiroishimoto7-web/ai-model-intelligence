@@ -114,20 +114,20 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
     <div className="space-y-4">
       {/* view toggle */}
       <div className="flex items-center justify-between gap-3">
-        <div className="inline-flex rounded-full border border-line bg-canvas-mist p-0.5 text-sm">
+        <div className="inline-flex bg-canvas-mist p-1 text-[15px]">
           {(
             [
-              ["series", "Series View"],
-              ["model", "Model View"],
+              ["series", "系列ごと"],
+              ["model", "モデルごと"],
             ] as const
           ).map(([v, label]) => (
             <button
               key={v}
               type="button"
               onClick={() => setView(v)}
-              className={`rounded-full px-4 py-1.5 font-medium transition-colors ${
+              className={`px-4 py-1.5 font-medium transition-colors ${
                 view === v
-                  ? "bg-paper text-ink shadow-card"
+                  ? "bg-paper text-ink "
                   : "text-ink-faint hover:text-ink"
               }`}
             >
@@ -135,17 +135,17 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
             </button>
           ))}
         </div>
-        <p className="hidden text-xs text-ink-faint sm:block">
+        <p className="hidden text-[13.5px] text-ink-faint sm:block">
           {view === "series"
             ? "系列単位の編集部評価（各軸は全評価の集計）"
-            : "個別モデル単位。出典・更新日つき（現状はプレースホルダ）"}
+            : "個別モデル単位。出典・更新日つき"}
         </p>
       </div>
 
       <div className="panel overflow-hidden">
         <div className="overflow-x-auto">
           {view === "series" ? (
-            <table className="w-full min-w-[860px] text-sm [&_th]:whitespace-nowrap">
+            <table className="w-full min-w-[860px] text-[15px] [&_th]:whitespace-nowrap">
               <thead>
                 <tr className="border-b border-line bg-canvas-mist/60 text-left">
                   <th className="px-5 py-3.5 font-medium text-ink-muted">
@@ -176,7 +176,7 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
                       >
                         {row.series}
                       </Link>
-                      <div className="text-xs text-ink-faint">{row.companyName}</div>
+                      <div className="text-[13.5px] text-ink-faint">{row.companyName}</div>
                     </td>
                     <td className="mono-num px-3 py-3.5 text-right font-semibold text-ink">
                       {row.overall}
@@ -194,7 +194,7 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
                     <td className="px-3 py-3.5 text-right">
                       <ConfidenceBadge confidence={row.confidence} />
                     </td>
-                    <td className="mono-num px-3 py-3.5 text-right text-xs text-ink-faint">
+                    <td className="mono-num px-3 py-3.5 text-right text-[13.5px] text-ink-faint">
                       {formatDate(row.lastUpdated)}
                     </td>
                   </tr>
@@ -202,7 +202,7 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
               </tbody>
             </table>
           ) : (
-            <table className="w-full min-w-[1040px] text-sm [&_th]:whitespace-nowrap">
+            <table className="w-full min-w-[1040px] text-[15px] [&_th]:whitespace-nowrap">
               <thead>
                 <tr className="border-b border-line bg-canvas-mist/60 text-left">
                   <th className="px-5 py-3.5 font-medium text-ink-muted">モデル</th>
@@ -233,7 +233,7 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
                       >
                         {row.model}
                       </Link>
-                      <div className="text-xs text-ink-faint">{row.companyName}</div>
+                      <div className="text-[13.5px] text-ink-faint">{row.companyName}</div>
                     </td>
                     <td className="mono-num px-3 py-3.5 text-right font-semibold text-ink">
                       {row.overall}
@@ -283,16 +283,16 @@ export function BenchmarkExplorer({ seriesRows, modelRows }: Props) {
                         </td>
                       );
                     })}
-                    <td className="px-3 py-3.5 text-xs text-ink-muted">
+                    <td className="px-3 py-3.5 text-[13.5px] text-ink-muted">
                       {row.source}
                     </td>
                     <td className="px-3 py-3.5 text-right">
                       <ConfidenceBadge confidence={row.confidence} />
                     </td>
-                    <td className="mono-num px-3 py-3.5 text-right text-xs text-ink-faint">
+                    <td className="mono-num px-3 py-3.5 text-right text-[13.5px] text-ink-faint">
                       {formatDate(row.lastUpdated)}
                     </td>
-                    <td className="px-3 py-3.5 text-xs text-ink-faint">
+                    <td className="px-3 py-3.5 text-[13.5px] text-ink-faint">
                       {row.notes}
                     </td>
                   </tr>

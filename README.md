@@ -60,7 +60,9 @@ npm run lint    # lint
 
 - スコアの見直しが必要なときだけ [`data/companies.ts`](data/companies.ts) / [`data/models.ts`](data/models.ts) を編集します。各スコアは `score(value, confidence, evidenceSummary, lastUpdated?, sources?)`（[`data/score.ts`](data/score.ts)）の形で、根拠・信頼度・更新日・出典を保持します。実ベンチマークが入ったら `value`/`sources`/`lastUpdated` を差し替えるだけで反映されます。
 - ベンチマークの具体モデル行（Model View）は [`data/benchmarks.ts`](data/benchmarks.ts)。現状はプレースホルダで、`scores`/`source`/`confidence`/`lastUpdated` を行単位で実データに差し替え可能。
-- スナップショット日は [`lib/site.ts`](lib/site.ts) の `asOf` を更新。
+- 基準日は更新履歴の最新日から自動で決まります。
+- トップの大きな一文は [`data/headline.ts`](data/headline.ts)、「賢さは、いくらするか」の図は [`data/aa.ts`](data/aa.ts)（第三者の実測値）、軌跡は [`data/history.ts`](data/history.ts) を書き換えます。
+- 画面の色は藍一色で、ほかの色は企業を表すときだけ使います（[`lib/colors.ts`](lib/colors.ts)）。
 - **GitHub と Vercel を連携済みなら、`main` への push で約30秒後に自動公開**されます（下記）。
 
 ```bash
@@ -80,11 +82,14 @@ app/
   benchmarks/             # Benchmark comparison
   methodology/            # Methodology
 components/
-  Header, Footer
-  CompanyScoreCard, ModelScoreCard, ModelScoreTable
-  ScoreBar, ScoreChart (SVG radar)
-  BenchmarkTable (sortable, client component)
-  MethodologySection
+  TrendChart              # トップの軌跡（濃紺の面）
+  Lanes                   # 9社の番付。指標で並べ替わる
+  CostChart               # 実測の賢さ × 実費
+  PositioningMap          # 任意の2指標の散布図
+  ProfileBand, Section    # 企業・モデルページの帯と節
+  ScoreBar, UpdatesTimeline, FrontierRecords, CapabilityShowcase
+  BenchmarkExplorer, ResearchPanel, ScoreHeatmap
+  useWidth                # 図を実寸で描くための幅の計測
 data/
   types.ts                # Domain types
   metrics.ts              # Metric definitions + composite helpers

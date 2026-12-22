@@ -28,21 +28,21 @@ function miniBar(value: number, min: number, max: number) {
 }
 
 function confidenceDot(c: string) {
-  const color = c === "high" ? "bg-emerald-500" : c === "medium" ? "bg-amber-500" : "bg-ink-faint/50";
+  const color = c === "high" ? "bg-ink" : c === "medium" ? "bg-ink/45" : "bg-ink/15";
   return <span className={`inline-block h-1.5 w-1.5 rounded-full ${color}`} />;
 }
 
 function ChangeArrow({ current, prev }: { current: number; prev?: number | null }) {
   if (prev === undefined) return null;
   if (prev === null) {
-    return <span className="text-[9px] font-medium text-emerald-600" title="新規掲載">NEW</span>;
+    return <span className="text-[9px] font-medium text-accent" title="新規掲載">NEW</span>;
   }
   const diff = current - prev;
   if (diff === 0) return null;
   if (diff > 0) {
-    return <span className="text-[9px] font-medium text-emerald-600" title={`前回 ${prev}`}>▲</span>;
+    return <span className="text-[9px] font-medium text-accent" title={`前回 ${prev}`}>▲</span>;
   }
-  return <span className="text-[9px] font-medium text-red-500" title={`前回 ${prev}`}>▼</span>;
+  return <span className="text-[9px] font-medium text-signal-neg" title={`前回 ${prev}`}>▼</span>;
 }
 
 function MetricCell({
@@ -81,7 +81,7 @@ function MetricCell({
         <ChangeArrow current={r.value} prev={r.prev} />
       </div>
       {r.model && (
-        <span className="block text-[10px] text-ink-faint">{r.model}</span>
+        <span className="block text-[12px] text-ink-faint">{r.model}</span>
       )}
       {miniBar(r.value, min, max)}
     </td>
@@ -145,7 +145,7 @@ export function ResearchPanel() {
     <div className="space-y-3">
       <div className="panel overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1100px] text-sm [&_th]:whitespace-nowrap">
+          <table className="w-full min-w-[1100px] text-[15px] [&_th]:whitespace-nowrap">
             <thead>
               <tr className="border-b border-line bg-canvas-mist/60 text-left">
                 <th className="px-5 py-3.5">
@@ -185,9 +185,9 @@ export function ResearchPanel() {
                       >
                         {m.flagship}
                       </Link>
-                      <div className="text-xs text-ink-faint">{company?.name}</div>
+                      <div className="text-[13.5px] text-ink-faint">{company?.name}</div>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3.5 text-xs text-ink-muted">
+                    <td className="whitespace-nowrap px-3 py-3.5 text-[13.5px] text-ink-muted">
                       {WEIGHTS_LABEL[m.weights]}
                     </td>
                     <td className="mono-num px-3 py-3.5 text-right text-ink-muted">
@@ -216,17 +216,17 @@ export function ResearchPanel() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink-faint">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-faint">
         <span className="flex items-center gap-1">{confidenceDot("high")} 一次ソース検証済</span>
         <span className="flex items-center gap-1">{confidenceDot("medium")} 複数ソース参照</span>
         <span className="flex items-center gap-1">{confidenceDot("low")} 限定的データ</span>
-        <span className="flex items-center gap-1"><span className="text-emerald-600">▲</span> 前回から上昇</span>
-        <span className="flex items-center gap-1"><span className="text-red-500">▼</span> 前回から下降</span>
-        <span className="flex items-center gap-1"><span className="text-emerald-600">NEW</span> 新規掲載</span>
+        <span className="flex items-center gap-1"><span className="text-accent">▲</span> 前回から上昇</span>
+        <span className="flex items-center gap-1"><span className="text-signal-neg">▼</span> 前回から下降</span>
+        <span className="flex items-center gap-1"><span className="text-accent">NEW</span> 新規掲載</span>
         <span className="ml-auto">バーは列内の相対位置を表示</span>
       </div>
 
-      <p className="text-xs leading-relaxed text-ink-faint">
+      <p className="text-[13.5px] leading-relaxed text-ink-faint">
         実測値（数値をクリックで出典へ）。代表モデル名は系列内でその指標を測定した版を示す。
         「—」は主要リーダーボード未掲載で、推測では埋めていない。GPQA Diamond は飽和が進み
         （上位は93–95%帯）、フロンティアモデルには汚染の指摘もあるため、単一指標の順位は過大解釈しない。

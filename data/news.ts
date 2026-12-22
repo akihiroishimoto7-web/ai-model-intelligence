@@ -13,6 +13,90 @@ import type { NewsItem, NewsCategory } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "2026-12-22",
+    title: "全9社を同じ物差しで測り直した——AA 指数 v5.1 に揃え、xAI を大きく下方修正",
+    summary:
+      "Artificial Analysis の総合指数が 12/18 に v5.1 へ改版された。追跡する9社の最新モデルがすべて同じ版で並んだため、総合指数の欄を v5.1 に統一し、モデル性能の採点を見直した。Anthropic 97→98、OpenAI 96→95、DeepSeek 81→83 のほか、Meta 89→87、Moonshot 86→85、Mistral 83→82、Zhipu 83→82。もっとも大きいのは xAI の 85→80 で、これまで報道値の 46 を使っていた Grok 4.7 が、本体では 34 だった。11/23 に出ていた GLM-5.4 の反映漏れも、ここで直した。指数は版が変わると水準も変わるので、以前の記事に出てくる数値とは直接比べられない。",
+    category: "research",
+    companySlugs: ["anthropic", "openai", "google-deepmind", "meta-ai", "xai", "deepseek", "mistral", "zhipu-ai", "moonshot-ai"],
+    modelSlugs: ["grok", "glm"],
+    source: "Artificial Analysis",
+    sourceLinks: [
+      { label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" },
+      { label: "BenchLeader（v5.1 の一覧）", url: "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5" },
+    ],
+  },
+  {
+    date: "2026-12-21",
+    title: "Claude Opus 5.6 が首位に——据え置きの価格で、自社の最上位 Fable 5.2 も追い越す",
+    summary:
+      "Anthropic が 12/21 に Claude Opus 5.6 と Sonnet 5.6 を公開した。価格は Opus が $4/$20、Sonnet が $2/$10 で、どちらも前版のまま。Opus 5.6 は AA Intelligence Index v5.1 で 65 と首位に立ち、自社の最上位 Fable 5.2（62）と GPT-6.3 Astra（61）を上回った。1タスクあたりの費用は $11.56 で、Fable 5.2 の約3分の1。Anthropic の公表では Terminal-Bench 4.1 73.0%、FrontierCode 2.0 57.6%、設計図を扱う BenchCAD 91.4%（前版 65.3%）。一方で、ProgramBench は 91.2% から 78.6% へ、PhysicianBench は 68.8 から 57.8 へ下がった。業務自動化の AutomationBench も 63% まで伸びたものの、首位は Gemini 4 Neon の 71% だった。Sonnet 5.6 は総合指数 59 で、Gemini 4 Neon に並んでいる。",
+    category: "model",
+    companySlugs: ["anthropic", "openai", "google-deepmind"],
+    modelSlugs: ["claude"],
+    source: "Anthropic 公表／Artificial Analysis",
+    sourceLinks: [
+      { label: "Anthropic", url: "https://www.anthropic.com/claude/opus" },
+      { label: "LLM Stats（システムカードの数値）", url: "https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch" },
+      { label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" },
+    ],
+  },
+  {
+    date: "2026-12-21",
+    title: "OpenAI が開発中のモデル GPT-Ada を、限られた相手に渡しはじめた",
+    summary:
+      "OpenAI が 12/21 に Voyager という枠組みを始め、選ばれた企業と研究機関に、開発中のモデル GPT-Ada を提供しはじめたと報じられている。半導体の設計と物理学での成果が紹介されているが、価格も一般公開の時期も示されていない。一般に使えるモデルではないため、採点には入れていない。",
+    category: "company",
+    companySlugs: ["openai"],
+    modelSlugs: ["gpt"],
+    source: "BeevR のまとめ（OpenAI の一次資料は未確認）",
+    sourceLinks: [
+      { label: "BeevR", url: "https://beevr.ai/blog/ai-model-releases-december-2026" },
+    ],
+  },
+  {
+    date: "2026-12-18",
+    title: "Google の Gemini Helium、安いほうのモデルが最上位の Carbon に並ぶ",
+    summary:
+      "Google が 12/18 に Gemini Helium を公開した。$1.50/$7.50 で無料枠もあり、価格は前身の Gemini 4 Hydrogen と同じ。AA Intelligence Index v5.1 では 55 と、最上位の Gemini 4 Carbon と同じ点を取り、1タスクあたりの費用は $3.80 と半分以下だった。最初の応答は約25秒で、Carbon の約67秒よりずっと早い。Gemini のコスト効率を 90→92、速さを 80→84 に改めた。",
+    category: "model",
+    companySlugs: ["google-deepmind"],
+    modelSlugs: ["gemini"],
+    source: "Artificial Analysis／BeevR",
+    sourceLinks: [
+      { label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" },
+      { label: "BeevR（価格と仕様）", url: "https://beevr.ai/blog/ai-model-releases-december-2026" },
+    ],
+  },
+  {
+    date: "2026-12-17",
+    title: "Mistral 5 Nano と Flash がプレビュー公開——Large 4 より小さく、点は高い",
+    summary:
+      "Mistral が 12/17 に Mistral 5 Nano（総95B・アクティブ6.7B）と Mistral 5 Flash（総422B・アクティブ24.1B）をオープンウェイトでプレビュー公開した。どちらも画像入力と 1M コンテキストに対応する。AA Intelligence Index v5.1 では Flash が 37、Nano が 33。先に出た約1兆パラメータの Large 4 は 24 で、小さいモデルのほうが上に来た。Large 4 を自社公表の数字で高めに見ていたため、Mistral のモデル性能を 83→82 に下げた。ライセンスは独自のもので、本番で使う前に条件の確認がいる。",
+    category: "model",
+    companySlugs: ["mistral"],
+    modelSlugs: ["mistral"],
+    source: "Artificial Analysis／BeevR",
+    sourceLinks: [
+      { label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" },
+      { label: "BeevR", url: "https://beevr.ai/blog/ai-model-releases-december-2026" },
+    ],
+  },
+  {
+    date: "2026-12-14",
+    title: "DeepSeek V4.1 Flash が更新——1ドルに満たない費用で、オープン勢の上位へ",
+    summary:
+      "DeepSeek が 12/14 に V4.1 Flash の 1214 版を MIT ライセンスで公開した。長いエージェント作業とツールの並列呼び出し、画面操作を強化した更新で、価格は変わらない。AA Intelligence Index v5.1 では 38 を1タスク $0.97 で出す。同じくらいの点の GLM-5.4（37）は $6.62 なので、費用の差は大きい。DeepSeek のモデル性能を 81→83 に上げた。",
+    category: "model",
+    companySlugs: ["deepseek"],
+    modelSlugs: ["deepseek"],
+    source: "Artificial Analysis／BeevR",
+    sourceLinks: [
+      { label: "Artificial Analysis", url: "https://artificialanalysis.ai/leaderboards/models" },
+      { label: "BeevR", url: "https://beevr.ai/blog/ai-model-releases-december-2026" },
+    ],
+  },
+  {
     date: "2026-12-12",
     title: "OpenAI が GPT-6.3 Astra を公開——6.2 の不評から24日、首位 Fable 5.2 に0.8差まで迫る",
     summary:
@@ -521,7 +605,7 @@ export const NEWS_CATEGORY_LABEL: Record<NewsCategory, string> = {
 
 /** 日付の新しい順にソートして返す。 */
 export function sortedNews(items: NewsItem[] = news): NewsItem[] {
-  return [...items].sort((a, b) => (a.date < b.date ? 1 : -1));
+  return [...items].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 /** 特定の企業に紐づく更新履歴。 */

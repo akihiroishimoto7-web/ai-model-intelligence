@@ -1,7 +1,7 @@
 import type { CapabilityShowcase as Showcase } from "@/data/types";
 import { companyColor } from "@/lib/colors";
 
-const NEUTRAL = "#CFC6B2";
+const NEUTRAL = "#A9B5C8";
 
 /**
  * 系列の際立った強みを、競合との横棒比較で見せるパネル。
@@ -12,14 +12,13 @@ export function CapabilityShowcase({ showcase }: { showcase: Showcase }) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="label-eyebrow">{showcase.eyebrow}</p>
-        <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tightish text-ink sm:text-3xl">
+                <h2 className="h-section">
           {showcase.title}
         </h2>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">{showcase.lead}</p>
+        <p className="mt-3 max-w-[44em] text-[16px] leading-[2] text-ink-muted">{showcase.lead}</p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-1 md:grid-cols-2">
         {showcase.metrics.map((m) => {
           const [lo, hi] = m.domain ?? [0, 100];
           const pct = (v: number) => Math.max(2, Math.min(100, ((v - lo) / (hi - lo)) * 100));
@@ -30,16 +29,16 @@ export function CapabilityShowcase({ showcase }: { showcase: Showcase }) {
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-semibold text-ink">{m.name}</p>
                 <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                  className={`shrink-0 px-2 py-0.5 text-[13px] font-medium ${
                     m.kind === "independent"
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "bg-amber-50 text-amber-700"
+                      ? "bg-accent-soft text-accent-dim"
+                      : "bg-canvas-mist text-ink-muted"
                   }`}
                 >
                   {m.kind === "independent" ? "独立評価" : "開発元公表"}
                 </span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-ink-faint">{m.what}</p>
+              <p className="mt-1 text-[13.5px] leading-relaxed text-ink-faint">{m.what}</p>
 
               <ul className="mt-4 space-y-2.5">
                 {sorted.map((r) => {
@@ -47,7 +46,7 @@ export function CapabilityShowcase({ showcase }: { showcase: Showcase }) {
                   return (
                     <li key={r.label} className="grid grid-cols-[minmax(0,9.5rem)_1fr_auto] items-center gap-2.5 sm:grid-cols-[minmax(0,11rem)_1fr_auto]">
                       <span
-                        className={`truncate text-xs ${r.self ? "font-semibold text-ink" : "text-ink-muted"}`}
+                        className={`truncate text-[13.5px] ${r.self ? "font-semibold text-ink" : "text-ink-muted"}`}
                         title={r.label}
                       >
                         {r.label}
@@ -59,7 +58,7 @@ export function CapabilityShowcase({ showcase }: { showcase: Showcase }) {
                         />
                       </span>
                       <span
-                        className={`w-12 text-right font-mono text-xs tabular-nums ${
+                        className={`w-12 text-right font-mono text-[13.5px] tabular-nums ${
                           r.self ? "font-semibold text-ink" : "text-ink-muted"
                         }`}
                       >
@@ -72,7 +71,7 @@ export function CapabilityShowcase({ showcase }: { showcase: Showcase }) {
                 })}
               </ul>
 
-              <div className="mt-auto pt-4 text-[11px] leading-relaxed text-ink-faint">
+              <div className="mt-auto pt-4 text-[13px] leading-relaxed text-ink-faint">
                 {m.note && <p className="mb-1">{m.note}</p>}
                 <p>
                   出典:{" "}
@@ -90,7 +89,7 @@ export function CapabilityShowcase({ showcase }: { showcase: Showcase }) {
         })}
       </div>
 
-      <p className="panel border-l-[3px] border-l-line-strong p-5 text-xs leading-relaxed text-ink-muted">
+      <p className="panel p-5 text-[14px] sm:p-6 leading-relaxed text-ink-muted">
         <span className="font-semibold text-ink">公平のための留保：</span>
         {showcase.caveat}
       </p>
